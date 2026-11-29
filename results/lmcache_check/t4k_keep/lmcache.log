@@ -1,0 +1,56 @@
+[32;20m[2026-11-29 00:25:55,896] LMCache INFO:[0m torch_dev=<module 'torch.cuda' from '/home/poc/xdh/kvcached-repro/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py'>, torch_device_type=cuda [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+[32;20m[2026-11-29 00:25:55,896] LMCache INFO:[0m Auto-selected backend [cuda] for accelerator 'cuda' from candidate backends [cuda, rocm]. [3m(__init__.py:160:lmcache.v1.platform)[0m
+[32;20m[2026-11-29 00:25:56,351] LMCache INFO:[0m CudaPinMemoryBackend: using torch cudart [3m(pin_memory.py:91:lmcache.v1.platform.devices.cuda.pin_memory)[0m
+[32;20m[2026-11-29 00:25:58,273] LMCache INFO:[0m Starting L1EvictionController... [3m(eviction_controller.py:53:lmcache.v1.distributed.storage_controllers.eviction_controller)[0m
+[32;20m[2026-11-29 00:25:58,273] LMCache INFO:[0m Starting L2EvictionController... [3m(eviction_controller.py:250:lmcache.v1.distributed.storage_controllers.eviction_controller)[0m
+[32;20m[2026-11-29 00:25:58,273] LMCache INFO:[0m Starting StoreController... [3m(store_controller.py:346:lmcache.v1.distributed.storage_controllers.store_controller)[0m
+[32;20m[2026-11-29 00:25:58,274] LMCache INFO:[0m Starting PrefetchController... [3m(prefetch_controller.py:870:lmcache.v1.distributed.storage_controllers.prefetch_controller)[0m
+[32;20m[2026-11-29 00:25:58,274] LMCache INFO:[0m Using blake3 hash function [3m(token_hasher.py:109:lmcache.v1.common.token_hasher)[0m
+[32;20m[2026-11-29 00:25:58,275] LMCache INFO:[0m Computed NONE_HASH=b"~>\xff\x9e\xf7a:P4\x0e\xb1&w\xee\x03\xb8:\xc7Y\xfc\xba\x9b\xb3'\x05\xf0rH\xd5mG;" using hash function [3m(token_hasher.py:210:lmcache.v1.common.token_hasher)[0m
+[32;20m[2026-11-29 00:25:58,275] LMCache INFO:[0m TokenHasher initialized: chunk_size=256, hash_algorithm=blake3 [3m(token_hasher.py:97:lmcache.v1.common.token_hasher)[0m
+[32;20m[2026-11-29 00:25:58,275] LMCache INFO:[0m PeriodicThread SessionManager-cleanup-thread-717b54d2c1a0 entering main loop (interval=60.0s) [3m(periodic_thread.py:312:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:25:58,275] LMCache INFO:[0m Started PeriodicThread: SessionManager-cleanup-thread-717b54d2c1a0 (level=medium, interval=60.0s, init_wait=0.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:25:58,288] LMCache INFO:[0m PeriodicThread lmcache-mp-transfer-observations-717b54aa0080 entering main loop (interval=30.0s) [3m(periodic_thread.py:312:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:25:58,288] LMCache INFO:[0m Started PeriodicThread: lmcache-mp-transfer-observations-717b54aa0080 (level=medium, interval=30.0s, init_wait=0.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:25:58,288] LMCache INFO:[0m LMCache KV load policy: DEFAULT [3m(kv_load_policy.py:144:lmcache.v1.multiprocess.kv_load_policy)[0m
+[32;20m[2026-11-29 00:25:58,288] LMCache INFO:[0m PeriodicThread lmcache-mp-worker-reaper entering main loop (interval=30.0s) [3m(periodic_thread.py:312:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:25:58,289] LMCache INFO:[0m Started PeriodicThread: lmcache-mp-worker-reaper (level=medium, interval=30.0s, init_wait=0.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:25:58,289] LMCache INFO:[0m Composed 5 engine modules: engine_driven_transfer(dependencies=[]); lookup(dependencies=[]); p2p_controller(dependencies=[]); kv_events(dependencies=[lmcache_driven_transfer, engine_driven_transfer]); management(dependencies=[]) [3m(server.py:292:__main__)[0m
+[32;20m[2026-11-29 00:25:58,289] LMCache INFO:[0m Initializing MP usage context. [3m(mp.py:93:lmcache.usage_telemetry.mp)[0m
+[32;20m[2026-11-29 00:25:58,289] LMCache INFO:[0m Initializing MP continuous usage reporting. [3m(mp_continuous.py:228:lmcache.usage_telemetry.mp_continuous)[0m
+[32;20m[2026-11-29 00:25:58,290] LMCache INFO:[0m Started PeriodicThread: lmcache-usage-continuous (level=low, interval=600.0s, init_wait=600.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:25:58,290] LMCache INFO:[0m Initializing L2 connector usage reporting. [3m(l2_usage.py:243:lmcache.usage_telemetry.l2_usage)[0m
+[32;20m[2026-11-29 00:25:58,290] LMCache INFO:[0m Started PeriodicThread: lmcache-usage-l2 (level=low, interval=600.0s, init_wait=600.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:25:58,290] LMCache INFO:[0m Initializing L1 usage reporting. [3m(l1_usage.py:154:lmcache.usage_telemetry.l1_usage)[0m
+[32;20m[2026-11-29 00:25:58,290] LMCache INFO:[0m Started PeriodicThread: lmcache-usage-l1 (level=low, interval=600.0s, init_wait=600.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:25:58,295] LMCache INFO:[0m Created AffinityThreadPool 'affinity-pool-0' with 1 worker slots: up to 1 distinct affinity keys each bind to their own thread before slots are shared. Compare this against the number of clients expected to connect to confirm routing. [3m(affinity_pool.py:93:lmcache.v1.multiprocess.affinity_pool)[0m
+[32;20m[2026-11-29 00:25:58,295] LMCache INFO:[0m LMCache zmq cache server is running on 127.0.0.1:6555 [3m(server.py:495:__main__)[0m
+[32;20m[2026-11-29 00:25:58,295] LMCache INFO:[0m LMCache cache server is running... [3m(server.py:514:__main__)[0m
+[32;20m[2026-11-29 00:26:33,335] LMCache INFO:[0m Using safe inline engine-driven transfer strategy [3m(server_transfer.py:86:lmcache.v1.multiprocess.modules.server_transfer)[0m
+[32;20m[2026-11-29 00:26:33,335] LMCache INFO:[0m Registered non-GPU context for instance 2858090490346567752 (model=meta-llama/Llama-3.1-8B-Instruct, world_size=1) [3m(engine_driven_transfer.py:455:lmcache.v1.multiprocess.modules.engine_driven_transfer)[0m
+[32;20m[2026-11-29 00:26:33,335] LMCache INFO:[0m Using blake3 hash function [3m(token_hasher.py:109:lmcache.v1.common.token_hasher)[0m
+[32;20m[2026-11-29 00:26:33,335] LMCache INFO:[0m Computed NONE_HASH=b"~>\xff\x9e\xf7a:P4\x0e\xb1&w\xee\x03\xb8:\xc7Y\xfc\xba\x9b\xb3'\x05\xf0rH\xd5mG;" using hash function [3m(token_hasher.py:210:lmcache.v1.common.token_hasher)[0m
+[32;20m[2026-11-29 00:26:33,335] LMCache INFO:[0m TokenHasher initialized: chunk_size=256, hash_algorithm=blake3 [3m(token_hasher.py:97:lmcache.v1.common.token_hasher)[0m
+[32;20m[2026-11-29 00:26:43,048] LMCache INFO:[0m AffinityThreadPool: affinity_key=2701056211591041090 assigned to worker slot 0 of 1 (thread affinity-pool-0-0); 1 distinct key(s) now bound [3m(affinity_pool.py:147:lmcache.v1.multiprocess.affinity_pool)[0m
+[32;20m[2026-11-29 00:26:43,540] LMCache INFO:[0m Stored 4096 tokens in 0.491 seconds [3m(engine_driven_transfer.py:637:lmcache.v1.multiprocess.modules.engine_driven_transfer)[0m
+[32;20m[2026-11-29 00:26:43,602] LMCache INFO:[0m Prefetch request completed (L1+L2): 1/1 retained keys (1 L1, 0 L2) in 0.3 ms (external_request_id=cmpl-93efb198ddd98d1e-0-b37a4fe4, prefetch_request_id=1) [3m(storage_manager.py:628:lmcache.v1.distributed.storage_manager)[0m
+[32;20m[2026-11-29 00:26:43,643] LMCache INFO:[0m Retrieved 256 tokens in 0.023 seconds [3m(engine_driven_transfer.py:732:lmcache.v1.multiprocess.modules.engine_driven_transfer)[0m
+[32;20m[2026-11-29 00:26:45,044] LMCache INFO:[0m Prefetch request completed (L1+L2): 16/16 retained keys (16 L1, 0 L2) in 0.4 ms (external_request_id=cmpl-91e09262cfd69b30-0-912b8a99, prefetch_request_id=2) [3m(storage_manager.py:628:lmcache.v1.distributed.storage_manager)[0m
+[32;20m[2026-11-29 00:26:45,548] LMCache INFO:[0m Retrieved 4096 tokens in 0.366 seconds [3m(engine_driven_transfer.py:732:lmcache.v1.multiprocess.modules.engine_driven_transfer)[0m
+[32;20m[2026-11-29 00:26:49,163] LMCache INFO:[0m Prefetch request completed (L1+L2): 16/16 retained keys (16 L1, 0 L2) in 0.5 ms (external_request_id=cmpl-9ce9757c0551d51c-0-b0db1f36, prefetch_request_id=3) [3m(storage_manager.py:628:lmcache.v1.distributed.storage_manager)[0m
+[32;20m[2026-11-29 00:26:49,621] LMCache INFO:[0m Retrieved 4096 tokens in 0.334 seconds [3m(engine_driven_transfer.py:732:lmcache.v1.multiprocess.modules.engine_driven_transfer)[0m
+[32;20m[2026-11-29 00:26:50,053] LMCache INFO:[0m Shutting down server... [3m(server.py:348:__main__)[0m
+[32;20m[2026-11-29 00:26:50,053] LMCache INFO:[0m Stopping PeriodicThread: lmcache-usage-l1 [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:50,053] LMCache INFO:[0m PeriodicThread lmcache-usage-l1 stopped during init_wait [3m(periodic_thread.py:306:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:50,055] LMCache INFO:[0m Unregistered non-CUDA context for instance ID 2858090490346567752 [3m(engine_driven_transfer.py:525:lmcache.v1.multiprocess.modules.engine_driven_transfer)[0m
+[32;20m[2026-11-29 00:26:50,248] LMCache INFO:[0m Stopping PeriodicThread: lmcache-usage-l2 [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:50,249] LMCache INFO:[0m PeriodicThread lmcache-usage-l2 stopped during init_wait [3m(periodic_thread.py:306:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:50,250] LMCache INFO:[0m Stopping PeriodicThread: lmcache-usage-continuous [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:50,250] LMCache INFO:[0m PeriodicThread lmcache-usage-continuous stopped during init_wait [3m(periodic_thread.py:306:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:51,057] LMCache INFO:[0m Stopping PeriodicThread: lmcache-mp-worker-reaper [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:51,057] LMCache INFO:[0m PeriodicThread lmcache-mp-worker-reaper loop stopped [3m(periodic_thread.py:382:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:51,065] LMCache INFO:[0m Stopping PeriodicThread: lmcache-mp-transfer-observations-717b54aa0080 [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:51,065] LMCache INFO:[0m PeriodicThread lmcache-mp-transfer-observations-717b54aa0080 loop stopped [3m(periodic_thread.py:382:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:51,065] LMCache INFO:[0m Stopping PeriodicThread: SessionManager-cleanup-thread-717b54d2c1a0 [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:51,065] LMCache INFO:[0m PeriodicThread SessionManager-cleanup-thread-717b54d2c1a0 loop stopped [3m(periodic_thread.py:382:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-11-29 00:26:52,441] LMCache INFO:[0m MPCacheServer closed [3m(server.py:149:__main__)[0m

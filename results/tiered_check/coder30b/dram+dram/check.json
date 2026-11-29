@@ -1,0 +1,261 @@
+{
+ "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+ "n_req": 8,
+ "max_tokens": 300,
+ "awake_gpu_mib": 62078,
+ "reference": [
+  {
+   "text": "The History of the Roman Empire\n\nThe Roman Empire stands as one of the most influential and enduring civilizations in human history, spanning over a millennium from its founding in 753 BCE to its eventual fall in 476 CE in the West and 1453 CE in the East (Byzantine Empire). This vast empire, which at its height controlled territories stretching from Britain to the Middle East, fundamentally shaped Western civilization through its legal systems, governmental structures, architectural innovations, and cultural contributions.\n\nThe origins of Rome can be traced back to ancient Latium, where the legendary founders Romulus and Remus were said to have been raised by a she-wolf. The early Roman Kingdom (753-509 BCE) was characterized by monarchical rule, with kings who were often of Etruscan origin. During this period, Rome gradually expanded its influence over neighboring Latin tribes, establishing itself as a regional power. The transition from monarchy to republic in 509 BCE marked a significant turning point, introducing a complex system of checks and balances involving consuls, senators, and popular assemblies that would define Roman governance for centuries.\n\nThe Roman Republic (509-27 BCE) witnessed Rome's transformation from a regional power into a dominant force in the Mediterranean world. This era was marked by extensive military campaigns, including the Punic Wars against Carthage, which ultimately established Rome as the preeminent naval power. The Republic also saw the development",
+   "done_s": 5.492644548416138
+  },
+  {
+   "text": "Photosynthesis is one of the most fundamental and vital processes on Earth, serving as the foundation for nearly all life. It is the process by which plants, algae, and certain bacteria convert light energy into chemical energy, producing oxygen and organic compounds that fuel ecosystems. This complex biochemical process occurs in two main stages: the light-dependent reactions and the light-independent reactions (also known as the Calvin cycle). Understanding how photosynthesis works provides insight into not only plant biology but also the broader functioning of our planet's biosphere.\n\nThe first stage of photosynthesis takes place in the chloroplasts of plant cells, specifically within structures called thylakoids. Chloroplasts contain a green pigment called chlorophyll, which absorbs light energy from the sun. The primary function of this stage is to capture solar energy and convert it into chemical energy stored in molecules like ATP (adenosine triphosphate) and NADPH (nicotinamide adenine dinucleotide phosphate). During the light-dependent reactions, water molecules are split through a process called photolysis, releasing oxygen as a byproduct. This oxygen is then released into the atmosphere, contributing significantly to the air we breathe.\n\nIn the second stage, known as the Calvin cycle or light-independent reactions, the chemical energy captured earlier is used to convert carbon dioxide from the atmosphere into glucose. This process occurs in the stroma, the fluid-filled space surrounding the thylakoids. The Calvin cycle involves a series of enzymatic reactions where carbon",
+   "done_s": 5.506913185119629
+  },
+  {
+   "text": "**The Rules of Chess: A Comprehensive Guide**\n\nChess is one of the world's most popular and enduring games, with a rich history spanning over a millennium. Played on an 8x8 board, chess involves two players, each commanding an army of 16 pieces. The objective is to checkmate the opponent\u2019s king\u2014placing the enemy king in a position where it cannot escape capture (called \"check\") and has no legal moves to escape (\"checkmate\"). This essay explores the fundamental rules of chess, covering piece movements, special rules, and game outcomes.\n\n### **Basic Setup and Board Layout**\n\nThe chessboard consists of 64 squares arranged in an 8x8 grid, alternating between light and dark squares. Each player begins with 16 pieces: one king, one queen, two rooks, two bishops, two knights, and eight pawns. The board is positioned so that each player has a light square at the bottom right corner. The pieces are placed as follows:\n\n- **Back row (from left to right):** Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook\n- **Second row:** Eight pawns\n\nEach player controls their own side of the board, and the game begins with White moving first.\n\n### **Piece Movements**\n\nEach piece has its unique movement pattern:\n\n- **King:** Moves one square in any direction (horizontally, vertically, or diagonally).\n- **Queen:** Combines",
+   "done_s": 5.507486581802368
+  },
+  {
+   "text": "The design of TCP congestion control is a fundamental aspect of network communication that ensures efficient and fair utilization of network resources while preventing congestion collapse. This essay explores the evolution and principles underlying TCP congestion control mechanisms, drawing from various design considerations and enhancements over time.\n\nTCP congestion control operates on the principle of dynamically adjusting transmission rates based on network conditions to avoid overwhelming the network infrastructure. The core mechanism relies on feedback from the network in the form of packet loss or delay indicators, which TCP uses to modulate its sending rate. This adaptive behavior is crucial for maintaining network stability and performance across diverse network environments.\n\nOne of the primary design elements involves the use of additive increase/multiplicative decrease (AIMD) algorithms. This approach gradually increases the transmission rate when packets are successfully delivered, but rapidly decreases it upon detecting congestion through packet loss. The additive increase provides smooth growth, while multiplicative decrease ensures rapid response to congestion signals, creating a stable equilibrium that prevents network saturation.\n\nThe design also incorporates explicit congestion notification (ECN) capabilities, allowing routers to signal congestion directly to end systems without dropping packets. This feature reduces unnecessary retransmissions and improves overall network efficiency by providing more timely and accurate congestion information.\n\nAnother significant design consideration is fairness among competing flows. TCP implementations must ensure that multiple connections sharing the same bottleneck link fairly distribute available bandwidth. This fairness is achieved through mechanisms like window scaling, selective acknowledgments, and various congestion avoidance algorithms that prevent any single flow from monopolizing network resources.\n\nModern TCP congestion control has",
+   "done_s": 5.511078357696533
+  },
+  {
+   "text": "The Life Cycle of Stars: A Journey Through Cosmic Evolution\n\nStars are among the most fascinating and fundamental objects in our universe, serving as cosmic furnaces that produce light, heat, and the elements necessary for life. The life cycle of stars is a complex process governed by the laws of physics, particularly gravity, nuclear fusion, and stellar dynamics. Understanding this cycle provides insight into how the universe has evolved over billions of years and how elements heavier than hydrogen and helium are created.\n\nThe journey of a star begins in a vast cloud of gas and dust called a nebula. These nebulae, primarily composed of hydrogen and helium with traces of heavier elements, can span hundreds of light-years across space. When these clouds become dense enough due to gravitational forces or external triggers such as shockwaves from nearby supernovas, they begin to collapse under their own weight. As the material contracts, it heats up at the core, eventually forming a protostar\u2014a young, contracting star that has not yet begun nuclear fusion.\n\nOnce the core temperature reaches approximately 10 million degrees Celsius, hydrogen atoms begin to fuse into helium through a process known as nuclear fusion. This marks the birth of a main sequence star, which spends the majority of its life in this stable phase. During this time, the outward pressure generated by fusion reactions balances the inward pull of gravity, maintaining the star's structure. The duration spent on the main sequence depends largely on the star's mass; more massive stars burn through their fuel quickly",
+   "done_s": 5.508484840393066
+  },
+  {
+   "text": "Baking sourdough bread is an ancient art that has been practiced for thousands of years, yet it remains one of the most rewarding and complex culinary endeavors. The process involves working with wild yeast and lactic acid bacteria to create a natural leavening agent, known as a sourdough starter, which gives the bread its distinctive tangy flavor and chewy texture. This essay will explore the intricate steps involved in creating and baking sourdough bread, from maintaining the starter to the final bake.\n\nThe foundation of any successful sourdough loaf lies in the health and activity of your sourdough starter. A starter is essentially a mixture of flour and water that has been allowed to ferment over time, capturing wild yeasts and beneficial bacteria from the environment. To begin, you must feed your starter regularly\u2014typically every 12-24 hours\u2014with equal parts flour and water by weight. The starter should be active, bubbly, and have a pleasant sour aroma when it's ready to use. It's crucial to maintain consistency in feeding schedule and temperature, as fluctuations can affect the fermentation process.\n\nOnce your starter is active, the next step involves mixing the dough. The traditional method requires a series of folds during the bulk fermentation phase, where the dough is left to rise at room temperature for several hours. During this time, the wild yeasts consume the sugars in the flour, producing carbon dioxide gas that causes the dough to expand. The folds help develop gluten structure and ensure even",
+   "done_s": 5.509198427200317
+  },
+  {
+   "text": "The French Revolution, which began in 1789 and lasted until 1799, was one of the most significant and transformative events in European history. It marked the end of the absolute monarchy that had ruled France for centuries and led to the rise of republicanism, nationalism, and modern democratic ideals. The revolution was not an isolated event but rather the culmination of numerous social, economic, political, and intellectual factors that had been building up over several decades. This essay will explore the key causes of the French Revolution, examining each factor in detail to provide a comprehensive understanding of why this pivotal moment occurred.\n\nOne of the primary causes of the French Revolution was the severe financial crisis that plagued France during the late 18th century. The French monarchy had accumulated massive debts due to costly wars, including the Seven Years' War and the American Revolutionary War, as well as extravagant spending by the royal court. By the 1780s, the state was on the verge of bankruptcy, with the government unable to pay its debts or fund essential services. The financial strain was exacerbated by inefficient tax collection systems and exemptions granted to the nobility and clergy, who were largely exempt from taxation. This fiscal crisis forced King Louis XVI to convene the Estates-General in 1789, which ultimately led to the formation of the National Assembly and the beginning of the revolutionary process.\n\nSocial inequality also played a crucial role in sparking the revolution. French society was divided into three estates:",
+   "done_s": 5.511437654495239
+  },
+  {
+   "text": "**How Vaccines Train the Immune System**\n\nVaccines are one of the most significant medical advances in human history, playing a crucial role in preventing infectious diseases and saving millions of lives annually. At their core, vaccines work by training the immune system to recognize and respond effectively to specific pathogens\u2014such as viruses or bacteria\u2014without causing the disease itself. This process, known as immunization, involves exposing the immune system to a weakened, dead, or partial form of a pathogen, prompting it to generate an immune response. Over time, this response creates memory cells that can quickly identify and neutralize the actual pathogen if encountered in the future.\n\nThe immune system is a complex network of cells, tissues, and organs that work together to defend the body against harmful invaders. When a pathogen enters the body, the immune system responds through two main branches: the innate immune system and the adaptive immune system. The innate immune system provides immediate, non-specific defense mechanisms such as inflammation and physical barriers like skin. In contrast, the adaptive immune system offers a more targeted and long-lasting response, involving specialized cells like B cells and T cells.\n\nVaccines primarily engage the adaptive immune system. They introduce antigens\u2014molecules derived from pathogens\u2014that mimic the structure of the real pathogen but do not cause illness. These antigens stimulate B cells to produce antibodies, which are proteins designed to bind specifically to the antigen. Simultaneously, T cells become activated and help coordinate the immune response",
+   "done_s": 5.512060642242432
+  }
+ ],
+ "noise": {
+  "compare": [
+   {
+    "match": true,
+    "common_prefix_chars": 1511,
+    "ref_chars": 1511
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1609,
+    "ref_chars": 1609
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1323,
+    "ref_chars": 1323
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 536,
+    "ref_chars": 2034
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1603,
+    "ref_chars": 1603
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 594,
+    "ref_chars": 1535
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1590,
+    "ref_chars": 1590
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1641,
+    "ref_chars": 1641
+   }
+  ],
+  "all_match": false
+ },
+ "restore": {
+  "events": {
+   "gpu": 5,
+   "sleep_start_s": 2.0072133541107178,
+   "sleep_end_s": 14.858311176300049,
+   "asleep_gpu_mib": 3158,
+   "wake_start_s": 17.982782125473022,
+   "wake_end_s": 20.333774089813232,
+   "requests_in_flight_at_sleep": 8
+  },
+  "outputs": [
+   {
+    "text": "The History of the Roman Empire\n\nThe Roman Empire stands as one of the most influential and enduring civilizations in human history, spanning over a millennium from its founding in 753 BCE to its eventual fall in 476 CE in the West and 1453 CE in the East (Byzantine Empire). This vast empire, which at its height controlled territories stretching from Britain to the Middle East, fundamentally shaped Western civilization through its legal systems, governmental structures, architectural innovations, and cultural contributions.\n\nThe origins of Rome can be traced back to ancient Latium, where the legendary founders Romulus and Remus were said to have been raised by a she-wolf. The early Roman Kingdom (753-509 BCE) was characterized by monarchical rule, with kings who were often of Etruscan origin. During this period, Rome gradually expanded its influence over neighboring Latin tribes, establishing itself as a regional power. The transition from monarchy to republic in 509 BCE marked a significant turning point, introducing a complex system of checks and balances involving consuls, senators, and popular assemblies that would define Roman governance for centuries.\n\nThe Roman Republic (509-27 BCE) witnessed Rome's transformation from a regional power into a dominant force in the Mediterranean world. This era was marked by extensive military campaigns, including the Punic Wars against Carthage, which ultimately established Rome as the preeminent naval power. The Republic also saw the development",
+    "done_s": 23.432267665863037
+   },
+   {
+    "text": "Photosynthesis is one of the most fundamental and vital processes on Earth, serving as the foundation for nearly all life. It is the process by which plants, algae, and certain bacteria convert light energy into chemical energy, producing oxygen and organic compounds that fuel ecosystems. This complex biochemical process occurs in two main stages: the light-dependent reactions and the light-independent reactions (also known as the Calvin cycle). Understanding how photosynthesis works provides insight into not only plant biology but also the broader functioning of our planet's biosphere.\n\nThe first stage of photosynthesis takes place in the chloroplasts of plant cells, specifically within structures called thylakoids. Chloroplasts contain a green pigment called chlorophyll, which absorbs light energy from the sun. The primary function of this stage is to capture solar energy and convert it into chemical energy stored in molecules like ATP (adenosine triphosphate) and NADPH (nicotinamide adenine dinucleotide phosphate). During the light-dependent reactions, water molecules are split through a process called photolysis, releasing oxygen as a byproduct. This oxygen is then released into the atmosphere, contributing significantly to the air we breathe.\n\nIn the second stage, known as the Calvin cycle or light-independent reactions, the chemical energy captured earlier is used to convert carbon dioxide from the atmosphere into glucose. This process occurs in the stroma, the fluid-filled space surrounding the thylakoids. The Calvin cycle involves a series of enzymatic reactions where carbon",
+    "done_s": 23.446802616119385
+   },
+   {
+    "text": "**The Rules of Chess: A Comprehensive Guide**\n\nChess is one of the world's most popular and enduring games, with a rich history spanning over a millennium. Played on an 8x8 board, chess involves two players, each commanding an army of 16 pieces. The objective is to checkmate the opponent\u2019s king\u2014placing the enemy king in a position where it cannot escape capture (called \"check\") and has no legal moves to escape (\"checkmate\"). This essay explores the fundamental rules of chess, covering piece movements, special rules, and game outcomes.\n\n### **Basic Setup and Board Layout**\n\nThe chessboard consists of 64 squares arranged in an 8x8 grid, alternating between light and dark squares. Each player begins with 16 pieces: one king, one queen, two rooks, two bishops, two knights, and eight pawns. The board is positioned so that each player has a light square at the bottom right corner. The pieces are placed as follows:\n\n- **Back row (from left to right):** Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook\n- **Second row:** Eight pawns\n\nEach player controls their own side of the board, and the game begins with White moving first.\n\n### **Piece Movements**\n\nEach piece has its unique movement pattern:\n\n- **King:** Moves one square in any direction (horizontally, vertically, or diagonally).\n- **Queen:** Combines",
+    "done_s": 23.447709321975708
+   },
+   {
+    "text": "The design of TCP congestion control is a fundamental aspect of network communication that ensures efficient and fair utilization of network resources while preventing congestion collapse. This essay explores the evolution and principles underlying TCP congestion control mechanisms, focusing on key design elements that have shaped its development over time.\n\nTCP congestion control operates on the principle of feedback-based control, where senders adjust their transmission rates based on network conditions indicated by acknowledgments (ACKs) and packet loss signals. The original design, introduced in the early days of TCP, was primarily focused on ensuring reliable data transfer while maintaining network stability. The core mechanism relies on the sender's ability to detect congestion through packet loss or increased delay, then reduce transmission rate accordingly.\n\nOne of the most significant design features is the use of additive increase/multiplicative decrease (AIMD) algorithm. This approach works by gradually increasing the congestion window size during periods of good network conditions, but rapidly decreasing it when congestion is detected. The additive increase provides smooth growth, while multiplicative decrease ensures rapid response to congestion signals. This balance prevents oscillations while maintaining responsiveness to changing network conditions.\n\nThe design also incorporates the concept of slow start, which allows TCP connections to quickly ramp up their transmission rate at the beginning of a connection. During slow start, the congestion window doubles with each acknowledged packet, leading to exponential growth until either a threshold is reached or congestion is detected. This mechanism enables quick establishment of optimal transmission rates while avoiding overwhelming the network initially.\n\nAnother crucial element is the distinction between congestion avoidance",
+    "done_s": 23.448294401168823
+   },
+   {
+    "text": "The Life Cycle of Stars: A Journey Through Cosmic Evolution\n\nStars are among the most fascinating and fundamental objects in our universe, serving as cosmic furnaces that produce light, heat, and the elements necessary for life. The life cycle of stars is a complex process governed by the laws of physics, particularly gravity, nuclear fusion, and stellar dynamics. Understanding this cycle provides insight into how the universe has evolved over billions of years and how elements heavier than hydrogen and helium are created.\n\nThe journey of a star begins in a vast cloud of gas and dust called a nebula. These nebulae, primarily composed of hydrogen and helium with traces of heavier elements, can span hundreds of light-years across space. When these clouds become dense enough due to gravitational forces or external triggers such as shockwaves from nearby supernovas, they begin to collapse under their own weight. As the material contracts, it heats up at the core, eventually forming a protostar\u2014a young, contracting star that has not yet begun nuclear fusion.\n\nOnce the core temperature reaches approximately 10 million degrees Celsius, hydrogen atoms begin to fuse into helium through a process known as nuclear fusion. This marks the birth of a main sequence star, which spends the majority of its life in this stable phase. During this time, the outward pressure generated by fusion reactions balances the inward pull of gravity, maintaining the star's structure. The duration spent on the main sequence depends largely on the star\u2019s mass; more massive stars burn their fuel faster and",
+    "done_s": 23.45148229598999
+   },
+   {
+    "text": "Baking sourdough bread is an ancient art that has been practiced for thousands of years, yet it remains one of the most rewarding and complex culinary endeavors. The process involves working with wild yeast and lactic acid bacteria to create a natural leavening agent, known as a sourdough starter, which gives the bread its distinctive tangy flavor and chewy texture. This essay will explore the intricate steps involved in creating and baking sourdough bread, from maintaining the starter to the final bake.\n\nThe foundation of any successful sourdough loaf lies in the health and activity of the sourdough starter. A starter is created by mixing flour and water and allowing wild yeasts and bacteria to colonize the mixture over several days. The key to a thriving starter is consistency in feeding and maintaining the right temperature. Typically, a starter should be fed every 12-24 hours with equal parts flour and water by weight, ensuring that it doubles in size within 4-8 hours after feeding. The environment plays a crucial role too; a warm, draft-free spot around 70-75\u00b0F (21-24\u00b0C) is ideal for fermentation.\n\nOnce the starter is active and bubbly, the next step is preparing the dough. Sourdough dough requires a longer fermentation time than commercial breads due to the slower action of wild yeasts compared to commercial baker's yeast. The initial mixing phase involves combining the starter with flour, water, and salt,",
+    "done_s": 23.45181965827942
+   },
+   {
+    "text": "The French Revolution, which began in 1789 and lasted until 1799, was one of the most significant and transformative events in European history. It marked the end of the absolute monarchy that had ruled France for centuries and led to the rise of republicanism, nationalism, and modern democratic ideals. The revolution was not an isolated event but rather the culmination of numerous social, economic, political, and intellectual factors that had been building up over several decades. This essay will explore the key causes of the French Revolution, examining each factor in detail to provide a comprehensive understanding of why this pivotal moment occurred.\n\nOne of the primary causes of the French Revolution was the severe financial crisis that plagued France during the late 18th century. The French monarchy had accumulated massive debts due to costly wars, including the Seven Years' War and the American Revolutionary War, as well as extravagant spending by the royal court. By the 1780s, the state was on the verge of bankruptcy, with the government unable to pay its debts or fund essential services. The financial strain was exacerbated by inefficient tax collection systems and exemptions granted to the nobility and clergy, who were largely exempt from taxation. This fiscal crisis forced King Louis XVI to convene the Estates-General in 1789, which ultimately led to the formation of the National Assembly and the beginning of the revolutionary process.\n\nSocial inequality also played a crucial role in sparking the revolution. French society was divided into three estates:",
+    "done_s": 23.452165126800537
+   },
+   {
+    "text": "**How Vaccines Train the Immune System**\n\nVaccines are one of the most significant medical advances in human history, playing a crucial role in preventing infectious diseases and saving millions of lives annually. At their core, vaccines work by training the immune system to recognize and respond effectively to specific pathogens\u2014such as viruses or bacteria\u2014without causing the disease itself. This process, known as immunization, involves exposing the immune system to a weakened, dead, or partial form of a pathogen, prompting it to generate an immune response. Over time, this response creates memory cells that can quickly identify and neutralize the actual pathogen if encountered in the future.\n\nThe immune system is a complex network of cells, tissues, and organs that work together to defend the body against harmful invaders. When a pathogen enters the body, the immune system responds through two main branches: the innate immune system and the adaptive immune system. The innate immune system provides immediate, non-specific defense mechanisms such as inflammation and physical barriers like skin. In contrast, the adaptive immune system offers a more targeted and long-lasting response, involving specialized cells like B cells and T cells.\n\nVaccines primarily engage the adaptive immune system. They introduce antigens\u2014molecules derived from pathogens\u2014that mimic the structure of the real pathogen but do not cause illness. These antigens stimulate B cells to produce antibodies, which are proteins designed to bind specifically to the antigen. Simultaneously, T cells become activated and help coordinate the immune response",
+    "done_s": 23.452712297439575
+   }
+  ],
+  "compare": [
+   {
+    "match": true,
+    "common_prefix_chars": 1511,
+    "ref_chars": 1511
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1609,
+    "ref_chars": 1609
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1323,
+    "ref_chars": 1323
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 284,
+    "ref_chars": 2034
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 1544,
+    "ref_chars": 1603
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 594,
+    "ref_chars": 1535
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1590,
+    "ref_chars": 1590
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1641,
+    "ref_chars": 1641
+   }
+  ],
+  "all_match": false
+ },
+ "control": {
+  "events": {
+   "gpu": 5,
+   "sleep_start_s": 2.009702682495117,
+   "sleep_end_s": 4.417746067047119,
+   "asleep_gpu_mib": 3158,
+   "wake_start_s": 7.5661070346832275,
+   "wake_end_s": 9.880406618118286,
+   "requests_in_flight_at_sleep": 8
+  },
+  "outputs": [
+   {
+    "text": "The History of the Roman Empire\n\nThe Roman Empire stands as one of the most influential and enduring civilizations in human history, spanning over a millennium from its founding in 753 BCE to its eventual fall in 476 CE in the West and 1453 CE in the East (Byzantine Empire). This vast empire, which at its height controlled territories stretching from Britain to the Middle East, fundamentally shaped Western civilization through its legal systems, governmental structures, architectural innovations, and cultural contributions.\n\nThe origins of Rome RomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRom_romRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRom_romRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRom_romRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRom_romRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRom_romRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRomRom_romRomRomRomRomRomRomRomRomRomRomRomRomRom_romRomRomRomRomRomRomRomRomRom",
+    "done_s": 13.499082326889038
+   },
+   {
+    "text": "Photosynthesis is one of the most fundamental and vital processes on Earth, serving as the foundation for nearly all life. It is the process by which plants, algae, and certain bacteria convert light energy into chemical energy, producing oxygen and organic compounds that fuel ecosystems. This complex biochemical process occurs in two main stages: the light-dependent reactions and the light-independent reactions (also known as the Calvin cycle). Understanding how photosynthesis works provides insight into not only plant biology but also the broader functioning of our planet's biosphere.\n\nThe first stage scale scale scale scale scale scale scale Scale Scale Scale Scale Scale Scale Scale Scale Scale ScaleScale / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "done_s": 13.51472520828247
+   },
+   {
+    "text": "**The Rules of Chess: A Comprehensive Guide**\n\nChess is one of the world's most popular and enduring games, with a rich history spanning over a millennium. Played on an 8x8 board, chess involves two players, each commanding an army of 16 pieces. The objective is to checkmate the opponent\u2019s king\u2014placing the enemy king in a position where it cannot escape capture (called \"check\") and has no legal moves to escape (\"checkmate\"). This essay explores the fundamental rules of chess, covering piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece piece",
+    "done_s": 13.514455080032349
+   },
+   {
+    "text": "The design of TCP congestion control is a fundamental aspect of network communication that ensures efficient and fair utilization of network resources while preventing congestion collapse. This essay explores the evolution and principles underlying TCP congestion control mechanisms, focusing on key design elements that have shaped its development over time.\n\nTCP congestion control operates on the principle of feedback-based control, where senders adjust their transmission rates based on network conditions indicated by acknowledgments (ACKs) and packet loss signals. The original design, introduced in the early days of TCP, was primarily focused on ensuring\u786e\u4fdd Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe Tahoe",
+    "done_s": 13.514978647232056
+   },
+   {
+    "text": "The Life Cycle of Stars: A Journey Through Cosmic Evolution\n\nStars are among the most fascinating and fundamental objects in our universe, serving as cosmic furnaces that produce light, heat, and the elements necessary for life. The life cycle of stars is a complex process governed by the laws of physics, particularly gravity, nuclear fusion, and stellar dynamics. Understanding this cycle provides insight into how the universe has evolved over billions of years and how elements heavier than hydrogen and helium are created.\n\nThe journey of a star begins in a vast cloud cloud \\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud\\cloud",
+    "done_s": 13.519790887832642
+   },
+   {
+    "text": "Baking sourdough bread is an ancient art that has been practiced for thousands of years, yet it remains one of the most rewarding and complex culinary endeavors. The process involves working with wild yeast and lactic acid bacteria to create a natural leavening agent, known as a sourdough starter, which gives the bread its distinctive tangy flavor and chewy texture. This essay will explore the intricate steps involved in creating and baking sourdough bread, from maintaining the starter to the final bake.\n\nThe foundation of anymPid = range(0, 100)\n    myPid = os.getpid()\n    print(\"My PID is\", myPid)\n    for i in myPid:\n        if (i == myPid):\n            print(\"I am the parent\")\n        else:\n            print(\"I am the child\")\n\n    # Create a new process\n    pid = os.fork()\n    if pid == 0:\n        print(\"I am the child process\")\n    else:\n        print(\"I am the parent process\")\n\n    # Wait for the child process to finish\n    os.wait()\n\n    # Kill the child process\n    os.kill(pid, signal.SIGTERM)\n\n    # Exit the parent process\n    sys.exit(0)# -*- coding: utf-8 -*-\n\"\"\"\nCreated on Thu Apr 20 10:00:00 2023\n\n@author: jayp\n\"\"\"\n\nimport os\nimport sys\nimport signal",
+    "done_s": 13.520110130310059
+   },
+   {
+    "text": "The French Revolution, which began in 1789 and lasted until 1799, was one of the most significant and transformative events in European history. It marked the end of the absolute monarchy that had ruled France for centuries and led to the rise of republicanism, nationalism, and modern democratic ideals. The revolution was not an isolated event but rather the culmination of numerous social, economic, political, and intellectual factors that had been building up over several decades. This essay will explore the key causes of the French:, Python\n\nmaths = 0\nscience = 0\nenglish = 0\ntotal = 0\navg = 0\n\ndef get_marks():\n    global maths, science, english, total, avg\n    maths = int(input(\"Enter your maths marks: \"))\n    science = int(input(\"Enter your science marks: \"))\n    english = int(input(\"Enter your english marks: \"))\n    total = maths + science + english\n    avg = total / 3\n\ndef print_marks():\n    global maths, science, english, total, avg\n    print(\"Maths:\", maths)\n    print(\"Science:\", science)\n    print(\"English:\", english)\n    print(\"Total:\", total)\n    print(\"Average:\", avg)\n\nget_marks()\nprint_marks()# Python program to calculate average of three subjects marks\n\n# Function to get marks from user\ndef get_marks():\n    global maths, science, english, total, avg\n    maths =",
+    "done_s": 13.519948720932007
+   },
+   {
+    "text": "**How Vaccines Train the Immune System**\n\nVaccines are one of the most significant medical advances in human history, playing a crucial role in preventing infectious diseases and saving millions of lives annually. At their core, vaccines work by training the immune system to recognize and respond effectively to specific pathogens\u2014such as viruses or bacteria\u2014without causing the disease itself. This process, known as immunization, involves exposing the immune system to a weakened, dead, or partial form of a pathogen, prompting it to generate an immune immune immune immune immune immune immune immune immune\u514d\u75ab\u7cfb\u7edf\u514d\u75ab\u7684\u7ec4\u6210\u548c\u529f\u80fd\n\u4ee5\u4e0b\u5185\u5bb9\u662f\u5173\u4e8e\u514d\u75ab\u7cfb\u7edf\u7684\u7ec4\u6210\u548c\u529f\u80fd\u7684\uff0c\u8bf7\u4f60\u6839\u636e\u5185\u5bb9\u56de\u7b54\u95ee\u9898\u3002  \n\u514d\u75ab\u7cfb\u7edf\u7531\u514d\u75ab\u5668\u5b98\u3001\u514d\u75ab\u7ec6\u80de\u548c\u514d\u75ab\u6d3b\u6027\u7269\u8d28\u7b49\u7ec4\u6210\uff0c\u5176\u4e3b\u8981\u529f\u80fd\u5305\u62ec\u9632\u5fa1\u3001\u81ea\u4e0e\u8c03\u8282\u7b49\u3002\u514d\u75ab\u7ec6\u80de\u5305\u62ec\u6dcb\u5df4\u7ec6\u80de\u3001\u541e\u566c\u7ec6\u80de\u7b49\uff0c\u5176\u4e2d\u6dcb\u5df4\u7ec6\u80de\u53ef\u4ea7\u751f\u6297\u4f53\uff0c\u53c2\u4e0e\u4f53\u6db2\u514d\u75ab\uff1b\u541e\u566c\u7ec6\u80de\u53ef\u541e\u566c\u75c5\u539f\u4f53\uff0c\u53c2\u4e0e\u975e\u7279\u5f02\u6027\u514d\u75ab\u3002\u514d\u75ab\u6d3b\u6027\u7269\u8d28\u5305\u62ec\u6297\u4f53\u3001\u6dcb\u5df4\u56e0\u5b50\u3001\u6eb6\u83cc\u9176\u7b49\u3002\u8bf7\u6839\u636e\u4ee5\u4e0a\u4fe1\u606f\u56de\u7b54\u4e0b\u5217\u95ee\u9898\uff1a  \n\uff081\uff09\u514d\u75ab\u5668\u5b98\u6709\u54ea\u4e9b\uff1f\uff08\u81f3\u5c11\u5199\u51fa\u4e24\u4e2a\uff09  \n\uff082\uff09\u514d\u75ab\u7ec6\u80de\u4e2d\uff0c\u54ea\u4e9b\u7ec6\u80de\u80fd\u8bc6\u522b\u6297\u539f\uff1f\uff08\u81f3\u5c11\u5199\u51fa\u4e24\u4e2a\uff09  \n\uff083\uff09\u514d\u75ab\u7cfb\u7edf\u5177\u6709\u54ea\u4e9b\u529f\u80fd\uff1f\uff08\u81f3\u5c11\u5199\u51fa\u4e24\u4e2a\uff09  \n\uff084\uff09\u514d\u75ab\u7ec6\u80de\u4e2d\uff0c\u54ea\u4e9b\u7ec6\u80de\u80fd\u4ea7\u751f\u6297\u4f53\uff1f\uff08\u81f3\u5c11\u5199\u51fa\u4e24\u4e2a\uff09  \n\n\uff081\uff09\u514d\u75ab\u5668\u5b98\u6709\uff1a______",
+    "done_s": 13.520315885543823
+   }
+  ],
+  "compare": [
+   {
+    "match": false,
+    "common_prefix_chars": 551,
+    "ref_chars": 1511
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 611,
+    "ref_chars": 1609
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 496,
+    "ref_chars": 1323
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 284,
+    "ref_chars": 2034
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 575,
+    "ref_chars": 1603
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 532,
+    "ref_chars": 1535
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 539,
+    "ref_chars": 1590
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 556,
+    "ref_chars": 1641
+   }
+  ],
+  "all_match": false
+ }
+}

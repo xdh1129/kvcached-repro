@@ -1,0 +1,5 @@
+{"t_start": 1795902437.8763306, "t_end": 1795902450.9673746, "dir": "store", "job": 0, "blocks": 512, "regions": 4, "bytes": 1342177280, "ok": true, "store": "phoenix"}
+{"t_start": 1795902450.9675882, "t_end": 1795902451.1030037, "dir": "store", "job": 1, "blocks": 512, "regions": 6, "bytes": 1342177280, "ok": true, "store": "phoenix"}
+{"t_start": 1795902451.103172, "t_end": 1795902451.2366269, "dir": "store", "job": 2, "blocks": 512, "regions": 5, "bytes": 1342177280, "ok": true, "store": "phoenix"}
+{"t_start": 1795902451.236788, "t_end": 1795902451.3668845, "dir": "store", "job": 3, "blocks": 512, "regions": 5, "bytes": 1342177280, "ok": true, "store": "phoenix"}
+{"t_start": 1795902451.367088, "t_end": 1795902451.5011277, "dir": "store", "job": 4, "blocks": 512, "regions": 6, "bytes": 1342177280, "ok": true, "store": "phoenix"}

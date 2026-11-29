@@ -1,0 +1,7 @@
+name	gpu	ipc	cap_mib
+g6_a1	6	kvc_g6_a1_33001	22655
+g6_a2	6	kvc_g6_a2_33002	57665
+g6_a3	6	kvc_g6_a3_33003	65723
+g7_a1	7	kvc_g7_a1_33004	22655
+g7_a2	7	kvc_g7_a2_33005	57665
+g7_a3	7	kvc_g7_a3_33006	65723

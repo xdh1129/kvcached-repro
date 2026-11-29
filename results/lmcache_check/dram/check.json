@@ -1,0 +1,33 @@
+{
+ "cold": {
+  "ttft_s": 0.993,
+  "same_as_cold": true,
+  "n": 32,
+  "gpu_hit_tokens": 0,
+  "lmcache_hit_tokens": 0
+ },
+ "gpu_hit": {
+  "ttft_s": 0.045,
+  "same_as_cold": true,
+  "n": 32,
+  "gpu_hit_tokens": 16368,
+  "lmcache_hit_tokens": 0
+ },
+ "lmc_hit": {
+  "ttft_s": 0.112,
+  "same_as_cold": true,
+  "n": 32,
+  "gpu_hit_tokens": 16000,
+  "lmcache_hit_tokens": 383
+ },
+ "wake_hit": {
+  "ttft_s": 0.897,
+  "same_as_cold": true,
+  "n": 32,
+  "gpu_hit_tokens": 0,
+  "lmcache_hit_tokens": 0
+ },
+ "sleep_s": 2.848,
+ "wake_s": 0.339,
+ "pass": false
+}

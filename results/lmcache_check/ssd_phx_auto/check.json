@@ -1,0 +1,77 @@
+{
+ "cold": {
+  "ttft_s": 0.46,
+  "same_as_cold": true,
+  "n": 32,
+  "gpu_hit_tokens": 0,
+  "lmcache_hit_tokens": 0,
+  "first_diff": null,
+  "ids_head": [
+   319,
+   197,
+   197,
+   5809,
+   62,
+   5809,
+   62,
+   5809
+  ]
+ },
+ "gpu_hit": {
+  "ttft_s": 0.038,
+  "same_as_cold": true,
+  "n": 32,
+  "gpu_hit_tokens": 8176,
+  "lmcache_hit_tokens": 16,
+  "first_diff": null,
+  "ids_head": [
+   319,
+   197,
+   197,
+   5809,
+   62,
+   5809,
+   62,
+   5809
+  ]
+ },
+ "lmc_hit": {
+  "ttft_s": 0.126,
+  "same_as_cold": true,
+  "n": 32,
+  "gpu_hit_tokens": 0,
+  "lmcache_hit_tokens": 8192,
+  "first_diff": null,
+  "ids_head": [
+   319,
+   197,
+   197,
+   5809,
+   62,
+   5809,
+   62,
+   5809
+  ]
+ },
+ "wake_hit": {
+  "ttft_s": 0.126,
+  "same_as_cold": true,
+  "n": 32,
+  "gpu_hit_tokens": 0,
+  "lmcache_hit_tokens": 8192,
+  "first_diff": null,
+  "ids_head": [
+   319,
+   197,
+   197,
+   5809,
+   62,
+   5809,
+   62,
+   5809
+  ]
+ },
+ "sleep_s": 2.895,
+ "wake_s": 0.347,
+ "pass": true
+}

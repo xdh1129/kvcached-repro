@@ -1,0 +1,16 @@
+{"id": "6:5:0:0", "instance": "g6_a1", "arrive_s": 7.4001, "cold": true, "evictions": 0, "ready_s": 7.9162, "swap_wait_s": 0.5161, "status": "proxy error: ClientConnectionResetError: Cannot write to closing transport", "done_s": 26.6872}
+{"id": "6:5:0:1", "instance": "g6_a1", "arrive_s": 29.2028, "cold": false, "evictions": 0, "ready_s": 29.2028, "swap_wait_s": 0.0, "status": "proxy error: ClientConnectionResetError: Cannot write to closing transport", "done_s": 50.1951}
+{"id": "6:2:0:0", "instance": "g6_a1", "arrive_s": 19.8035, "cold": false, "evictions": 0, "ready_s": 19.8035, "swap_wait_s": 0.0, "status": 200, "done_s": 60.7975}
+{"id": "7:2:0:0", "instance": "g7_a3", "arrive_s": 61.3876, "cold": true, "evictions": 0, "ready_s": 61.7486, "swap_wait_s": 0.361, "status": 200, "done_s": 68.5161}
+{"id": "6:3:0:0", "instance": "g6_a2", "arrive_s": 61.3857, "cold": true, "evictions": 1, "ready_s": 73.6555, "swap_wait_s": 12.2698, "status": 200, "done_s": 76.3058}
+{"id": "7:2:0:1", "instance": "g7_a3", "arrive_s": 68.5209, "cold": false, "evictions": 0, "ready_s": 68.5209, "swap_wait_s": 0.0, "status": 200, "done_s": 76.6278}
+{"id": "6:3:0:1", "instance": "g6_a2", "arrive_s": 76.9261, "cold": true, "evictions": 1, "ready_s": 89.7939, "swap_wait_s": 12.8678, "status": 200, "done_s": 91.5131}
+{"id": "7:0:0:0", "instance": "g7_a1", "arrive_s": 58.1829, "cold": true, "evictions": 0, "ready_s": 58.7167, "swap_wait_s": 0.5338, "status": 200, "done_s": 101.4804}
+{"id": "6:3:0:2", "instance": "g6_a2", "arrive_s": 92.4519, "cold": true, "evictions": 1, "ready_s": 103.9334, "swap_wait_s": 11.4815, "status": 200, "done_s": 105.9108}
+{"id": "6:3:0:3", "instance": "g6_a2", "arrive_s": 107.0299, "cold": true, "evictions": 0, "ready_s": 107.6455, "swap_wait_s": 0.6156, "status": 200, "done_s": 108.7774}
+{"id": "7:3:0:0", "instance": "g7_a1", "arrive_s": 61.3907, "cold": false, "evictions": 0, "ready_s": 61.3907, "swap_wait_s": 0.0, "status": 200, "done_s": 115.024}
+{"id": "7:5:0:0", "instance": "g7_a1", "arrive_s": 61.3924, "cold": false, "evictions": 0, "ready_s": 61.3924, "swap_wait_s": 0.0, "status": "proxy error: ClientConnectionResetError: Cannot write to closing transport", "done_s": 140.8156}
+{"id": "7:4:0:0", "instance": "g7_a1", "arrive_s": 61.3916, "cold": false, "evictions": 0, "ready_s": 61.3916, "swap_wait_s": 0.0, "status": 200, "done_s": 160.3484}
+{"id": "7:1:0:0", "instance": "g7_a1", "arrive_s": 61.3915, "cold": false, "evictions": 0, "ready_s": 61.3915, "swap_wait_s": 0.0, "status": 200, "done_s": 179.7755}
+{"id": "7:2:1:0", "instance": "g7_a1", "arrive_s": 83.9438, "cold": false, "evictions": 0, "ready_s": 83.9438, "swap_wait_s": 0.0, "status": 200, "done_s": 185.6323}
+{"id": "7:3:0:1", "instance": "g7_a1", "arrive_s": 119.2341, "cold": false, "evictions": 0, "ready_s": 119.2341, "swap_wait_s": 0.0, "status": 200, "done_s": 186.584}

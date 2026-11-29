@@ -1,0 +1,261 @@
+{
+ "model": "RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic",
+ "n_req": 8,
+ "max_tokens": 300,
+ "awake_gpu_mib": 72722,
+ "reference": [
+  {
+   "text": "The Roman Empire, one of the most powerful and influential civilizations in human history, has a rich and complex past that spans over 12 centuries. From its humble beginnings as a small city-state in central Italy to its rise as a dominant world power, the Roman Empire's history is marked by periods of significant growth, transformation, and decline.\n\nThe Roman Empire's history can be broadly divided into several distinct periods. The first period, known as the Roman Kingdom (753-509 BCE), saw the foundation of the city of Rome by Romulus and Remus, and the subsequent rule of seven kings. This period was marked by the development of Roman law, architecture, and governance, which would later become the foundation of the Roman Empire.\n\nThe second period, known as the Roman Republic (509-27 BCE), saw the overthrow of the monarchy and the establishment of a republican system of government. During this period, Rome expanded its territories through a series of conquests, including the Punic Wars against Carthage, and established itself as a major power in the Mediterranean. The Roman Republic was also marked by significant cultural and intellectual achievements, including the development of Latin literature, art, and architecture.\n\nThe third period, known as the Roman Empire (27 BCE-476 CE), saw the rise of the Roman Empire under the rule of the Julio-Claudian and Flavian dynasties. This period was marked by significant territorial expansion, including the conquest of Britain, Gaul, and Egypt, and",
+   "done_s": 19.502958059310913
+  },
+  {
+   "text": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of organic compounds, such as glucose. This process is essential for life on Earth, as it provides the energy and organic compounds needed to support the food chain. In this essay, we will explore the details of how photosynthesis works, including the light-dependent reactions, the light-independent reactions, and the overall equation for photosynthesis.\n\nThe light-dependent reactions, also known as the Hill reaction, occur in the thylakoid membranes of the chloroplasts. These reactions involve the absorption of light energy by pigments such as chlorophyll and other accessory pigments, which excites electrons and transfers them to a series of electron carriers. The energy from these electrons is used to generate ATP and NADPH, which are then used to power the light-independent reactions.\n\nThe light-independent reactions, also known as the Calvin cycle, occur in the stroma of the chloroplasts. These reactions involve the fixation of CO2 into organic compounds, such as glucose, using the ATP and NADPH produced in the light-dependent reactions. The Calvin cycle consists of three stages: carbon fixation, reduction, and regeneration. In the carbon fixation stage, CO2 is fixed into a three-carbon molecule called 3-phosphoglycerate (3-PGA) via the enzyme RuBisCO. In the reduction stage, 3-PGA is reduced to form glyc",
+   "done_s": 19.55873441696167
+  },
+  {
+   "text": "The rules of chess are a set of guidelines that govern the game of chess, a two-player strategy board game. The game is played on a square board with 64 squares, arranged in an 8x8 grid. The rules of chess are designed to ensure that the game is played fairly and that both players have an equal chance of winning.\nThe game of chess starts with the setup of the board, where each player has 16 pieces: one king, one queen, two rooks, two knights, two bishops, and eight pawns. The objective of the game is to checkmate the opponent's king, which means that the king is under attack and cannot escape capture.\nThe rules of chess dictate that players take turns moving one piece at a time. A player can move a piece to an adjacent square, or they can capture an opponent's piece by landing on the square occupied by that piece. The rules also specify how each piece moves: the king can move one square in any direction, the queen can move any number of squares in any direction, the rook can move any number of squares horizontally or vertically, the bishop can move any number of squares diagonally, the knight moves in an L-shape, and the pawn can move forward one square but captures diagonally.\nIn addition to the basic movement rules, there are several special rules that apply to certain pieces. For example, the king can castle, which means that it can move three squares towards a rook,",
+   "done_s": 19.559361457824707
+  },
+  {
+   "text": "The design of TCP congestion control is a complex and multifaceted topic that has been extensively studied and refined over the years. At its core, TCP congestion control is a mechanism that prevents network congestion by regulating the amount of data that can be sent over a network at any given time. This is achieved through a variety of algorithms and techniques that work together to ensure that data is transmitted efficiently and reliably.\n\nOne of the key components of TCP congestion control is the concept of a \"congestion window.\" This is a variable that determines the maximum amount of data that can be sent at one time, and it is adjusted based on the level of congestion in the network. When the network is congested, the congestion window is reduced, and when the network is not congested, it is increased. This allows TCP to adapt to changing network conditions and prevent congestion from occurring in the first place.\n\nAnother important aspect of TCP congestion control is the use of \"acknowledgments\" (ACKs). When a packet of data is sent, the receiver sends an ACK back to the sender to confirm that the packet was received successfully. If an ACK is not received within a certain time period, the sender assumes that the packet was lost and retransmits it. This process is known as \"retransmission,\" and it helps to ensure that data is delivered reliably over the network.\n\nIn addition to the congestion window and ACKs, TCP congestion control also uses a variety of other algorithms and techniques to manage congestion.",
+   "done_s": 19.56062912940979
+  },
+  {
+   "text": "The life cycle of stars is a complex and fascinating process that has captivated astronomers and scientists for centuries. From their formation in giant molecular clouds to their eventual demise in a supernova explosion, stars undergo a series of transformations that shape their structure, composition, and ultimate fate. In this essay, we will explore the various stages of a star's life cycle, from protostar formation to white dwarf remnants, and examine the physical processes that drive these changes.\n\nThe life cycle of a star begins with the collapse of a giant molecular cloud, a vast region of interstellar gas and dust. As the cloud collapses, it begins to spin faster and faster, causing it to flatten into a disk shape. At the center of this disk, a protostar forms, surrounded by a swirling disk of material. The protostar continues to collapse, with its core becoming increasingly hot and dense. As the core reaches temperatures of around 15 million Kelvin, nuclear fusion begins, marking the birth of a new star.\n\nThe main sequence stage of a star's life cycle is the longest and most stable phase, during which the star fuses hydrogen into helium in its core. This process releases a vast amount of energy, which is emitted as light and heat, making the star shine. The main sequence stage can last for millions or billions of years, depending on the star's mass. More massive stars have shorter lifetimes, as they burn through their fuel more quickly, while less massive stars can live for billions",
+   "done_s": 19.55993914604187
+  },
+  {
+   "text": "Baking sourdough bread is a complex and nuanced process that requires patience, dedication, and a deep understanding of the intricacies involved. At its core, sourdough bread is made using a natural starter culture instead of commercial yeast, which gives it a unique flavor and texture. The journey to creating a perfect loaf of sourdough bread begins with the creation or acquisition of a sourdough starter. This starter is a mixture of wild yeast and bacteria that ferments the sugars in the dough, producing lactic acid and creating the bread's characteristic tang.\n\nThe process of creating a sourdough starter from scratch can take anywhere from 7 to 14 days, during which time a mixture of flour and water is allowed to ferment, capturing the wild yeast and bacteria present in the environment. This mixture is fed regularly to encourage the growth of the microorganisms, gradually becoming more active and bubbly as it matures. Once the starter is active and healthy, it can be used to leaven bread, replacing the need for commercial yeast.\n\nThe next step in baking sourdough bread is mixing the dough. This involves combining the sourdough starter with flour, water, salt, and sometimes other ingredients like whole grains or nuts. The ratio of starter to flour and water is crucial, as it affects the final texture and flavor of the bread. A higher proportion of starter can result in a more sour taste, while a lower proportion may produce a milder flavor. The mixing process itself is",
+   "done_s": 19.563461542129517
+  },
+  {
+   "text": "The French Revolution, which began in 1789 and lasted for over a decade, was a complex and multifaceted event that was caused by a variety of factors. Some of the most significant causes of the French Revolution include the financial crisis, the social and economic inequality, the Enlightenment ideas, the absolute monarchy, the burden of taxation, the food shortages, and the influence of the American Revolution.\nOne of the primary causes of the French Revolution was the financial crisis that France was facing in the late 18th century. The country was deeply in debt from the Seven Years' War and the American Revolutionary War, and the burden of taxation was falling heavily on the common people. The nobility and clergy, on the other hand, were exempt from paying taxes, which further exacerbated the financial crisis. The financial crisis was also worsened by the lavish spending of King Louis XVI and his wife, Marie Antoinette, who were known for their extravagant lifestyle and love of luxury.\n\nAnother significant cause of the French Revolution was the social and economic inequality that existed in France at the time. The country was divided into three estates: the nobility, the clergy, and the commoners. The nobility and clergy held vast amounts of power and wealth, while the commoners were forced to live in poverty and were denied basic rights and freedoms. The social and economic inequality was further exacerbated by the fact that the nobility and clergy were exempt from paying taxes, while the commoners were forced to bear the",
+   "done_s": 19.563130378723145
+  },
+  {
+   "text": "Vaccines play a crucial role in protecting individuals and communities from infectious diseases by training the immune system to recognize and fight pathogens. The process of how vaccines train the immune system is complex and involves multiple steps, starting from the introduction of the vaccine to the body and ending with the development of long-term immunity.\n\nWhen a vaccine is administered, it contains a piece of a pathogen, such as a virus or bacteria, or a weakened or inactivated form of the pathogen. This piece of the pathogen is recognized by the immune system as foreign, triggering an immune response. The immune system responds to the vaccine in the same way it would respond to the actual pathogen, by activating immune cells, such as T cells and B cells, to fight the perceived infection.\n\nThe first step in the immune response is the activation of dendritic cells, which are a type of immune cell that recognizes and engulfs foreign particles, including the vaccine. The dendritic cells then process the vaccine and present it to T cells, which are a type of immune cell that plays a central role in the immune response. The T cells recognize the vaccine as foreign and become activated, leading to the production of cytokines, which are signaling molecules that coordinate the immune response.\n\nThe activated T cells then stimulate B cells, which are another type of immune cell that produces antibodies. Antibodies are proteins that recognize and bind to specific pathogens, marking them for destruction. The B cells produce antibodies that are specific to the vaccine",
+   "done_s": 19.563772916793823
+  }
+ ],
+ "noise": {
+  "compare": [
+   {
+    "match": true,
+    "common_prefix_chars": 1517,
+    "ref_chars": 1517
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1469,
+    "ref_chars": 1469
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1392,
+    "ref_chars": 1392
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1541,
+    "ref_chars": 1541
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1516,
+    "ref_chars": 1516
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1495,
+    "ref_chars": 1495
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1552,
+    "ref_chars": 1552
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1590,
+    "ref_chars": 1590
+   }
+  ],
+  "all_match": true
+ },
+ "restore": {
+  "events": {
+   "gpu": 6,
+   "sleep_start_s": 2.0092411041259766,
+   "sleep_end_s": 27.480114936828613,
+   "asleep_gpu_mib": 2930,
+   "wake_start_s": 30.611273765563965,
+   "wake_end_s": 33.43268585205078,
+   "requests_in_flight_at_sleep": 8
+  },
+  "outputs": [
+   {
+    "text": "The Roman Empire, one of the most powerful and influential civilizations in human history, has a rich and complex past that spans over 12 centuries. From its humble beginnings as a small city-state in central Italy to its rise as a dominant world power, the Roman Empire's history is marked by periods of significant growth, transformation, and decline.\n\nThe Roman Empire's history can be broadly divided into several distinct periods. The first period, known as the Roman Kingdom (753-509 BCE), saw the foundation of the city of Rome by Romulus and Remus, and the subsequent rule of seven kings. This period was marked by the development of Roman law, architecture, and governance, which would later become the foundation of the Roman Empire.\n\nThe second period, known as the Roman Republic (509-27 BCE), saw the overthrow of the monarchy and the establishment of a republican system of government. During this period, Rome expanded its territories through a series of conquests, including the Punic Wars against Carthage, and established itself as a major power in the Mediterranean. The Roman Republic was also marked by significant cultural and intellectual achievements, including the development of Latin literature, art, and architecture.\n\nThe third period, known as the Roman Empire (27 BCE-476 CE), saw the rise of the Roman Empire under the rule of the Julio-Claudian and Flavian dynasties. This period was marked by significant territorial expansion, including the conquest of Britain, Gaul, and Egypt, and",
+    "done_s": 49.846049547195435
+   },
+   {
+    "text": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy in the form of organic compounds, such as glucose. This process is essential for life on Earth, as it provides the energy and organic compounds needed to support the food chain. In this essay, we will explore the details of how photosynthesis works, including the light-dependent reactions, the light-independent reactions, and the overall equation for photosynthesis.\n\nThe light-dependent reactions, also known as the Hill reaction, occur in the thylakoid membranes of the chloroplasts. These reactions involve the absorption of light energy by pigments such as chlorophyll and other accessory pigments, which excites electrons and transfers them to a series of electron carriers. The energy from these electrons is used to generate ATP and NADPH, which are then used to power the light-independent reactions.\n\nThe light-independent reactions, also known as the Calvin cycle, occur in the stroma of the chloroplasts. These reactions involve the fixation of CO2 into organic compounds, such as glucose, using the ATP and NADPH produced in the light-dependent reactions. The Calvin cycle consists of three stages: carbon fixation, reduction, and regeneration. In the carbon fixation stage, CO2 is fixed into a three-carbon molecule called 3-phosphoglycerate (3-PGA) via the enzyme RuBisCO. In the reduction stage, 3-PGA is reduced to form glyc",
+    "done_s": 49.902398109436035
+   },
+   {
+    "text": "The rules of chess are a set of guidelines that govern the game of chess, a two-player strategy board game. The game is played on a square board with 64 squares, arranged in an 8x8 grid. The rules of chess are designed to ensure that the game is played fairly and that both players have an equal chance of winning.\nThe game of chess starts with the setup of the board, where each player has 16 pieces: one king, one queen, two rooks, two knights, two bishops, and eight pawns. The objective of the game is to checkmate the opponent's king, which means that the king is under attack and cannot escape capture.\nThe rules of chess dictate that players take turns moving one piece at a time. A player can move a piece to an adjacent square, or they can capture an opponent's piece by landing on the square occupied by that piece. The rules also specify how each piece moves: the king can move one square in any direction, the queen can move any number of squares in any direction, the rook can move any number of squares horizontally or vertically, the bishop can move any number of squares diagonally, the knight moves in an L-shape, and the pawn can move forward one square but captures diagonally.\nIn addition to the basic movement rules, there are several special rules that apply to certain pieces. For example, the king can castle, which means that it can move three squares towards a rook,",
+    "done_s": 49.903958559036255
+   },
+   {
+    "text": "The design of TCP congestion control is a complex and multifaceted topic that has been extensively studied and refined over the years. At its core, TCP congestion control is a mechanism that prevents network congestion by regulating the amount of data that can be sent over a network at any given time. This is achieved through a variety of algorithms and techniques that work together to ensure that data is transmitted efficiently and reliably.\n\nOne of the key components of TCP congestion control is the concept of a \"congestion window.\" This is a variable that determines the maximum amount of data that can be sent at one time, and it is adjusted based on the level of congestion in the network. When the network is congested, the congestion window is reduced, and when the network is not congested, it is increased. This allows TCP to adapt to changing network conditions and prevent congestion from occurring in the first place.\n\nAnother important aspect of TCP congestion control is the use of \"acknowledgments\" (ACKs). When a packet of data is sent, the receiver sends an ACK back to the sender to confirm that the packet was received successfully. If an ACK is not received within a certain time period, the sender assumes that the packet was lost and retransmits it. This process is known as \"retransmission,\" and it helps to ensure that data is delivered reliably over the network.\n\nIn addition to the congestion window and ACKs, TCP congestion control also uses a variety of other algorithms and techniques to manage congestion.",
+    "done_s": 49.90303921699524
+   },
+   {
+    "text": "The life cycle of stars is a complex and fascinating process that has captivated astronomers and scientists for centuries. From their formation in giant molecular clouds to their eventual demise in a supernova explosion, stars undergo a series of transformations that shape their structure, composition, and ultimate fate. In this essay, we will explore the various stages of a star's life cycle, from protostar formation to white dwarf remnants, and examine the physical processes that drive these changes.\n\nThe life cycle of a star begins with the collapse of a giant molecular cloud, a vast region of interstellar gas and dust. As the cloud collapses, it begins to spin faster and faster, causing it to flatten into a disk shape. At the center of this disk, a protostar forms, surrounded by a swirling disk of material. The protostar continues to collapse, with its core becoming increasingly hot and dense. As the core reaches temperatures of around 15 million Kelvin, nuclear fusion begins, marking the birth of a new star.\n\nThe main sequence stage of a star's life cycle is the longest and most stable phase, during which the star fuses hydrogen into helium in its core. This process releases a vast amount of energy, which is emitted as light and heat, making the star shine. The main sequence stage can last for millions or billions of years, depending on the star's mass. More massive stars have shorter lifetimes, as they burn through their fuel more quickly, while less massive stars can live for billions",
+    "done_s": 49.90341520309448
+   },
+   {
+    "text": "Baking sourdough bread is a complex and nuanced process that requires patience, dedication, and a deep understanding of the intricacies involved. At its core, sourdough bread is made using a natural starter culture instead of commercial yeast, which gives it a unique flavor and texture. The journey to creating a perfect loaf of sourdough bread begins with the creation or acquisition of a sourdough starter. This starter is a mixture of wild yeast and bacteria that ferments the sugars in the dough, producing lactic acid and creating the bread's characteristic tang.\n\nThe process of creating a sourdough starter from scratch can take anywhere from 7 to 14 days, during which time a mixture of flour and water is allowed to ferment, capturing the wild yeast and bacteria present in the environment. This mixture is fed regularly to encourage the growth of the microorganisms, gradually becoming more active and bubbly as it matures. Once the starter is active and healthy, it can be used to leaven bread, replacing the need for commercial yeast.\n\nThe next step in baking sourdough bread is mixing the dough. This involves combining the sourdough starter with flour, water, salt, and sometimes other ingredients like whole grains or nuts. The ratio of starter to flour and water is crucial, as it affects the final texture and flavor of the bread. A higher proportion of starter can result in a more sour taste, while a lower proportion may produce a milder flavor. The mixing process itself is",
+    "done_s": 49.90722346305847
+   },
+   {
+    "text": "The French Revolution, which began in 1789 and lasted for over a decade, was a complex and multifaceted event that was caused by a variety of factors. Some of the most significant causes of the French Revolution include the financial crisis, the social and economic inequality, the Enlightenment ideas, the absolute monarchy, the burden of taxation, the food shortages, and the influence of the American Revolution.\nOne of the primary causes of the French Revolution was the financial crisis that France was facing in the late 18th century. The country was deeply in debt from the Seven Years' War and the American Revolutionary War, and the burden of taxation was falling heavily on the common people. The nobility and clergy, on the other hand, were exempt from paying taxes, which further exacerbated the financial crisis. The financial crisis was also worsened by the lavish spending of King Louis XVI and his wife, Marie Antoinette, who were known for their extravagant lifestyle and love of luxury.\n\nAnother significant cause of the French Revolution was the social and economic inequality that existed in France at the time. The country was divided into three estates: the nobility, the clergy, and the commoners. The nobility and clergy held vast amounts of power and wealth, while the commoners were forced to live in poverty and were denied basic rights and freedoms. The social and economic inequality was further exacerbated by the fact that the nobility and clergy were exempt from paying taxes, while the commoners were forced to bear the",
+    "done_s": 49.90695643424988
+   },
+   {
+    "text": "Vaccines play a crucial role in protecting individuals and communities from infectious diseases by training the immune system to recognize and fight pathogens. The process of how vaccines train the immune system is complex and involves multiple steps, starting from the introduction of the vaccine to the body and ending with the development of long-term immunity.\n\nWhen a vaccine is administered, it contains a piece of a pathogen, such as a virus or bacteria, or a weakened or inactivated form of the pathogen. This piece of the pathogen is recognized by the immune system as foreign, triggering an immune response. The immune system responds to the vaccine in the same way it would respond to the actual pathogen, by activating immune cells, such as T cells and B cells, to fight the perceived infection.\n\nThe first step in the immune response is the activation of dendritic cells, which are a type of immune cell that recognizes and engulfs foreign particles, including the vaccine. The dendritic cells then process the vaccine and present it to T cells, which are a type of immune cell that plays a central role in the immune response. The T cells recognize the vaccine as foreign and become activated, leading to the production of cytokines, which are signaling molecules that coordinate the immune response.\n\nThe activated T cells then stimulate B cells, which are another type of immune cell that produces antibodies. Antibodies are proteins that recognize and bind to specific pathogens, marking them for destruction. The B cells produce antibodies that are specific to the vaccine",
+    "done_s": 49.907522439956665
+   }
+  ],
+  "compare": [
+   {
+    "match": true,
+    "common_prefix_chars": 1517,
+    "ref_chars": 1517
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1469,
+    "ref_chars": 1469
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1392,
+    "ref_chars": 1392
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1541,
+    "ref_chars": 1541
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1516,
+    "ref_chars": 1516
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1495,
+    "ref_chars": 1495
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1552,
+    "ref_chars": 1552
+   },
+   {
+    "match": true,
+    "common_prefix_chars": 1590,
+    "ref_chars": 1590
+   }
+  ],
+  "all_match": true
+ },
+ "control": {
+  "events": {
+   "gpu": 6,
+   "sleep_start_s": 2.0086913108825684,
+   "sleep_end_s": 5.981037378311157,
+   "asleep_gpu_mib": 2930,
+   "wake_start_s": 9.115500211715698,
+   "wake_end_s": 11.852267026901245,
+   "requests_in_flight_at_sleep": 8
+  },
+  "outputs": [
+   {
+    "text": "The Roman Empire, the v . v . v . v . v the , aassistant\n\n## Step , aassistant\n\nThe final answer is the \"The final answer to . v, a \"The final answer to . . v,assistant\n\nThe final answer is . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . the \u201c_\u201d (D , \u201cThe first appeared first at . . . . . .. \u201cThe first-line: \u201cThe first-line \u201cThe final LATECThe final answer is . . . . . . the \u201cThe final answer is the \u201c.scalablytyped 0 . . . . . .. \u201cThe final,\u201d Journal of . the \u201c. \u201cThe final answer \u201c.scalablytypedassistant\n\n## Step 1 . the \u201cThe final answer is. \u201cThe final,\u201d he. \u201cThe final answer \u201c.scalablytypedassistantThe final answer \u201c.scalablytyped\n\n## Step 1 . a",
+    "done_s": 28.26088547706604
+   },
+   {
+    "text": "Photosynthesis of v theassistant\n\nI v . v . v . v the time . v a view,\" he v aassistant\n\nI v, a word of v, a new . vassistant\n\nI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . the \u201cI a \u201cIt\u2019s,\u201d said, the \u201cI the \u201cI . . . . the \u201cI .. \u201cI the \u201cI . . . . the \u201cI the \u201cI the \u201cI the \u201cI the \u201cThe first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first appeared first",
+    "done_s": 28.316564083099365
+   },
+   {
+    "text": "The rules in v the rules the, . v . v . v . v.assistant.com\n\n## Step , the name it v, a certain way, a more . vStep  following the next step of v Step 2 . . . v\nThe final answer is . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . the \u201c_Tc2 a \u201cI aassistant\n\n## Step  \u201cThe following the \u201c. The New aassistant\n\nThe following the \u201c\nThe final answer is . . . . . . the \u201c. \u201c.getRandom House of . . . . . the \u201c.set of . , \u201c.scalablytypedassistant\n\nThe final answer is the \u201c\nThe best\u201d(\u201ct . . . .. \u201c.scalablytypedassistant\n\n## Step 1 ..getRandom\nThe final answer is theassistant\n\nThe final answer is.scalablytyped the \u201c. Step 1 . . . .. \u201c.scalablytypedassistant\n\n## Step 1 . a \u201c. The \u201c. \u201c.scalablytypedassistant\n\n## Step 1 . a\u20ac\ufffdIassistant\n\nThe final answer is.{align*}assistant\n\nThe",
+    "done_s": 28.317034244537354
+   },
+   {
+    "text": "The design and the v . v . v . v . v . v the time . v the Seybold{1 v aassistant\n\n## Step , a a Day, a more . v, a.m-wrapped-text-align=\"justify\">center; \"The final answer is the question: what?\">https://assistant<|_Tassistant<|_Tassistant\n\nThe final answer to . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . the \"The final answer was . . . . . . . . . . . the \"The final answer was. The  \u201c_PRESIDENTITYP. The New. The \u201cI.Add a\u20ac\ufffd\\nd theassistant\n\n## Step 1 . . the \u201cI. \u201cThe final LATEXtrafficiently, andassistant\n\nThe final answer;baseballparking the \u201cI . . . . a comment: \u201cThe final LATEXtrafficiently, I. The \u201c. The \u201c. The \u201c.getRandom House of . a case in . a href=\"https://www.get the \u201c.assistant\n\n## Step 1 . a\u20ac\ufffd from a href=\"https://www.abbreviated",
+    "done_s": 28.31798815727234
+   },
+   {
+    "text": "The life.  __ the v . v . v . v . v the ___.T the__ of v a , the ___, I the ___.getPrice,, a less\nThe best answer to . . vThe best answer to . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . the mostThe text-align: \u201c_TThe text{ \u201c_TThe text{ \u201cThe textbf\ufffd\\(\\u . , \u201cThe final answer \u201cThe final answer is . the \u201c_Passistant the \u201c_P the \u201c_T \u201cThe final answer \u201cThe final \u201c_TThe final \u201c.setosa\u201d\\(\\(\u201c_O \u201cThe final \u201c. \u201c. \u201c. \u201c. \u201c. \u201c. \u201c. \u201c. \u201cThe final \u201c.getResources\u201d(\u201d(\u201d(in , \u201c.getResources\u201d(\u201d(r. \u201c.getResources \u201c.scalablytyped \u201c.scalablytyped \u201c.scalablytyped \u201c.scalablytyped \u201c.scalablytyped \u201c.scalablytyped \u201c.scalablytyped \u201c.scalablytyped \u201c.scalablytypedassistant",
+    "done_s": 28.317516088485718
+   },
+   {
+    "text": "B the the the the the the the the v . v . v . v . v thet v.assistant-for-it\n\n##Q . v, the \"assistant\n\n## Step , aassistant\n\nThe final answer is the following the instructions:\n\nThe final answer is the final answer to . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . the \u201cThe final was . . . . . . . . the \u201cThe final\u201d (0 . . . . . . . . . the \u201c\\(\\u . a \u201cI. \u201cThe final answer is . the \u201c_\u201d C\nThe final\n\n## Step 1 . the \u201cThe final answer is . a \u201cThe final answer is .. \u201cThe final\u201d\\(\\(\u201c[...]\u201d(\u201d(\u201d(g the \u201c.scalablytypedassistant\n\n## Step 1 . , \u201c. The \u201c. The \u201c. Step  \u201c.scalablytypedassistant\n\nThe final answer is the \u201c. \u201c. The \u201c.scalablytypedassistant\n\nThe final answer \u201c.rats, but the \u201c. The \u201c.assistant\n\n",
+    "done_s": 28.321555852890015
+   },
+   {
+    "text": "The value to v the and . v . v . v . v . v the time . v. Step ,,,, a the second other . v, it v the _expression of v the _expression of vexpression of v the _expression of vocation of vantage point of vocationassistant.\n\nThe best wayexpression of . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . the \u201cI, and the \u201cThe final answer is . . . . . . the \u201cI by , \u201cThe final answer is the \u201c_Mexpression of . . . . . the \u201c_M the \u201c_HANALWAYS TO BEGREAT!_PROMANALWAYS TOC \u201c. \u201c. \u201cThe best, \u201cThe best\u201d (Cassistant\n\n## Step 1 .. The New , \u201c.setlength: \u201c.setlength, and the \u201c.getenvisional . by the \u201c.scalablytyped \u201c. The \u201c.scalablytyped \u201c.scalablytypedassistant of . a\u20ac\ufffd of . the \u201c.scalablytypedassistant\n\n## Step ",
+    "done_s": 28.32125186920166
+   },
+   {
+    "text": "V the v . v the a . v . v . v thet v the time . v the rightassistant\n\nFor theassistant\n\nTheassistant\n\nI v, the\n\nYou can theassistant\n\nI v, the\nassistant\n\nThe final answer is the assistant\n\nI vassistant\n\nThe final answer is the assistant\n\nThe final answer is . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . the \u201cThe \u201cThe \u201cThe \u201cThe \u201cThe \u201cThe \u201cThe \u201cThe \u201cThe \u201cThe \u201cThe \u201cThe following\u201d (2019",
+    "done_s": 28.321911334991455
+   }
+  ],
+  "compare": [
+   {
+    "match": false,
+    "common_prefix_chars": 18,
+    "ref_chars": 1517
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 15,
+    "ref_chars": 1469
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 10,
+    "ref_chars": 1392
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 11,
+    "ref_chars": 1541
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 8,
+    "ref_chars": 1516
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 1,
+    "ref_chars": 1495
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 4,
+    "ref_chars": 1552
+   },
+   {
+    "match": false,
+    "common_prefix_chars": 1,
+    "ref_chars": 1590
+   }
+  ],
+  "all_match": false
+ }
+}
