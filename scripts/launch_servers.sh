@@ -92,15 +92,22 @@ while IFS=$'\t' read -r name model gpu port; do
     tiered_env=()
     if [[ -n "${TIERED_WEIGHTS:-}" ]]; then
         mkdir -p "$TIERED_ROOT/$name"
-        tiered_env=(TIERED_DIR="$TIERED_ROOT/$name" TIERED_LOG="$RUN_DIR/tiered_${name}.jsonl")
+        tiered_env=(TIERED_DIR="$TIERED_ROOT/$name" TIERED_LOG="$RUN_DIR/tiered_${name}.jsonl"
+                    TIERED_REQ_LOG="$RUN_DIR/reqstats_${name}.jsonl" TIERED_KVXFER_LOG="$RUN_DIR/kvxfer_${name}.jsonl"
+                    TIERED_KVOFF_LOG="$RUN_DIR/kvoff_${name}.jsonl")
         if [[ -f "$RUN_DIR/instance_paths.tsv" ]]; then
             paths=$(awk -F'\t' -v n="$name" '$1 == n {print $2}' "$RUN_DIR/instance_paths.tsv")
             [[ -n "$paths" ]] && tiered_env+=(TIERED_WEIGHTS="${paths%+*}" TIERED_KV="${paths#*+}")
         fi
     fi
+    # optional <run_dir>/instance_args.tsv: "name<TAB>extra vllm serve args" (word-split; JSON without spaces)
+    inst_args=()
+    if [[ -f "$RUN_DIR/instance_args.tsv" ]]; then
+        read -ra inst_args <<< "$(awk -F'\t' -v n="$name" '$1 == n {print $2}' "$RUN_DIR/instance_args.tsv")"
+    fi
     env "${tiered_env[@]}" CUDA_VISIBLE_DEVICES=$gpu KVCACHED_IPC_NAME="kvc_${name}_${port}" setsid vllm serve "$model" \
         --host localhost --port "$port" \
-        "${common_args[@]}" "${mode_args[@]}" > "$log" 2>&1 < /dev/null &
+        "${common_args[@]}" "${mode_args[@]}" ${VLLM_EXTRA_ARGS:-} "${inst_args[@]}" > "$log" 2>&1 < /dev/null &
     pid=$!
     printf '%s\t%s\t%s\n' "$name" "$port" "$pid" >> "$RUN_DIR/servers.tsv"
     if ! wait_healthy "$port" "$pid"; then

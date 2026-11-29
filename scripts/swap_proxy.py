@@ -55,6 +55,12 @@ Writes to <run_dir>:
                         arrive_s, ready_s, swap_wait_s, cold (needed a wake),
                         evictions (sleeps done to make room), done_s, status
 
+--reclaim-idle (with --keep): every --poll-s, if an awake instance has had queued requests
+for >= --starve-s and NVML free memory <= --pressure-free-gib, the least recently used
+awake instance with no request in flight is put to sleep (reason "reclaim_idle:...").
+Without it an idle neighbour that woke earlier keeps its memory until some other wake
+needs room, and a busy instance short of KV pages waits forever.
+
 --schedule <ref run_dir> (with --keep): replays the sleeps and wakes of a reference
 run instead of deciding them, so that configs that differ only in the offload
 path see the same evictions at the same times. Times are taken relative to the
@@ -107,13 +113,15 @@ class Instance:
 
 class Proxy:
     def __init__(self, run_dir, headroom_mib, keep=False, min_resident_s=5.0, kv_pressure=False,
-                 pressure_free_mib=6144, starve_s=1.0, pressure_cooldown_s=2.0, poll_s=0.5):
+                 pressure_free_mib=6144, starve_s=1.0, pressure_cooldown_s=2.0, poll_s=0.5,
+                 reclaim_idle=False):
         self.run_dir = run_dir
         self.headroom_mib = headroom_mib
         self.keep, self.min_resident_s = keep, min_resident_s
         self.schedule = None  # set by load_schedule (--schedule)
         self.pull_after_s = 1.0  # a scheduled wake that does not fit this long pulls the next sleep forward
         self.kv_pressure, self.pressure_free_mib = kv_pressure, pressure_free_mib
+        self.reclaim_idle = reclaim_idle
         self.starve_s, self.pressure_cooldown_s, self.poll_s = starve_s, pressure_cooldown_s, poll_s
         self.t0 = time.time()
         self.instances = {}
@@ -283,6 +291,21 @@ class Proxy:
             busy = [i for i in awake if i.inflight > 0]
             frozen = [i for i in mine if not i.awake and i.inflight > 0]
             _, free = self.used_free_mib(gpu)
+            # --reclaim-idle: an awake instance queues for KV while the GPU is full and a neighbour
+            # sits idle (no request in flight): put the idle one to sleep. Its wake comes with its
+            # next request, as usual.
+            starved_awake = [i for i in starved if i.awake]
+            idle = [i for i in awake if i.inflight == 0 and i not in starved]
+            if self.reclaim_idle and starved_awake and idle and free <= self.pressure_free_mib:
+                victim = min(idle, key=lambda i: i.last_used)
+                async with self.cond[gpu]:
+                    if victim.awake and victim.inflight == 0:
+                        await self._swap(victim, "sleep", "reclaim_idle:" + ",".join(
+                            f"{i.name}={queued.get(i.name, 0)}" for i in starved_awake))
+                        self.cond[gpu].notify_all()
+                continue
+            if not self.kv_pressure:
+                continue
             if (not starved or free > self.pressure_free_mib or len(busy) + len(frozen) < 2
                     or now - last_evict < self.pressure_cooldown_s):
                 continue
@@ -467,6 +490,8 @@ async def main():
                     help="with --keep: a woken instance with requests in flight is not evicted before this")
     ap.add_argument("--kv-pressure", action="store_true",
                     help="with --keep: time-share a GPU whose busy instances are short of KV memory")
+    ap.add_argument("--reclaim-idle", action="store_true",
+                    help="with --keep: sleep an idle instance when an awake one queues on a full GPU")
     ap.add_argument("--pressure-free-gib", type=float, default=6.0,
                     help="KV pressure when NVML free memory is at or below this")
     ap.add_argument("--starve-s", type=float, default=1.0,
@@ -484,7 +509,8 @@ async def main():
         args.kv_pressure = False
 
     proxy = Proxy(args.run_dir, int(args.headroom_gib * 1024), args.keep, args.min_resident_s, args.kv_pressure,
-                  int(args.pressure_free_gib * 1024), args.starve_s, args.pressure_cooldown_s, args.poll_s)
+                  int(args.pressure_free_gib * 1024), args.starve_s, args.pressure_cooldown_s, args.poll_s,
+                  args.reclaim_idle and args.keep)
     # force_close: an instance asleep for a while lets uvicorn close idle keep-alive
     # connections; reusing one fails the next request with ServerDisconnectedError.
     if args.schedule:
@@ -493,11 +519,16 @@ async def main():
                                           connector=aiohttp.TCPConnector(limit=0, force_close=True))
     app = web.Application(client_max_size=64 * MIB)
     app.router.add_get("/health", lambda _: web.Response(text="ok"))
+    # for a global router: per instance gpu, awake, inflight, and each GPU's NVML free MiB
+    app.router.add_get("/state", lambda _: web.json_response({
+        "instances": {i.name: {"gpu": i.gpu, "awake": i.awake, "inflight": i.inflight,
+                               "need_mib": i.need_mib} for i in proxy.instances.values()},
+        "free_mib": {str(g): proxy.used_free_mib(g)[1] for g in proxy.handles}}))
     app.router.add_post("/{name}/{path:.*}", proxy.handle)
     runner = web.AppRunner(app)
     await runner.setup()
     await web.TCPSite(runner, "localhost", args.port).start()
-    if args.kv_pressure:
+    if args.kv_pressure or proxy.reclaim_idle:
         for gpu in proxy.handles:
             asyncio.get_running_loop().create_task(proxy.kv_pressure_loop(gpu))
     print(f"swap proxy on :{args.port}; wake sizes (MiB): "

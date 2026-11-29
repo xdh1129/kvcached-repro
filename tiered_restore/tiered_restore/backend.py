@@ -165,9 +165,9 @@ class TieredBackend(SleepModeBackend):
             raise ValueError("TIERED_SPLIT_FRAC needs 0 < f < 1, TIERED_WEIGHTS=dram, TIERED_KV=gds|ssd|phoenix "
                              "and weights saved every sleep")
         self.meet = _env("TIERED_MEET", "")
-        if self.meet and (self.weights_path != "dram" or self.kv_path != "dram" or self.split_frac
+        if self.meet and (self.weights_path != "dram" or self.kv_path not in ("dram", "recompute") or self.split_frac
                           or self.save_once or self.meet not in ("phoenix", "gds", "ssd")):
-            raise ValueError("TIERED_MEET=phoenix|gds|ssd needs TIERED_WEIGHTS=dram, TIERED_KV=dram, "
+            raise ValueError("TIERED_MEET=phoenix|gds|ssd needs TIERED_WEIGHTS=dram, TIERED_KV=dram|recompute, "
                              "no TIERED_SPLIT_FRAC and weights saved every sleep")
         self.meet_chunks = (int(_env("TIERED_MEET_DRAM_MB", "128")) << 20, int(_env("TIERED_MEET_SSD_MB", "256")) << 20)
         self.mirrored = False  # the static weights are on the meet store
@@ -317,9 +317,10 @@ class TieredBackend(SleepModeBackend):
                        split_total_bytes=total, split_ssd_bytes=ssd,
                        **{f"split_ssd_{kind}_bytes": sum(n for _, n, _ in regions) for kind, regions in tail})
         else:
-            save_jobs = {"weights": (wstore, w_parts if save_weights else w_parts[1:]),
-                         "kv": (self.stores[self.kv_path], kv_parts)}
-            self.load_jobs = {"weights": (wstore, w_parts), "kv": (self.stores[self.kv_path], kv_parts)}
+            save_jobs = {"weights": (wstore, w_parts if save_weights else w_parts[1:])}
+            self.load_jobs = {"weights": (wstore, w_parts)}
+            if self.kv_path != "recompute":  # recompute: no KV store, the KV is dropped
+                save_jobs["kv"] = self.load_jobs["kv"] = (self.stores[self.kv_path], kv_parts)
             if self.meet and not self.mirrored:  # once: the static weights never change
                 save_jobs["mirror"] = (self.stores[self.meet], w_parts[:1])
                 rec["meet_mirror_bytes"] = rec["weights_bytes"]
@@ -445,14 +446,15 @@ class TieredBackend(SleepModeBackend):
                 if to_gpu and not paced and len(parts_nz) > 1 and hasattr(store, "load_many"):
                     # one store session for all kinds (Phoenix: one open/close, one batch), so the
                     # next kind does not wait behind the session teardown's device sync
-                    calls = [lambda: store.load_many(parts_nz)]
+                    calls = [(lambda: store.load_many(parts_nz), parts_nz)]
                 else:
                     # paced weights: load in groups of ~256 MiB, sleeping to hold the target rate
-                    calls = [(lambda kind=kind, g=g: store.load(kind, g) if to_gpu else store.save(kind, g))
+                    calls = [((lambda kind=kind, g=g: store.load(kind, g) if to_gpu else store.save(kind, g)),
+                              [(kind, g)] if to_gpu else None)
                              for kind, regions in parts_nz
                              for g in (_groups(regions, 256 << 20) if paced else [regions])]
-                for call in calls:
-                    st = call()
+                for call, call_parts in calls:
+                    st = _phx_retry(store, call, call_parts)
                     for k, v in st.items():
                         if k == "data_start_t":
                             span[0] = min(span[0], v)
@@ -563,3 +565,26 @@ class TieredBackend(SleepModeBackend):
         if self.log_path:
             with self.log_lock, open(self.log_path, "a") as f:  # job threads log "dram" events too
                 f.write(json.dumps(rec) + "\n")
+
+
+def _phx_retry(store, call, parts):
+    """Phoenix registers a fresh GPU staging pool on every open; with fragmented GPU memory the
+    kernel can reject it (phxfs_open -EINVAL). Retry once, then read the same files via GDS
+    (PhoenixStore is a GdsStore). Saves and other stores are called as is."""
+    if getattr(store, "name", None) != "phoenix" or parts is None:
+        return call()
+    for attempt in range(2):
+        try:
+            return call()
+        except RuntimeError as e:
+            if "phxfs_open" not in str(e):
+                raise
+            logger.warning("tiered: %s (attempt %d)", e, attempt + 1)
+            time.sleep(0.05)
+    from .stores import GdsStore
+    logger.warning("tiered: Phoenix open failed twice; loading through GDS")
+    st = {}
+    for kind, regions in parts:
+        for k, v in GdsStore.load(store, kind, regions).items():
+            st[k] = v if k.startswith("data_") else st.get(k, 0) + v
+    return st
