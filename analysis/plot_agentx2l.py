@@ -1,10 +1,12 @@
-"""Three figures for the least-loaded AgentX round-2 runs (results/agentx2l_g67_<path>).
+"""Three figures for the AgentX round-2 runs results/<prefix>_<path> (default prefix agentx2l_g67:
+least-loaded; agentx2f_g67: fixed workload).
 
   1. L-request TTFT breakdown per path (stacked bar of mean seconds)
   2. Data-movement timeline of one path: DRAM / SSD jobs per GPU and when both GPUs overlap
   3. GPU stall share of the workload per path and GPU, with the contention-caused part
 
-Usage: plot_agentx2l.py <out_dir> [timeline path, default dram+phoenix]
+Usage: plot_agentx2l.py <out_dir> [timeline path[,path...], default dram+phoenix] [prefix]
+Output files are named <prefix without _g67>_*.png.
 """
 
 import os
@@ -35,8 +37,15 @@ plt.rcParams.update({
 })
 
 
+PREFIX = "agentx2l_g67"
+
+
 def run_dir(p):
-    return os.path.join(ROOT, f"agentx2l_g67_{p}")
+    return os.path.join(ROOT, f"{PREFIX}_{p}")
+
+
+def tag():
+    return PREFIX.replace("_g67", "")
 
 
 def fig_ttft(res, out):
@@ -61,7 +70,7 @@ def fig_ttft(res, out):
     ax.set_title("L 的 TTFT 大部分是排隊，資料搬移只佔幾秒", loc="left", color=INK, fontsize=13)
     ax.legend(handles=[Patch(color=c, label=l) for c, (_, l) in zip(C, parts)], ncol=3, frameon=False,
               loc="upper center", bbox_to_anchor=(0.5, -0.16), fontsize=9.5)
-    fig.savefig(os.path.join(out, "agentx2l_ttft_breakdown.png"))
+    fig.savefig(os.path.join(out, f"{tag()}_ttft_breakdown.png"))
     plt.close(fig)
 
 
@@ -104,7 +113,7 @@ def fig_timeline(path, res, out):
     ax.grid(axis="y", visible=False)
     ax.axhline(2.5, color=GRID, linewidth=1)
     ax.set_title(f"{path}：兩張 GPU 同時搬資料的時段(黑色)", loc="left", color=INK, fontsize=13)
-    fig.savefig(os.path.join(out, f"agentx2l_contention_timeline_{path}.png"))
+    fig.savefig(os.path.join(out, f"{tag()}_contention_timeline_{path}.png"))
     plt.close(fig)
 
 
@@ -128,21 +137,27 @@ def fig_stall(res, out):
     ax.set_xlim(0, max(res[p]["stall"][g]["stall_share"] for p in PATHS for g in (6, 7)) * 100 * 1.75)
     ax.set_xlabel("佔 workload 總時間 (%)")
     ax.grid(axis="y", visible=False)
-    ax.set_title("GPU stall 只佔總時間 1–4%，contention 造成的更少", loc="left", color=INK, fontsize=13)
+    sh = [res[p]["stall"][g]["stall_share"] * 100 for p in PATHS for g in (6, 7)]
+    ax.set_title(f"GPU stall 只佔總時間 {min(sh):.0f}–{max(sh):.0f}%，contention 造成的更少", loc="left",
+                 color=INK, fontsize=13)
     ax.legend(handles=[Patch(color=C[0], label="stall (swap wait + frozen)"),
                        Patch(color=C[1], label="其中 contention 多出的部分")],
               frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.12), fontsize=9.5)
-    fig.savefig(os.path.join(out, "agentx2l_stall_share.png"))
+    fig.savefig(os.path.join(out, f"{tag()}_stall_share.png"))
     plt.close(fig)
 
 
 def main():
+    global PREFIX
     out = sys.argv[1]
-    tl = sys.argv[2] if len(sys.argv) > 2 else "dram+phoenix"
+    tls = (sys.argv[2] if len(sys.argv) > 2 else "dram+phoenix").split(",")
+    if len(sys.argv) > 3:
+        PREFIX = sys.argv[3]
     os.makedirs(out, exist_ok=True)
     res = {p: analyze(run_dir(p)) for p in PATHS}
     fig_ttft(res, out)
-    fig_timeline(tl, res[tl], out)
+    for tl in tls:
+        fig_timeline(tl, res[tl], out)
     fig_stall(res, out)
 
 
