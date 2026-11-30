@@ -3,7 +3,7 @@ least-loaded; agentx2f_g67: fixed workload).
 
   1. L-request TTFT breakdown per path (stacked bar of mean seconds)
   2. Data-movement timeline of one path: DRAM / SSD jobs per GPU and when both GPUs overlap
-  3. GPU stall share of the workload per path and GPU, with the contention-caused part
+  3. GPU stall share of the workload per path and GPU, split into swap wait and frozen
 
 Usage: plot_agentx2l.py <out_dir> [timeline path[,path...], default dram+phoenix] [prefix]
 Output files are named <prefix without _g67>_*.png.
@@ -137,31 +137,40 @@ def fig_timeline(path, res, out):
 
 
 def fig_stall(res, out):
-    fig, ax = plt.subplots(figsize=(8.5, 4.8))
-    labels, y = [], 0
-    ys = []
+    """GPU stall per path and GPU as a share of the workload, split into swap wait and frozen.
+    Both are unions over the GPU's requests and can overlap in time (one request waits for a
+    wake while another is frozen), so the bar stacks swap wait only | both at once | frozen only,
+    which sums to the stall (counted once)."""
+    GRAY = "#9a9a9a"
+    segs = [("Swap wait only", C[1], "white"), ("Swap wait and frozen at once", GRAY, "white"),
+            ("Frozen only", C[2], INK)]
+    fig, ax = plt.subplots(figsize=(9, 5.2))
+    labels, ys, y = [], [], 0
+    xmax = max(res[p]["stall"][g]["stall_share"] for p in PATHS for g in (6, 7)) * 100 * 1.22
     for p in PATHS:
+        W = res[p]["workload_s"]
         for g in (6, 7):
             s = res[p]["stall"][g]
-            stall, ex = s["stall_share"] * 100, s["contention_share"] * 100
-            ax.barh(y, stall - ex, height=0.62, color=C[0], edgecolor="white", linewidth=2)
-            ax.barh(y, ex, left=stall - ex, height=0.62, color=C[1], edgecolor="white", linewidth=0.5)
-            ax.text(stall + 0.08, y, f"{stall:.1f}%   (contention: {s['contention_share_of_stall']:.1%} of stall)",
-                    va="center", color=INK, fontsize=10)
+            both = s["both_s"]
+            vals = [(s["swap_wait_s"] - both) / W * 100, both / W * 100, (s["frozen_s"] - both) / W * 100]
+            left = 0.0
+            for v, (_, col, ink) in zip(vals, segs):
+                ax.barh(y, v, left=left, height=0.62, color=col, edgecolor="white", linewidth=1.2)
+                if v >= 0.035 * xmax:
+                    ax.text(left + v / 2, y, f"{v:.1f}%", ha="center", va="center", fontsize=9, color=ink)
+                left += v
+            ax.text(left + 0.012 * xmax, y, f"{s['stall_share'] * 100:.1f}%", va="center", color=INK,
+                    fontsize=10.5, fontweight="bold")
             labels.append(f"{p} · GPU {g}")
             ys.append(y)
             y -= 1
         y -= 0.5
     ax.set_yticks(ys, labels)
-    ax.set_xlim(0, max(res[p]["stall"][g]["stall_share"] for p in PATHS for g in (6, 7)) * 100 * 1.75)
+    ax.set_xlim(0, xmax)
     ax.set_xlabel("Share of total workload time (%)")
     ax.grid(axis="y", visible=False)
-    sh = [res[p]["stall"][g]["stall_share"] * 100 for p in PATHS for g in (6, 7)]
-    ax.set_title(f"GPU stall is {min(sh):.0f}–{max(sh):.0f}% of the workload; contention adds even less",
-                 loc="left", color=INK, fontsize=13)
-    ax.legend(handles=[Patch(color=C[0], label="stall (swap wait + frozen)"),
-                       Patch(color=C[1], label="of which: extra from contention")],
-              frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.12), fontsize=9.5)
+    ax.legend(handles=[Patch(color=c, label=l) for l, c, _ in segs], frameon=False, ncol=3,
+              loc="upper center", bbox_to_anchor=(0.5, -0.12), fontsize=9.5)
     fig.savefig(os.path.join(out, f"{tag()}_stall_share.png"))
     plt.close(fig)
 

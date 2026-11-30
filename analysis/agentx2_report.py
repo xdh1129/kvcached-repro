@@ -261,17 +261,18 @@ def analyze(run):
             solo[(tier, op)] = st.median(rates) if rates else None
     stall = {}
     for g in gpus:
-        iv = []
+        iv_sw, iv_fr = [], []
         for x in rows:
             if x["gpu"] != g:
                 continue
             r = next(r for r in reqs if r["id"] == x["id"])
             if x["swap_wait"] > 0:
-                iv.append([r["sent_t"], r["sent_t"] + x["swap_wait"]])
+                iv_sw.append([r["sent_t"], r["sent_t"] + x["swap_wait"]])
             if x["frozen"] > 0:
                 adm = r["sent_t"] + x["swap_wait"]
-                iv += intersect([[adm, r["first_token_t"]]], union(asleep.get(f"g{g}_a{ {'L': 1, 'M': 2, 'S': 3}[x['target']] }", [])))
-        su = union(iv)
+                iv_fr += intersect([[adm, r["first_token_t"]]], union(asleep.get(f"g{g}_a{ {'L': 1, 'M': 2, 'S': 3}[x['target']] }", [])))
+        su_sw, su_fr = union(iv_sw), union(iv_fr)
+        su = union(iv_sw + iv_fr)
         extra = []
         other = [o for o in gpus if o != g]
         for j in J:
@@ -287,6 +288,10 @@ def analyze(run):
         ex_s = total(intersect(union(extra), su))
         W = res["workload_s"]
         stall[g] = {"stall_s": total(su), "stall_share": total(su) / W, "contention_extra_s": ex_s,
+                    # swap wait / frozen each as the union over the GPU's requests; both_s: seconds
+                    # where one request waited for a wake while another was frozen (stall_s counts it once)
+                    "swap_wait_s": total(su_sw), "frozen_s": total(su_fr),
+                    "both_s": total(intersect(su_sw, su_fr)),
                     "contention_share": ex_s / W, "contention_share_of_stall": ex_s / total(su) if total(su) else float("nan"),
                     "wakes": sum(1 for s in swaps if int(s["gpu"]) == g and s["action"] == "wake")}
     res["stall"] = stall
