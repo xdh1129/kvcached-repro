@@ -1,0 +1,2 @@
+schedule: 126 requests from /home/poc/xdh/kvcached-repro/configs/agentx/schedule2_ll_126.jsonl
+12 lanes on GPUs ['6', '7'], duration inf s

@@ -1,0 +1,14 @@
+schedule: 126 requests from /home/poc/xdh/kvcached-repro/configs/agentx/schedule2_ll_126.jsonl
+12 lanes on GPUs ['6', '7'], duration inf s
+g6 lane 5: ran out of sessions before the deadline
+g7 lane 5: ran out of sessions before the deadline
+g6 lane 4: ran out of sessions before the deadline
+g7 lane 0: ran out of sessions before the deadline
+g6 lane 1: ran out of sessions before the deadline
+g6 lane 3: ran out of sessions before the deadline
+g7 lane 4: ran out of sessions before the deadline
+g6 lane 2: ran out of sessions before the deadline
+g7 lane 3: ran out of sessions before the deadline
+g6 lane 0: ran out of sessions before the deadline
+g7 lane 2: ran out of sessions before the deadline
+g7 lane 1: ran out of sessions before the deadline

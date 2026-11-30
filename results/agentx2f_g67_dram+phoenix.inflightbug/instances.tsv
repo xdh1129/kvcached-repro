@@ -1,0 +1,6 @@
+g6_a1	RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic	6	33001
+g6_a2	Qwen/Qwen3-Coder-30B-A3B-Instruct	6	33002
+g6_a3	Qwen/Qwen3-14B	6	33003
+g7_a1	RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic	7	33004
+g7_a2	Qwen/Qwen3-Coder-30B-A3B-Instruct	7	33005
+g7_a3	Qwen/Qwen3-14B	7	33006

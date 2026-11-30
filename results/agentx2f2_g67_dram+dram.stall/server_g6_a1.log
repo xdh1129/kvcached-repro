@@ -1,0 +1,1786 @@
+[kvcached][INFO][2026-11-30 12:35:37][patch_base.py:98] Applying 16 patches for vllm
+INFO 11-30 12:35:39 [nixl_utils.py:32] Setting UCX_RCACHE_MAX_UNRELEASED to '1024' to avoid a rare memory leak in UCX when using NIXL.
+WARNING 11-30 12:35:39 [nixl_utils.py:62] NIXL is not available
+WARNING 11-30 12:35:39 [nixl_utils.py:64] NIXL agent config is not available
+[kvcached][INFO][2026-11-30 12:35:40][nixl_compat.py:155] Patched NixlConnector for kvcached PD disagg compatibility
+[kvcached][INFO][2026-11-30 12:35:40][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:40][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:40][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:40][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:40][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:40][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:40][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:40][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:40][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:40][patch_base.py:178] Successfully patched vllm: nixl_connector_compat, elastic_block_pool, engine_core, mp_client, core_engine_proc_manager, model_runner_v2, kv_layout_v2, gpu_worker, hybrid_block_size_align, kv_cache_coordinator, allocate_slots, mamba_partial_tail
+(APIServer pid=844021) INFO 11-30 12:35:41 [api_utils.py:347] 
+(APIServer pid=844021) INFO 11-30 12:35:41 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=844021) INFO 11-30 12:35:41 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.30.0
+(APIServer pid=844021) INFO 11-30 12:35:41 [api_utils.py:347]   █▄█▀ █     █     █     █  model   RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic
+(APIServer pid=844021) INFO 11-30 12:35:41 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=844021) INFO 11-30 12:35:41 [api_utils.py:347] 
+(APIServer pid=844021) INFO 11-30 12:35:41 [api_utils.py:286] non-default args: {'model_tag': 'RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic', 'host': 'localhost', 'port': 33001, 'model': 'RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic', 'max_model_len': 65536, 'enable_sleep_mode': True, 'kv_cache_dtype': 'fp8', 'moe_backend': 'triton', 'kv_transfer_config': KVTransferConfig(kv_connector='OffloadingConnector', engine_id='47e94740-de54-48c8-af8f-01d54b352317', kv_buffer_device='cuda', kv_buffer_size=1000000000.0, kv_role='kv_both', kv_rank=None, kv_parallel_size=1, kv_ip='127.0.0.1', kv_port=14579, kv_connector_extra_config={'cpu_bytes_to_use': 51539607552}, kv_connector_module_path=None, enable_permute_local_kv=False, kv_load_failure_policy='fail')}
+(APIServer pid=844021) WARNING 11-30 12:35:41 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_EXTRA_ARGS
+(APIServer pid=844021) WARNING 11-30 12:35:41 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_USE_V1
+(APIServer pid=844021) INFO 11-30 12:35:41 [model.py:618] Enabling cumem allocator because sleep mode requires it.
+(APIServer pid=844021) INFO 11-30 12:35:42 [model.py:692] Resolved architecture: LlamaForCausalLM
+(APIServer pid=844021) INFO 11-30 12:35:42 [model.py:2030] Using max model len 65536
+(APIServer pid=844021) INFO 11-30 12:35:42 [cache.py:343] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(APIServer pid=844021) INFO 11-30 12:35:42 [scheduler.py:288] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(APIServer pid=844021) INFO 11-30 12:35:42 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+[kvcached][INFO][2026-11-30 12:35:47][patch_base.py:98] Applying 16 patches for vllm
+WARNING 11-30 12:35:49 [nixl_utils.py:62] NIXL is not available
+WARNING 11-30 12:35:49 [nixl_utils.py:64] NIXL agent config is not available
+[kvcached][INFO][2026-11-30 12:35:49][nixl_compat.py:155] Patched NixlConnector for kvcached PD disagg compatibility
+[kvcached][INFO][2026-11-30 12:35:49][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:49][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:49][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:49][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:50][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:50][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:50][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:50][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:50][version_utils.py:199] Detected vllm version: 0.30.0
+[kvcached][INFO][2026-11-30 12:35:50][patch_base.py:178] Successfully patched vllm: nixl_connector_compat, elastic_block_pool, engine_core, mp_client, core_engine_proc_manager, model_runner_v2, kv_layout_v2, gpu_worker, hybrid_block_size_align, kv_cache_coordinator, allocate_slots, mamba_partial_tail
+(EngineCore pid=844385) [kvcached][INFO][2026-11-30 12:35:51][interfaces.py:112] kvcached async scheduler enabled
+(EngineCore pid=844385) INFO 11-30 12:35:51 [core.py:123] Initializing a V1 LLM engine (v0.30.0) with config: model='RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic', speculative_config=None, tokenizer='RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=65536, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=compressed-tensors, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=fp8, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='triton', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=844385) INFO 11-30 12:35:51 [parallel_state.py:1827] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_aa8b7bcb0a02459298ac71930d4e35a4 backend=nccl
+(EngineCore pid=844385) INFO 11-30 12:35:51 [parallel_state.py:2267] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=844385) INFO 11-30 12:35:51 [gpu_worker.py:441] Using V2 Model Runner
+(EngineCore pid=844385) Worker 0 IPC listener started at /tmp/kvcached-tp-kvc_g6_a1_33001-07401755/w0.sock
+(EngineCore pid=844385) INFO 11-30 12:35:52 [model_runner.py:396] Loading model from scratch...
+(EngineCore pid=844385) INFO 11-30 12:35:52 [__init__.py:758] Selected CutlassFP8ScaledMMLinearKernel for CompressedTensorsW8A8Fp8
+(EngineCore pid=844385) INFO 11-30 12:35:52 [deep_gemm.py:192] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(EngineCore pid=844385) INFO 11-30 12:35:52 [deep_gemm.py:219] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+(EngineCore pid=844385) INFO 11-30 12:35:52 [deep_gemm.py:136] DeepGEMM E8M0 enabled on current platform.
+(EngineCore pid=844385) INFO 11-30 12:35:52 [cuda.py:538] Using FLASHINFER attention backend out of potential backends: ['FLASHINFER', 'TRITON_ATTN'].
+(EngineCore pid=844385) INFO 11-30 12:35:54 [weight_utils.py:895] Filesystem type for checkpoints: EXT4. Checkpoint size: 67.68 GiB. Available RAM: 796.64 GiB.
+(EngineCore pid=844385) INFO 11-30 12:35:54 [weight_utils.py:918] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=844385) Loading safetensors checkpoint shards:   0% Completed | 0/15 [00:00<?, ?it/s]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:   7% Completed | 1/15 [00:00<00:13,  1.01it/s]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  13% Completed | 2/15 [00:02<00:13,  1.04s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  20% Completed | 3/15 [00:03<00:12,  1.05s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  27% Completed | 4/15 [00:04<00:11,  1.08s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  33% Completed | 5/15 [00:05<00:10,  1.09s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  40% Completed | 6/15 [00:06<00:09,  1.06s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  47% Completed | 7/15 [00:07<00:08,  1.05s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  53% Completed | 8/15 [00:08<00:07,  1.06s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  60% Completed | 9/15 [00:09<00:06,  1.05s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  67% Completed | 10/15 [00:10<00:05,  1.04s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  73% Completed | 11/15 [00:11<00:04,  1.05s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  80% Completed | 12/15 [00:12<00:03,  1.02s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  87% Completed | 13/15 [00:13<00:02,  1.01s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards:  93% Completed | 14/15 [00:14<00:01,  1.01s/it]
+(EngineCore pid=844385) Loading safetensors checkpoint shards: 100% Completed | 15/15 [00:15<00:00,  1.07it/s]
+(EngineCore pid=844385) Loading safetensors checkpoint shards: 100% Completed | 15/15 [00:15<00:00,  1.02s/it]
+(EngineCore pid=844385) 
+(EngineCore pid=844385) INFO 11-30 12:36:10 [default_loader.py:430] Loading weights took 15.34 seconds
+(EngineCore pid=844385) INFO 11-30 12:36:11 [model_runner.py:428] Model loading took 67.72 GiB memory and 19.061661 seconds
+(EngineCore pid=844385) INFO 11-30 12:36:11 [topk_topp_sampler.py:78] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=844385) WARNING 11-30 12:36:11 [utils.py:311] KV connector cache layout LBHNC does not satisfy every supported set; valid layouts: ['BLNHC', 'BLHNC']. Using BLNHC instead.
+(EngineCore pid=844385) INFO 11-30 12:36:11 [utils.py:320] Using BLNHC KV cache layout.
+(EngineCore pid=844385) INFO 11-30 12:36:12 [caching.py:343] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=81
+(EngineCore pid=844385) INFO 11-30 12:36:12 [decorators.py:313] Directly load AOT compilation from path /home/poc/.cache/vllm/torch_compile_cache/torch_aot_compile/08653649cb7b0ae1601466757be407b42ca6022c138c48426b23ff0e4f0f74c9/rank_0_0/model
+(EngineCore pid=844385) INFO 11-30 12:36:12 [monitor.py:53] torch.compile took 0.19 s in total
+(EngineCore pid=844385) INFO 11-30 12:36:14 [monitor.py:81] Initial profiling/warmup run took 1.90 s
+(EngineCore pid=844385) INFO 11-30 12:36:15 [flashinfer.py:909] FlashInfer resolved query dtypes: prefill=torch.bfloat16, decode=torch.bfloat16, decode_backend=xqa, kv_cache_dtype=torch.float8_e4m3fn, arch=sm120
+(EngineCore pid=844385) Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:08,  5.63it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:07,  6.13it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:07,  6.26it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:07,  6.40it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:07,  6.50it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:06,  6.62it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:06,  6.70it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:06,  6.75it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:06,  6.88it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:01<00:05,  7.00it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:01<00:05,  7.15it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:01<00:05,  7.24it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:01<00:05,  7.27it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:02<00:05,  7.25it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:02<00:04,  7.31it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:02<00:04,  7.30it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:02<00:04,  7.72it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:02<00:04,  8.06it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:02<00:03,  8.29it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:02<00:03,  8.48it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:02<00:03,  8.45it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:02<00:03,  8.58it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:03<00:03,  8.58it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:03<00:03,  8.50it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:03<00:02,  9.26it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:03<00:02,  9.30it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:03<00:02,  9.37it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:03<00:02,  9.44it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:03<00:02,  9.59it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:04<00:01,  9.94it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:04<00:01, 10.46it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:04<00:01, 10.75it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:04<00:01, 11.06it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:04<00:00, 11.36it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:04<00:00, 11.42it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:05<00:00, 11.69it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:05<00:00, 11.66it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:05<00:00, 11.75it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:05<00:00, 11.82it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:05<00:00,  9.04it/s]
+(EngineCore pid=844385) Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:00<00:00,  7.24it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  7.32it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  7.31it/s]
+(EngineCore pid=844385) INFO 11-30 12:36:21 [model_runner.py:1066] Graph capturing finished in 7 secs, took 1.08 GiB
+(EngineCore pid=844385) [kvcached][WARNING][2026-11-30 12:36:22][patches.py:3012] Using kvcached process-local KV capacity: budget=93816034427 bytes, weights=72717042176 bytes, torch_peak=1711329792 bytes, cudagraph=1331691520 bytes (ignored), available=19387662459 bytes; whole-device non-torch and CUDA Graph deltas are ignored
+(EngineCore pid=844385) INFO 11-30 12:36:22 [kv_cache_utils.py:2395] GPU KV cache size: 118,320 tokens, Maximum concurrency for 65,536 tokens per request: 1.81x
+(EngineCore pid=844385) INFO 11-30 12:36:22 [factory.py:62] Creating v1 connector with name: OffloadingConnector and engine_id: 47e94740-de54-48c8-af8f-01d54b352317
+(EngineCore pid=844385) WARNING 11-30 12:36:22 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+(EngineCore pid=844385) INFO 11-30 12:36:22 [factory.py:57] Creating offloading spec with name: CPUOffloadingSpec
+(EngineCore pid=844385) [kvcached][INFO][2026-11-30 12:36:22][model_runner_v2.py:226] kvcached MRV2 persistent allocation: pools=80 page_bytes=32768 blocks=7395 layout=BLNHC
+(EngineCore pid=844385) INFO 11-30 12:36:22 [shared_offload_region.py:140] Created mmap file /dev/shm/vllm_offload_47e94740-de54-48c8-af8f-01d54b352317.mmap (51.54 GB)
+(EngineCore pid=844385) INFO 11-30 12:36:22 [shared_offload_region.py:200] Unlinked mmap file /dev/shm/vllm_offload_47e94740-de54-48c8-af8f-01d54b352317.mmap
+(EngineCore pid=844385) INFO 11-30 12:36:30 [gpu_worker.py:764] Allocating 1 CPU tensors...
+(EngineCore pid=844385) INFO 11-30 12:36:31 [kernel_warmup.py:172] JIT kernel warmup starting.
+(EngineCore pid=844385) INFO 11-30 12:36:31 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=844385) INFO 11-30 12:36:32 [kernel_warmup.py:438] Using FlashInfer autotune cache file: /home/poc/.cache/vllm/flashinfer_autotune_cache/0.6.18.post1/120f/dfccef24b2eea6826cfd419a510793432c39b923bf6d33152bc23ed42c404a74/autotune_configs.json
+(EngineCore pid=844385) 2026-11-30 12:36:32,262 - INFO - autotuner.py:2789 - flashinfer.jit: [Autotuner]: Loaded 0 configs from /home/poc/.cache/vllm/flashinfer_autotune_cache/0.6.18.post1/120f/dfccef24b2eea6826cfd419a510793432c39b923bf6d33152bc23ed42c404a74/autotune_configs.json
+(EngineCore pid=844385) 2026-11-30 12:36:32,262 - INFO - autotuner.py:972 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=844385) INFO 11-30 12:36:32 [kernel_warmup.py:359] Running FlashInfer autotune with 8192 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192).
+(EngineCore pid=844385) 2026-11-30 12:36:32,308 - INFO - autotuner.py:995 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=844385) 2026-11-30 12:36:32,358 - INFO - autotuner.py:2652 - flashinfer.jit: [Autotuner]: Saved 0 configs to /home/poc/.cache/vllm/flashinfer_autotune_cache/0.6.18.post1/120f/dfccef24b2eea6826cfd419a510793432c39b923bf6d33152bc23ed42c404a74/autotune_configs.json (0 new, 0 from previous config)
+(EngineCore pid=844385) INFO 11-30 12:36:32 [kernel_warmup.py:280] Warming up FlashInfer attention.
+(EngineCore pid=844385) Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:08,  6.01it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:07,  6.45it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:07,  6.56it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:07,  6.64it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:06,  6.71it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:06,  6.78it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:06,  6.83it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:06,  6.88it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:05,  7.06it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:01<00:05,  7.21it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:01<00:05,  7.28it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:01<00:05,  7.38it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:01<00:05,  7.47it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:01<00:04,  7.55it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:02<00:04,  7.61it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:02<00:04,  7.63it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:02<00:04,  7.99it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:02<00:04,  8.25it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:02<00:03,  8.37it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:02<00:03,  8.55it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:02<00:03,  8.60it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:02<00:03,  8.71it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:03<00:03,  8.78it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:03<00:03,  8.83it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:03<00:02,  9.58it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:03<00:02,  9.64it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:03<00:02,  9.93it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:03<00:01, 10.16it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:03<00:01, 10.49it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:04<00:01, 10.84it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:04<00:01, 11.21it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:04<00:01, 11.46it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:04<00:00, 11.71it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:04<00:00, 11.63it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:04<00:00, 11.88it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:05<00:00, 12.11it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:05<00:00, 12.17it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:05<00:00, 12.28it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:05<00:00,  9.32it/s]
+(EngineCore pid=844385) Capturing CUDA graphs (FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   2%|▏         | 1/51 [00:00<00:06,  7.34it/s]Capturing CUDA graphs (FULL):   4%|▍         | 2/51 [00:00<00:06,  7.37it/s]Capturing CUDA graphs (FULL):   6%|▌         | 3/51 [00:00<00:06,  7.35it/s]Capturing CUDA graphs (FULL):   8%|▊         | 4/51 [00:00<00:06,  7.31it/s]Capturing CUDA graphs (FULL):  10%|▉         | 5/51 [00:00<00:06,  7.27it/s]Capturing CUDA graphs (FULL):  12%|█▏        | 6/51 [00:00<00:06,  7.33it/s]Capturing CUDA graphs (FULL):  14%|█▎        | 7/51 [00:00<00:05,  7.34it/s]Capturing CUDA graphs (FULL):  16%|█▌        | 8/51 [00:01<00:05,  7.38it/s]Capturing CUDA graphs (FULL):  18%|█▊        | 9/51 [00:01<00:05,  7.62it/s]Capturing CUDA graphs (FULL):  20%|█▉        | 10/51 [00:01<00:05,  7.77it/s]Capturing CUDA graphs (FULL):  22%|██▏       | 11/51 [00:01<00:05,  7.86it/s]Capturing CUDA graphs (FULL):  24%|██▎       | 12/51 [00:01<00:04,  7.90it/s]Capturing CUDA graphs (FULL):  25%|██▌       | 13/51 [00:01<00:04,  8.00it/s]Capturing CUDA graphs (FULL):  27%|██▋       | 14/51 [00:01<00:04,  8.07it/s]Capturing CUDA graphs (FULL):  29%|██▉       | 15/51 [00:01<00:04,  8.13it/s]Capturing CUDA graphs (FULL):  31%|███▏      | 16/51 [00:02<00:04,  8.19it/s]Capturing CUDA graphs (FULL):  33%|███▎      | 17/51 [00:02<00:03,  8.54it/s]Capturing CUDA graphs (FULL):  35%|███▌      | 18/51 [00:02<00:03,  8.90it/s]Capturing CUDA graphs (FULL):  37%|███▋      | 19/51 [00:02<00:03,  9.20it/s]Capturing CUDA graphs (FULL):  39%|███▉      | 20/51 [00:02<00:03,  9.42it/s]Capturing CUDA graphs (FULL):  41%|████      | 21/51 [00:02<00:03,  9.56it/s]Capturing CUDA graphs (FULL):  45%|████▌     | 23/51 [00:02<00:02,  9.72it/s]Capturing CUDA graphs (FULL):  47%|████▋     | 24/51 [00:02<00:02,  9.76it/s]Capturing CUDA graphs (FULL):  51%|█████     | 26/51 [00:03<00:02, 10.63it/s]Capturing CUDA graphs (FULL):  55%|█████▍    | 28/51 [00:03<00:02, 11.14it/s]Capturing CUDA graphs (FULL):  59%|█████▉    | 30/51 [00:03<00:01, 11.44it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 32/51 [00:03<00:01, 11.69it/s]Capturing CUDA graphs (FULL):  67%|██████▋   | 34/51 [00:03<00:01, 12.39it/s]Capturing CUDA graphs (FULL):  71%|███████   | 36/51 [00:03<00:01, 12.86it/s]Capturing CUDA graphs (FULL):  75%|███████▍  | 38/51 [00:03<00:00, 13.20it/s]Capturing CUDA graphs (FULL):  78%|███████▊  | 40/51 [00:04<00:00, 13.47it/s]Capturing CUDA graphs (FULL):  82%|████████▏ | 42/51 [00:04<00:00, 13.74it/s]Capturing CUDA graphs (FULL):  86%|████████▋ | 44/51 [00:04<00:00, 14.04it/s]Capturing CUDA graphs (FULL):  90%|█████████ | 46/51 [00:04<00:00, 14.50it/s]Capturing CUDA graphs (FULL):  94%|█████████▍| 48/51 [00:04<00:00, 14.69it/s]Capturing CUDA graphs (FULL):  98%|█████████▊| 50/51 [00:04<00:00, 14.86it/s]Capturing CUDA graphs (FULL): 100%|██████████| 51/51 [00:04<00:00, 10.55it/s]
+(EngineCore pid=844385) INFO 11-30 12:36:45 [model_runner.py:1066] Graph capturing finished in 11 secs, took 0.31 GiB
+(EngineCore pid=844385) INFO 11-30 12:36:45 [gpu_worker.py:825] CUDA graph pool memory: 0.31 GiB (actual), 1.24 GiB (estimated), difference: 0.93 GiB (296.9%).
+(EngineCore pid=844385) INFO 11-30 12:36:45 [gpu_worker.py:888] Free memory on device (94.41/94.97 GiB) on startup. Desired GPU memory utilization is (0.92, 87.37 GiB). Actual usage is 67.75 GiB for consumed memory (weights + non-torch), 1.56 GiB for peak activation, and 0.31 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=18894831739` (17.6 GiB) to fit into requested memory, or `--kv-cache-memory=26453224448` (24.64 GiB) to fully utilize gpu memory. Current kv cache memory in use is 18.06 GiB.
+(EngineCore pid=844385) INFO 11-30 12:36:46 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=844385) INFO 11-30 12:36:46 [torch_utils.py:287] Reducing Torch threads from 64 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=844385) INFO 11-30 12:36:46 [core.py:372] init engine (profile, create kv cache, warmup model) took 35.91 s (compilation: 0.19 s)
+(EngineCore pid=844385) INFO 11-30 12:36:48 [factory.py:62] Creating v1 connector with name: OffloadingConnector and engine_id: 47e94740-de54-48c8-af8f-01d54b352317
+(EngineCore pid=844385) WARNING 11-30 12:36:48 [base.py:217] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+(EngineCore pid=844385) INFO 11-30 12:36:48 [factory.py:57] Creating offloading spec with name: CPUOffloadingSpec
+(EngineCore pid=844385) [kvcached][INFO][2026-11-30 12:36:48][patches.py:1790] Prefix caching enabled for kvcached
+(EngineCore pid=844385) [kvcached][INFO][2026-11-30 12:36:48][patches.py:674] Prefix caching enabled for ElasticBlockPool
+Init C++ PageAllocator: num_layers=80, mem_size_per_layer=231MB, total_mem_size=18487MB, page_size=2MB, world_size=1, pp_rank=0, async_sched=1, contiguous_layout=1, enable_prealloc=1, num_kv_buffers=1, group_id=0, min_reserved_pages=5, max_reserved_pages=10
+(EngineCore pid=844385) [kvcached][INFO][2026-11-30 12:36:48][patches.py:1290] Installed physical release barrier for 1 vLLM workers
+(EngineCore pid=844385) INFO 11-30 12:36:48 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=844021) INFO 11-30 12:36:48 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=844021) WARNING 11-30 12:36:48 [__init__.py:44] SECURITY WARNING: Development endpoints are enabled! This should NOT be used in production!
+(APIServer pid=844021) INFO 11-30 12:36:48 [factories.py:76] Scale-out endpoints are disabled. Set --enable-scale-out to enable them.
+(APIServer pid=844021) INFO 11-30 12:36:49 [hf.py:642] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=844021) WARNING 11-30 12:36:49 [model.py:1772] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_p': 0.9}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=844021) INFO 11-30 12:36:49 [entry.py:139] Starting vLLM server on http://localhost:33001
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:61] Available routes are:
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /docs, Methods: GET, HEAD
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /load, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /version, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /health, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /metrics, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /tokenize, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /detokenize, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /v1/models, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /ping, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /ping, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /invocations, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /reset_prefix_cache, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /reset_mm_cache, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /reset_encoder_cache, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /pause, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /resume, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /abort_requests, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /is_paused, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /init_weight_transfer_engine, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /start_weight_update, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /start_draft_weight_update, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /update_weights, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /finish_weight_update, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /update_weight_version, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /weight_info, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /get_world_size, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /collective_rpc, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /server_info, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /sleep, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /wake_up, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /is_sleeping, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /v1/responses, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /v1/completions, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /v1/messages, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /generative_scoring, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=844021) INFO 11-30 12:36:49 [launcher.py:70] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=844021) INFO:     Started server process [844021]
+(APIServer pid=844021) INFO:     Waiting for application startup.
+(APIServer pid=844021) INFO:     Application startup complete.
+(APIServer pid=844021) INFO:     127.0.0.1:38248 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46126 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:36:50 [scheduler.py:2600] setting pause state to PAUSED_NEW
+(EngineCore pid=844385) INFO 11-30 12:36:50 [__init__.py:73] Using sleep-mode backend: tiered (weights=dram, kv=recompute, parallel=1)
+(APIServer pid=844021) INFO:     127.0.0.1:46150 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46162 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46164 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46172 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46182 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46192 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46200 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46214 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46226 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46238 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46250 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46252 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46254 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46264 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46266 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46270 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46276 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46288 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46304 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52084 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52100 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52102 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52118 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52120 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52130 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52140 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52144 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52146 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52162 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52170 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52178 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52184 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52198 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52204 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52220 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52230 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52236 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52238 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52254 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56178 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56182 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56188 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56204 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56214 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:37:12 [backend.py:564] tiered {"event": "suspend", "t_unix": 1796013410.827285, "n": 0, "weights_path": "dram", "kv_path": "recompute", "weights_saved": true, "weights_bytes": 73301753856, "weights_regions": 343, "weights_region_mib_p50": 80.0, "weights_bytes_in_regions_lt_64mib": 121634816, "state_regions": 0, "state_bytes": 0, "kv_pages": 0, "kv_bytes": 0, "parallel_save": true, "save_s": 21.85575979098212, "weights_save_bytes": 73301753856, "weights_save_host_bytes": 73301753856, "weights_save_alloc_s": 20.55687677799142, "weights_save_start_s": 0.0001497279736213386, "weights_save_end_s": 21.855684991984162, "weights_save_s": 21.85553526401054, "state_save_s": 0.0, "state_save_host_bytes": 0, "release_s": 0.2160483839979861, "cumem_released_bytes": 73301753856, "total_s": 22.07226895101485}
+(EngineCore pid=844385) INFO 11-30 12:37:12 [gpu_worker.py:276] Sleep mode freed 68.02 GiB memory, 4.52 GiB memory is still in use.
+(EngineCore pid=844385) INFO 11-30 12:37:12 [abstract.py:346] It took 22.075116 seconds to fall asleep.
+(APIServer pid=844021) INFO:     127.0.0.1:46142 - "POST /sleep?level=1 HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56222 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56232 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56236 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56248 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56254 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56270 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56278 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56280 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56294 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56298 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56308 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56316 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56326 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56328 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56340 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49410 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49416 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49430 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49436 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49442 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49456 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49464 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49468 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49474 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49486 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49500 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49506 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49522 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49536 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49538 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49544 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49552 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49554 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49566 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49582 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37062 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37074 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37080 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37086 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37102 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37110 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37122 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37128 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37134 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37146 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37148 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37150 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37156 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37172 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37182 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37196 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37206 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37220 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37232 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37240 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59042 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59054 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59064 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59072 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59086 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59092 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59106 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59108 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59118 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59126 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59138 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59148 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59152 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59164 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59172 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59174 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59180 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59186 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59196 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59212 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49992 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49996 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50008 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50016 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50032 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50040 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50054 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50060 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50062 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50074 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50086 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50100 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50114 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50118 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50122 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50130 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50134 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50140 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50156 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50168 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42494 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42498 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42508 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42524 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42540 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42550 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42558 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42560 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42568 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42572 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42582 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42592 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42600 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42614 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42620 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42632 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42644 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42660 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42674 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42680 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41124 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41130 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41132 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41148 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41150 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41156 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41170 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41182 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41194 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41196 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41204 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41208 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41218 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41234 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41246 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41262 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41272 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41286 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41300 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41310 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35760 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35768 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35784 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35798 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35802 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35804 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35816 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35820 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35832 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35846 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35852 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35866 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35882 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35896 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35910 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35918 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35934 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35946 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35958 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35966 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54890 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54900 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54908 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54916 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54926 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54932 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54940 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54948 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54954 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54960 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54962 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54974 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54978 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54984 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54988 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55002 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55012 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55016 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55028 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55032 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52968 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52972 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52974 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52980 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52994 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53010 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53020 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53032 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53038 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53040 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53054 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53060 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53072 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53078 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53082 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53096 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53106 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53108 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53124 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53132 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58644 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58646 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58654 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58656 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58662 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58664 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58674 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58686 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58692 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58704 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58716 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58718 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58724 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58738 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58740 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58748 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58750 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58756 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58762 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58774 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51346 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51360 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51370 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51374 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51378 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51384 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51400 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51410 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51424 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51430 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51432 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51446 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51462 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51468 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51474 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51486 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51498 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51504 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51516 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51522 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35448 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35458 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35468 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35482 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35492 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35500 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35510 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35520 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35530 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35536 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35552 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35564 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35578 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35588 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35594 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35608 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35620 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35622 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35626 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35640 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41348 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41354 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41360 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41376 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41382 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41384 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41392 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41404 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41412 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41422 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41432 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41438 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41448 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41458 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41466 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41482 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41492 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41504 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41520 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41524 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38050 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38060 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38074 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38082 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38092 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38100 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38112 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38120 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38130 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38138 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38140 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38148 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38154 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38156 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38170 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38182 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38194 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38208 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38216 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38228 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56266 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56282 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56296 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56308 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56312 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56320 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56322 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56326 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56340 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56342 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56350 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56364 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56378 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56382 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56384 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56394 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56402 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56414 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56426 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56428 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56332 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56344 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56352 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56354 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56366 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56372 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56384 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56388 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56394 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56398 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56404 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56410 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56416 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56420 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56422 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56426 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56442 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56458 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56472 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:56474 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48238 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48244 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48260 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48266 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48278 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48290 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48304 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48318 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48328 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48330 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48336 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48346 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48352 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48366 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48370 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48382 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48390 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48394 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48404 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48418 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53264 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53272 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53280 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53296 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53308 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53322 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53338 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53340 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53350 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53360 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53374 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53390 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53404 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53420 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53426 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53440 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53444 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53454 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53456 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53458 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46728 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46736 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46746 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46754 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46764 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46780 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46796 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46804 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46808 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46820 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46826 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46830 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46842 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46852 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46854 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46866 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46870 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46880 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46884 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46898 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59612 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59614 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59620 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59630 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59638 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59644 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59656 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59672 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59682 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59684 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59694 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59710 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59722 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59728 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59742 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59750 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59766 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59774 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59782 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59796 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43864 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43876 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43892 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43904 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43908 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43912 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43926 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43928 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43934 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43938 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43948 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43964 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43966 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43972 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43976 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43982 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43990 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43992 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43998 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:44000 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35836 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35840 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35846 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35862 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35864 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35874 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35880 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35884 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35892 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35908 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35910 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35918 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35928 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35938 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35954 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35970 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35984 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36000 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36014 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36020 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:39988 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40004 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40006 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40012 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40024 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40038 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40040 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40048 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40064 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40068 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40080 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40092 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40094 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40098 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40114 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40126 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40134 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40150 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40164 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40170 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49804 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49820 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49824 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49832 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49844 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49846 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49848 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49864 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49874 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49876 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49888 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49898 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49910 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49926 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49938 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49952 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49956 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49968 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49980 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49992 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53412 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53420 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53430 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53436 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53444 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53452 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53466 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53480 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53490 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53504 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53520 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53526 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53536 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53552 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53566 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53568 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53578 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53592 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53600 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:53608 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36288 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36300 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36308 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36322 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36326 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36342 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36348 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36362 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36372 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36374 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36390 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36392 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36404 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36410 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36414 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36420 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36428 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36432 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36434 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:36440 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46268 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46272 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46280 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46294 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46300 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46314 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46318 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46320 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46326 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46338 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46340 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46354 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46368 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46376 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46384 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46398 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46410 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46416 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46418 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46422 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41198 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41208 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41218 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41234 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41236 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41244 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41258 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41262 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41264 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41266 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41282 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41286 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41290 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41294 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41300 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41302 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41318 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41324 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41330 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41340 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33650 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33654 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33664 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33674 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33676 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33692 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33706 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33718 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33726 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33742 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33750 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33758 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33768 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33772 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33776 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33788 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33800 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33810 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33822 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:33836 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55306 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55312 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55326 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55340 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55352 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55368 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55382 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55398 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55402 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55410 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55412 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55418 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55432 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55442 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55450 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55464 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55466 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55474 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55476 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55482 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46956 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46964 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46976 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46978 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46992 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47002 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47016 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47020 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47028 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47042 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47058 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47072 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47076 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47086 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47096 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47102 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47104 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47120 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47134 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47148 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:45904 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:45920 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:45932 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:45934 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:45944 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:45946 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:45950 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:45966 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:45974 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:45986 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:42:35 [api_router.py:36] wake up the engine with tags: None
+(APIServer pid=844021) INFO:     127.0.0.1:46010 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46020 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46030 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:42:36 [backend.py:564] tiered {"event": "resume", "t_unix": 1796013755.4270182, "n": 0, "weights_path": "dram", "kv_path": "recompute", "parallel": true, "map_s": 0.19960123600321822, "debug_skip_kv_load": false, "weights_pace_gibs": null, "total_s": 1.4725636699877214, "weights_bytes": 73301753856, "weights_host_bytes": 73301753856, "weights_alloc_s": 0.0, "weights_start_s": 0.1999802819918841, "weights_end_s": 1.4715825699968264}
+(EngineCore pid=844385) INFO 11-30 12:42:36 [abstract.py:364] It took 1.473440 seconds to wake up tags {'kv_cache', 'weights'}.
+(EngineCore pid=844385) INFO 11-30 12:42:36 [scheduler.py:2600] setting pause state to UNPAUSED
+(APIServer pid=844021) INFO:     127.0.0.1:46002 - "POST /wake_up HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46036 - "POST /v1/completions HTTP/1.1" 200 OK
+(EngineCore pid=844385) WARNING 11-30 12:42:36 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=844021) INFO:     127.0.0.1:46052 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46064 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46076 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46084 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46100 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46112 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46116 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46128 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46140 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46142 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46156 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46170 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46174 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:46188 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37978 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37980 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:37994 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38002 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38010 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38020 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38026 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38032 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38040 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38042 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38054 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38060 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38074 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38078 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38086 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38096 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38102 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38108 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38120 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38122 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38136 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38150 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38156 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38170 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38184 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38196 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38202 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38208 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38220 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38234 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38244 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38258 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38268 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38284 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38288 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38290 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38304 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38310 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38312 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38322 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:57948 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:57952 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:57958 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:57962 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:57966 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:57970 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:57978 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:57980 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:57990 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58006 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58010 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58020 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58036 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58044 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58060 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58066 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58068 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58080 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58088 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58098 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58102 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58114 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58128 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58142 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58150 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58152 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58164 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58174 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58188 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58198 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58212 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58222 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58230 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58240 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58246 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58248 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58250 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58260 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:58272 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:43:00 [loggers.py:315] Engine 000: Avg prompt throughput: 5138.6 tokens/s, Avg generation throughput: 4.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 89.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(APIServer pid=844021) INFO 11-30 12:43:00 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_store_bytes=5735710720, vllm:kv_offload_store_time=0.10351702451705933, vllm:kv_offload_store_size_count=5, vllm:kv_offload_store_size_sum=5735710720, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_allocation_size_count=2, vllm:kv_offload_cpu_allocation_size_sum=652, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0
+(APIServer pid=844021) INFO:     127.0.0.1:59054 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59058 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59068 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59082 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59098 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59100 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59110 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59120 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59136 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59146 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59150 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59166 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59176 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59180 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59190 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59196 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59198 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59210 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59216 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59218 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59234 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59240 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59246 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59258 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59262 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59278 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59280 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59292 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59300 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59304 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59312 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59326 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59332 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59338 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59352 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59368 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59376 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59384 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59400 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:59414 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:43:10 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 17.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 89.1%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(APIServer pid=844021) INFO 11-30 12:43:10 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0
+(APIServer pid=844021) INFO:     127.0.0.1:35378 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35388 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35404 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35416 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35432 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35442 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35446 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35460 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35472 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35488 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35492 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35502 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35510 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35514 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35524 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35526 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35542 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35558 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35568 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35576 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35580 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35586 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35602 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35608 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35624 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35628 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35640 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35652 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35654 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35660 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35666 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35674 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35688 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35700 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35714 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35724 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35728 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35736 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35752 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:35754 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:43:20 [loggers.py:315] Engine 000: Avg prompt throughput: 19.2 tokens/s, Avg generation throughput: 4.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 45.5%, Prefix cache hit rate: 49.9%, External prefix cache hit rate: 0.0%
+(APIServer pid=844021) INFO 11-30 12:43:20 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_lookup_sync_delay_seconds_count=1, vllm:kv_offload_lookup_sync_delay_seconds_sum=3.063998883590102e-05, vllm:kv_offload_cpu_allocation_size_count=1, vllm:kv_offload_cpu_allocation_size_sum=12, vllm:kv_offload_store_bytes=31457280, vllm:kv_offload_store_time=0.0006468160152435303, vllm:kv_offload_store_size_count=1, vllm:kv_offload_store_size_sum=31457280
+(APIServer pid=844021) INFO:     127.0.0.1:35758 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47242 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47250 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47260 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47266 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47270 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47282 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47286 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47298 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47308 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47310 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47314 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47328 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47330 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47344 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47348 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47362 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47370 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47384 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47388 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47394 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47404 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47416 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47428 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47430 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47436 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47450 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47458 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47460 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47474 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47480 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47496 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47508 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47518 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47532 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47534 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47536 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47542 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47546 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47554 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47560 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47574 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:43:30 [loggers.py:315] Engine 000: Avg prompt throughput: 1107.1 tokens/s, Avg generation throughput: 2.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 54.9%, Prefix cache hit rate: 45.1%, External prefix cache hit rate: 0.0%
+(APIServer pid=844021) INFO 11-30 12:43:30 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=1, vllm:kv_offload_lookup_sync_delay_seconds_sum=1.4748977264389396e-05, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_allocation_size_count=2, vllm:kv_offload_cpu_allocation_size_sum=692, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_store_bytes=1814036480, vllm:kv_offload_store_time=0.03403600025177002, vllm:kv_offload_store_size_count=2, vllm:kv_offload_store_size_sum=1814036480
+(APIServer pid=844021) INFO:     127.0.0.1:41906 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41910 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41926 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41942 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41958 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41974 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41990 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:41994 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42004 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42010 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42020 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42024 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42036 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42042 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:43:33 [scheduler.py:2600] setting pause state to PAUSED_ALL
+(EngineCore pid=844385) INFO 11-30 12:43:33 [core.py:913] Waiting for in-flight requests to complete before sleeping...
+(APIServer pid=844021) INFO:     127.0.0.1:42052 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42056 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42062 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42074 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42088 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:43:36 [backend.py:564] tiered {"event": "suspend", "t_unix": 1796013813.8920174, "n": 1, "weights_path": "dram", "kv_path": "recompute", "weights_saved": true, "weights_bytes": 73301753856, "weights_regions": 343, "weights_region_mib_p50": 80.0, "weights_bytes_in_regions_lt_64mib": 121634816, "state_regions": 0, "state_bytes": 0, "kv_pages": 0, "kv_bytes": 0, "parallel_save": true, "save_s": 2.0790719430078752, "weights_save_bytes": 73301753856, "weights_save_host_bytes": 73301753856, "weights_save_alloc_s": 0.0001305490150116384, "weights_save_start_s": 0.00026211701333522797, "weights_save_end_s": 2.0789901039970573, "weights_save_s": 2.078727986983722, "state_save_s": 0.0, "state_save_host_bytes": 0, "release_s": 0.23589115898357704, "cumem_released_bytes": 73301753856, "total_s": 2.316899402998388}
+(EngineCore pid=844385) INFO 11-30 12:43:36 [gpu_worker.py:276] Sleep mode freed 70.18 GiB memory, 11.84 GiB memory is still in use.
+(EngineCore pid=844385) INFO 11-30 12:43:36 [abstract.py:346] It took 2.317823 seconds to fall asleep.
+(APIServer pid=844021) INFO:     127.0.0.1:42046 - "POST /sleep?level=1&mode=keep HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42096 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42100 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42102 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42104 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42114 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42124 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42138 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42148 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:43:40 [api_router.py:36] wake up the engine with tags: None
+(APIServer pid=844021) INFO 11-30 12:43:40 [loggers.py:315] Engine 000: Avg prompt throughput: 6.4 tokens/s, Avg generation throughput: 8.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 89.2%, Prefix cache hit rate: 62.1%, External prefix cache hit rate: 0.0%
+(APIServer pid=844021) INFO 11-30 12:43:40 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=1, vllm:kv_offload_lookup_sync_delay_seconds_sum=1.1630007065832615e-05, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_allocation_size_count=1, vllm:kv_offload_cpu_allocation_size_sum=4, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_store_bytes=10485760, vllm:kv_offload_store_time=0.0003792960047721863, vllm:kv_offload_store_size_count=1, vllm:kv_offload_store_size_sum=10485760
+(APIServer pid=844021) INFO:     127.0.0.1:43014 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43022 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43024 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:43:41 [backend.py:564] tiered {"event": "resume", "t_unix": 1796013820.1305692, "n": 1, "weights_path": "dram", "kv_path": "recompute", "parallel": true, "map_s": 0.19760516699170694, "debug_skip_kv_load": false, "weights_pace_gibs": null, "total_s": 1.4695943419937976, "weights_bytes": 73301753856, "weights_host_bytes": 73301753856, "weights_alloc_s": 0.0, "weights_start_s": 0.19779551500687376, "weights_end_s": 1.468911008007126}
+(EngineCore pid=844385) INFO 11-30 12:43:41 [abstract.py:364] It took 1.469931 seconds to wake up tags {'kv_cache', 'weights'}.
+(EngineCore pid=844385) INFO 11-30 12:43:41 [scheduler.py:2600] setting pause state to UNPAUSED
+(APIServer pid=844021) INFO:     127.0.0.1:42156 - "POST /wake_up HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43026 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43042 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43050 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43060 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43076 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43082 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43090 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43102 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43106 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43118 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43122 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43134 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43148 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43162 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43178 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43192 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43196 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43200 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43210 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43222 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:43:46 [scheduler.py:2600] setting pause state to PAUSED_ALL
+(EngineCore pid=844385) INFO 11-30 12:43:46 [core.py:913] Waiting for in-flight requests to complete before sleeping...
+(APIServer pid=844021) INFO:     127.0.0.1:43240 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43256 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43258 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:43:48 [backend.py:564] tiered {"event": "suspend", "t_unix": 1796013826.7496157, "n": 2, "weights_path": "dram", "kv_path": "recompute", "weights_saved": true, "weights_bytes": 73301753856, "weights_regions": 343, "weights_region_mib_p50": 80.0, "weights_bytes_in_regions_lt_64mib": 121634816, "state_regions": 0, "state_bytes": 0, "kv_pages": 0, "kv_bytes": 0, "parallel_save": true, "save_s": 1.2970417359902058, "weights_save_bytes": 73301753856, "weights_save_host_bytes": 73301753856, "weights_save_alloc_s": 0.00011374900350347161, "weights_save_start_s": 0.00025740699493326247, "weights_save_end_s": 1.2969981459900737, "weights_save_s": 1.2967407389951404, "state_save_s": 0.0, "state_save_host_bytes": 0, "release_s": 0.2096900950127747, "cumem_released_bytes": 73301753856, "total_s": 1.507649642007891}
+(EngineCore pid=844385) INFO 11-30 12:43:48 [gpu_worker.py:276] Sleep mode freed 68.27 GiB memory, 12.12 GiB memory is still in use.
+(EngineCore pid=844385) INFO 11-30 12:43:48 [abstract.py:346] It took 1.508756 seconds to fall asleep.
+(APIServer pid=844021) INFO:     127.0.0.1:43238 - "POST /sleep?level=1&mode=keep HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43272 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43274 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43282 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:43284 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:43:50 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 8.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 80.6%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(APIServer pid=844021) INFO 11-30 12:43:50 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=1, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.000648403016384691, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_load_bytes=8462008320, vllm:kv_offload_load_time=0.1476754608154297, vllm:kv_offload_load_size_count=1, vllm:kv_offload_load_size_sum=8462008320
+(APIServer pid=844021) INFO:     127.0.0.1:38606 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38616 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:43:51 [api_router.py:36] wake up the engine with tags: None
+(APIServer pid=844021) INFO:     127.0.0.1:38638 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38642 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38658 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:43:52 [backend.py:564] tiered {"event": "resume", "t_unix": 1796013831.3164797, "n": 2, "weights_path": "dram", "kv_path": "recompute", "parallel": true, "map_s": 0.1928867409878876, "debug_skip_kv_load": false, "weights_pace_gibs": null, "total_s": 1.4644411309855059, "weights_bytes": 73301753856, "weights_host_bytes": 73301753856, "weights_alloc_s": 0.0, "weights_start_s": 0.19303963897982612, "weights_end_s": 1.4640288749942556}
+(EngineCore pid=844385) INFO 11-30 12:43:52 [abstract.py:364] It took 1.464923 seconds to wake up tags {'kv_cache', 'weights'}.
+(EngineCore pid=844385) INFO 11-30 12:43:52 [scheduler.py:2600] setting pause state to UNPAUSED
+(APIServer pid=844021) INFO:     127.0.0.1:38624 - "POST /wake_up HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38672 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38688 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38690 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:43:53 [scheduler.py:2600] setting pause state to PAUSED_ALL
+(APIServer pid=844021) INFO:     127.0.0.1:38712 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38724 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38732 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:43:54 [backend.py:564] tiered {"event": "suspend", "t_unix": 1796013833.3581026, "n": 3, "weights_path": "dram", "kv_path": "recompute", "weights_saved": true, "weights_bytes": 73301753856, "weights_regions": 343, "weights_region_mib_p50": 80.0, "weights_bytes_in_regions_lt_64mib": 121634816, "state_regions": 0, "state_bytes": 0, "kv_pages": 0, "kv_bytes": 0, "parallel_save": true, "save_s": 1.2969448259973433, "weights_save_bytes": 73301753856, "weights_save_host_bytes": 73301753856, "weights_save_alloc_s": 0.00011602899758145213, "weights_save_start_s": 0.00026567699387669563, "weights_save_end_s": 1.2968705969979055, "weights_save_s": 1.2966049200040288, "state_save_s": 0.0, "state_save_host_bytes": 0, "release_s": 0.21791225098422728, "cumem_released_bytes": 73301753856, "total_s": 1.515732717991341}
+(EngineCore pid=844385) INFO 11-30 12:43:54 [gpu_worker.py:276] Sleep mode freed 68.27 GiB memory, 12.12 GiB memory is still in use.
+(EngineCore pid=844385) INFO 11-30 12:43:54 [abstract.py:346] It took 1.516609 seconds to fall asleep.
+(APIServer pid=844021) INFO:     127.0.0.1:38698 - "POST /sleep?level=1&mode=keep HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38744 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38746 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38762 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38774 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38776 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38780 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38796 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38802 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38806 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38820 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38824 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:44:00 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 36.8%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(APIServer pid=844021) INFO 11-30 12:44:00 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=1, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.0010155400086659938, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_load_bytes=8462008320, vllm:kv_offload_load_time=0.1479222412109375, vllm:kv_offload_load_size_count=1, vllm:kv_offload_load_size_sum=8462008320
+(APIServer pid=844021) INFO:     127.0.0.1:47780 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47788 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47798 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47812 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47828 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47832 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47836 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47844 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47852 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47856 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47860 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47870 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47874 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47880 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:44:07 [api_router.py:36] wake up the engine with tags: None
+(APIServer pid=844021) INFO:     127.0.0.1:47906 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47908 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:44:08 [backend.py:564] tiered {"event": "resume", "t_unix": 1796013847.0980775, "n": 3, "weights_path": "dram", "kv_path": "recompute", "parallel": true, "map_s": 0.19202234598924406, "debug_skip_kv_load": false, "weights_pace_gibs": null, "total_s": 1.4639494470029604, "weights_bytes": 73301753856, "weights_host_bytes": 73301753856, "weights_alloc_s": 0.0, "weights_start_s": 0.19219963398063555, "weights_end_s": 1.4632368739985395}
+(EngineCore pid=844385) INFO 11-30 12:44:08 [abstract.py:364] It took 1.464599 seconds to wake up tags {'kv_cache', 'weights'}.
+(EngineCore pid=844385) INFO 11-30 12:44:08 [scheduler.py:2600] setting pause state to UNPAUSED
+(APIServer pid=844021) INFO:     127.0.0.1:47896 - "POST /wake_up HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47912 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47916 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47932 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47936 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47948 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47964 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47966 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:47978 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:44:10 [loggers.py:315] Engine 000: Avg prompt throughput: 32.0 tokens/s, Avg generation throughput: 2.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 81.6%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 45.0%
+(APIServer pid=844021) INFO 11-30 12:44:10 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=1, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.0008980120182968676, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_load_bytes=8462008320, vllm:kv_offload_load_time=0.14775759887695314, vllm:kv_offload_load_size_count=1, vllm:kv_offload_load_size_sum=8462008320, vllm:kv_offload_cpu_allocation_size_count=1, vllm:kv_offload_cpu_allocation_size_sum=20, vllm:kv_offload_store_bytes=52428800, vllm:kv_offload_store_time=0.0010582400560379028, vllm:kv_offload_store_size_count=1, vllm:kv_offload_store_size_sum=52428800
+(APIServer pid=844021) INFO:     127.0.0.1:55502 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55504 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55506 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55520 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55522 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55532 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55540 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55548 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55552 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55556 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55560 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55572 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55596 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:44:13 [scheduler.py:2600] setting pause state to PAUSED_ALL
+(EngineCore pid=844385) INFO 11-30 12:44:13 [core.py:913] Waiting for in-flight requests to complete before sleeping...
+(APIServer pid=844021) INFO:     127.0.0.1:55602 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55614 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55624 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:44:15 [backend.py:564] tiered {"event": "suspend", "t_unix": 1796013853.6795244, "n": 4, "weights_path": "dram", "kv_path": "recompute", "weights_saved": true, "weights_bytes": 73301753856, "weights_regions": 343, "weights_region_mib_p50": 80.0, "weights_bytes_in_regions_lt_64mib": 121634816, "state_regions": 0, "state_bytes": 0, "kv_pages": 0, "kv_bytes": 0, "parallel_save": true, "save_s": 1.2969444220070727, "weights_save_bytes": 73301753856, "weights_save_host_bytes": 73301753856, "weights_save_alloc_s": 9.28390072658658e-05, "weights_save_start_s": 0.00026696702116169035, "weights_save_end_s": 1.296869202022208, "weights_save_s": 1.2966022350010462, "state_save_s": 0.0, "state_save_host_bytes": 0, "release_s": 0.22361977898981422, "cumem_released_bytes": 73301753856, "total_s": 1.521454231988173}
+(EngineCore pid=844385) INFO 11-30 12:44:15 [gpu_worker.py:276] Sleep mode freed 68.27 GiB memory, 12.31 GiB memory is still in use.
+(EngineCore pid=844385) INFO 11-30 12:44:15 [abstract.py:346] It took 1.522357 seconds to fall asleep.
+(APIServer pid=844021) INFO:     127.0.0.1:55582 - "POST /sleep?level=1&mode=keep HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55636 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55642 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55658 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55668 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55682 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55684 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55690 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55692 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55702 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55718 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:44:20 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 5.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 81.7%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 45.0%
+(APIServer pid=844021) INFO 11-30 12:44:20 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0
+(APIServer pid=844021) INFO:     127.0.0.1:38698 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38700 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:44:21 [api_router.py:36] wake up the engine with tags: None
+(APIServer pid=844021) INFO:     127.0.0.1:38724 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38732 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38736 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:44:22 [backend.py:564] tiered {"event": "resume", "t_unix": 1796013861.1554713, "n": 4, "weights_path": "dram", "kv_path": "recompute", "parallel": true, "map_s": 0.18920391899882816, "debug_skip_kv_load": false, "weights_pace_gibs": null, "total_s": 1.4612250759964809, "weights_bytes": 73301753856, "weights_host_bytes": 73301753856, "weights_alloc_s": 0.0, "weights_start_s": 0.1894601870153565, "weights_end_s": 1.460522553010378}
+(EngineCore pid=844385) INFO 11-30 12:44:22 [abstract.py:364] It took 1.461801 seconds to wake up tags {'kv_cache', 'weights'}.
+(EngineCore pid=844385) INFO 11-30 12:44:22 [scheduler.py:2600] setting pause state to UNPAUSED
+(APIServer pid=844021) INFO:     127.0.0.1:38716 - "POST /wake_up HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38742 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38750 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38758 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38774 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38788 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38794 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38808 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38822 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38836 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38852 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38860 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38864 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38874 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38878 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38892 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38894 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38896 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38912 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38914 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38924 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38930 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38934 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38948 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38960 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38966 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38976 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38984 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:38998 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:39000 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:39004 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:39006 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:39012 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:44:30 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 12.9 tokens/s, Running: 1 reqs, Waiting: 2 reqs, GPU KV cache usage: 81.8%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 45.0%
+(APIServer pid=844021) INFO 11-30 12:44:30 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=233, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.007384776952676475, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_load_bytes=8514437120, vllm:kv_offload_load_time=0.14886976623535156, vllm:kv_offload_load_size_count=1, vllm:kv_offload_load_size_sum=8514437120
+(APIServer pid=844021) INFO:     127.0.0.1:39018 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50864 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50880 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50884 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50894 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50908 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50924 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50940 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50948 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50952 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50960 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50974 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50978 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50982 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50990 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51002 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51010 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51022 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51028 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51036 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51048 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51056 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51058 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51066 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51072 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51084 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51096 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51112 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51126 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51136 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51152 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51158 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51174 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51176 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51180 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51192 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51202 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51206 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51208 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51220 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51230 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:51238 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:44:40 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1.4 tokens/s, Running: 1 reqs, Waiting: 3 reqs, GPU KV cache usage: 72.3%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 33.7%
+(APIServer pid=844021) INFO 11-30 12:44:40 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=15, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.0004657550307456404, vllm:kv_offload_cpu_cache_usage_perc=0.07812817904374364, vllm:kv_offload_cpu_cache_write_usage_perc=0.07812817904374364, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_cpu_allocation_size_count=4, vllm:kv_offload_cpu_allocation_size_sum=2048, vllm:kv_offload_store_bytes=1342177280, vllm:kv_offload_store_time=0.024108064651489257, vllm:kv_offload_store_size_count=1, vllm:kv_offload_store_size_sum=1342177280
+(APIServer pid=844021) INFO:     127.0.0.1:51244 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60468 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60484 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60490 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60502 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60510 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60518 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60530 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60534 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60536 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60552 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60560 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60574 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60590 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60596 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60604 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60606 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60618 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60626 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60642 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60648 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60660 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60664 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60668 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60682 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60696 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60706 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60712 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60728 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60742 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60744 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60748 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60754 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60756 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60764 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60770 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60786 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60794 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60802 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60806 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:44:50 [loggers.py:315] Engine 000: Avg prompt throughput: 3878.2 tokens/s, Avg generation throughput: 9.0 tokens/s, Running: 1 reqs, Waiting: 3 reqs, GPU KV cache usage: 77.5%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 33.7%
+(APIServer pid=844021) INFO 11-30 12:44:50 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=91, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.0029159629193600267, vllm:kv_offload_store_bytes=5012193280, vllm:kv_offload_store_time=0.09214022445678713, vllm:kv_offload_store_size_count=4, vllm:kv_offload_store_size_sum=5012193280, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_allocation_size_count=1, vllm:kv_offload_cpu_allocation_size_sum=376, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0
+(APIServer pid=844021) INFO:     127.0.0.1:55204 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55212 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55228 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55230 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55236 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55242 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55256 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55268 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55280 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55290 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55304 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55316 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55328 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55332 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55336 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55342 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55350 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55362 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55378 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55394 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55406 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55422 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55432 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55446 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55462 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55478 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55488 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55502 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55518 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55534 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55542 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55550 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55560 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55574 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55578 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55584 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55600 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55610 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55620 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55634 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55640 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:45:00 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 17.8 tokens/s, Running: 1 reqs, Waiting: 4 reqs, GPU KV cache usage: 77.6%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 33.7%
+(APIServer pid=844021) INFO 11-30 12:45:00 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=178, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.0048365861584898084, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0
+(APIServer pid=844021) INFO:     127.0.0.1:60090 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60104 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60120 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60122 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60130 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60140 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60148 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60150 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60162 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60164 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60170 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60186 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60194 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60200 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60216 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60222 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60228 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60234 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60246 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60260 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60272 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60276 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60286 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60296 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60304 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60318 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60324 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60340 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60344 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60356 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60362 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60368 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60380 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60384 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60396 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60398 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60400 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60416 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:60422 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:45:10 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 7.5 tokens/s, Running: 1 reqs, Waiting: 3 reqs, GPU KV cache usage: 65.4%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 27.6%
+(APIServer pid=844021) INFO 11-30 12:45:10 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=76, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.0020977871026843786, vllm:kv_offload_cpu_cache_usage_perc=0.07812817904374364, vllm:kv_offload_cpu_cache_write_usage_perc=0.07812817904374364, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_cpu_allocation_size_count=3, vllm:kv_offload_cpu_allocation_size_sum=1536
+(APIServer pid=844021) INFO:     127.0.0.1:49856 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49870 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49886 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49890 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49896 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49908 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49910 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49918 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49928 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49942 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49954 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49958 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49962 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49972 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49986 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49996 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50000 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50012 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50024 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50040 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50050 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50054 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50066 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50082 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50086 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50096 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50108 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50114 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50120 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50128 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50138 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50154 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50166 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50172 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50180 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50190 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50200 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50214 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50224 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:50232 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:45:20 [loggers.py:315] Engine 000: Avg prompt throughput: 3404.8 tokens/s, Avg generation throughput: 12.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, GPU KV cache usage: 73.2%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 31.6%
+(APIServer pid=844021) INFO 11-30 12:45:20 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_store_bytes=5578424320, vllm:kv_offload_store_time=0.10051247835159302, vllm:kv_offload_store_size_count=6, vllm:kv_offload_store_size_sum=5578424320, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_allocation_size_count=3, vllm:kv_offload_cpu_allocation_size_sum=592, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_lookup_sync_delay_seconds_count=72, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.09584052106947638, vllm:kv_offload_load_bytes=1814036480, vllm:kv_offload_load_time=0.03142278480529785, vllm:kv_offload_load_size_count=1, vllm:kv_offload_load_size_sum=1814036480
+(APIServer pid=844021) INFO:     127.0.0.1:48638 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48654 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48662 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48676 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48680 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48690 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48694 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48706 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48714 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48720 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48736 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48740 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48754 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48760 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48770 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48772 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48788 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48804 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48820 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48832 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48846 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48854 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48860 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48874 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48880 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48882 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48898 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48900 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48908 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48914 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48924 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48936 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48946 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48950 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48958 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48970 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48980 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48996 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:48998 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:49002 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:45:30 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 16.6 tokens/s, Running: 1 reqs, Waiting: 1 reqs, Deferred: 1 reqs, GPU KV cache usage: 95.5%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 43.8%
+(APIServer pid=844021) INFO 11-30 12:45:30 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=168, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.22399803408188745, vllm:kv_offload_cpu_cache_usage_perc=0.19125127161749747, vllm:kv_offload_cpu_cache_write_usage_perc=0.026042726347914547, vllm:kv_offload_cpu_cache_read_usage_perc=0.16520854526958292, vllm:kv_offload_cpu_allocation_size_count=1, vllm:kv_offload_cpu_allocation_size_sum=512
+(APIServer pid=844021) INFO:     127.0.0.1:54248 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54264 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54266 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54280 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54282 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54288 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54294 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54300 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54312 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54322 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54330 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54342 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54354 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54364 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54374 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54388 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54390 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54404 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54408 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54416 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54422 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54426 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54442 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54448 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54456 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54458 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54468 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54474 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54484 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:45:37 [scheduler.py:2600] setting pause state to PAUSED_ALL
+(APIServer pid=844021) INFO:     127.0.0.1:54512 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54524 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54526 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:45:39 [backend.py:564] tiered {"event": "suspend", "t_unix": 1796013937.7280521, "n": 5, "weights_path": "dram", "kv_path": "recompute", "weights_saved": true, "weights_bytes": 73301753856, "weights_regions": 343, "weights_region_mib_p50": 80.0, "weights_bytes_in_regions_lt_64mib": 121634816, "state_regions": 0, "state_bytes": 0, "kv_pages": 0, "kv_bytes": 0, "parallel_save": true, "save_s": 1.297070722997887, "weights_save_bytes": 73301753856, "weights_save_host_bytes": 73301753856, "weights_save_alloc_s": 0.00012826899182982743, "weights_save_start_s": 0.00026882701786234975, "weights_save_end_s": 1.2970277529966552, "weights_save_s": 1.2967589259787928, "state_save_s": 0.0, "state_save_host_bytes": 0, "release_s": 0.20018243198865093, "cumem_released_bytes": 73301753856, "total_s": 1.4981107269995846}
+(EngineCore pid=844385) INFO 11-30 12:45:39 [gpu_worker.py:276] Sleep mode freed 70.18 GiB memory, 12.31 GiB memory is still in use.
+(EngineCore pid=844385) INFO 11-30 12:45:39 [abstract.py:346] It took 1.498921 seconds to fall asleep.
+(APIServer pid=844021) INFO:     127.0.0.1:54500 - "POST /sleep?level=1&mode=keep HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54530 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54534 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:45:40 [loggers.py:315] Engine 000: Avg prompt throughput: 1132.7 tokens/s, Avg generation throughput: 12.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 44.6%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 43.8%
+(APIServer pid=844021) INFO 11-30 12:45:40 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_allocation_size_count=2, vllm:kv_offload_cpu_allocation_size_sum=196, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_load_bytes=8514437120, vllm:kv_offload_load_time=0.1475329284667969, vllm:kv_offload_load_size_count=1, vllm:kv_offload_load_size_sum=8514437120, vllm:kv_offload_store_bytes=1855979520, vllm:kv_offload_store_time=0.03489657653868198, vllm:kv_offload_store_size_count=3, vllm:kv_offload_store_size_sum=1855979520
+(APIServer pid=844021) INFO:     127.0.0.1:52108 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52110 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52120 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52122 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52126 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52130 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52146 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52148 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52164 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:45:44 [api_router.py:36] wake up the engine with tags: None
+(APIServer pid=844021) INFO:     127.0.0.1:52190 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52196 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52204 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:45:46 [backend.py:564] tiered {"event": "resume", "t_unix": 1796013944.8107858, "n": 5, "weights_path": "dram", "kv_path": "recompute", "parallel": true, "map_s": 0.19492432501283474, "debug_skip_kv_load": false, "weights_pace_gibs": null, "total_s": 1.4665960620041005, "weights_bytes": 73301753856, "weights_host_bytes": 73301753856, "weights_alloc_s": 0.0, "weights_start_s": 0.19513144201482646, "weights_end_s": 1.4662123360030819}
+(EngineCore pid=844385) INFO 11-30 12:45:46 [abstract.py:364] It took 1.467227 seconds to wake up tags {'kv_cache', 'weights'}.
+(EngineCore pid=844385) INFO 11-30 12:45:46 [scheduler.py:2600] setting pause state to UNPAUSED
+(APIServer pid=844021) INFO:     127.0.0.1:52180 - "POST /wake_up HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52212 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52228 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52232 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52242 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52250 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52262 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52270 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52280 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52292 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52300 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52310 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52320 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52328 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52332 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52338 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52348 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:52364 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:45:50 [loggers.py:315] Engine 000: Avg prompt throughput: 32.0 tokens/s, Avg generation throughput: 6.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 82.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 53.1%
+(APIServer pid=844021) INFO 11-30 12:45:50 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=1, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.0008677309961058199, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_load_bytes=8524922880, vllm:kv_offload_load_time=0.14886714172363283, vllm:kv_offload_load_size_count=1, vllm:kv_offload_load_size_sum=8524922880, vllm:kv_offload_cpu_allocation_size_count=1, vllm:kv_offload_cpu_allocation_size_sum=20, vllm:kv_offload_store_bytes=52428800, vllm:kv_offload_store_time=0.0010615999698638915, vllm:kv_offload_store_size_count=1, vllm:kv_offload_store_size_sum=52428800
+(APIServer pid=844021) INFO:     127.0.0.1:54786 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54790 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54806 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54818 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:45:51 [scheduler.py:2600] setting pause state to PAUSED_ALL
+(EngineCore pid=844385) INFO 11-30 12:45:51 [core.py:913] Waiting for in-flight requests to complete before sleeping...
+(APIServer pid=844021) INFO:     127.0.0.1:54846 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54858 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54874 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:45:52 [backend.py:564] tiered {"event": "suspend", "t_unix": 1796013951.3866367, "n": 6, "weights_path": "dram", "kv_path": "recompute", "weights_saved": true, "weights_bytes": 73301753856, "weights_regions": 343, "weights_region_mib_p50": 80.0, "weights_bytes_in_regions_lt_64mib": 121634816, "state_regions": 0, "state_bytes": 0, "kv_pages": 0, "kv_bytes": 0, "parallel_save": true, "save_s": 1.2970810949918814, "weights_save_bytes": 73301753856, "weights_save_host_bytes": 73301753856, "weights_save_alloc_s": 0.00011752900900319219, "weights_save_start_s": 0.0002809779834933579, "weights_save_end_s": 1.296999665995827, "weights_save_s": 1.2967186880123336, "state_save_s": 0.0, "state_save_host_bytes": 0, "release_s": 0.20923588899313472, "cumem_released_bytes": 73301753856, "total_s": 1.5072191339859273}
+(EngineCore pid=844385) INFO 11-30 12:45:52 [gpu_worker.py:276] Sleep mode freed 68.27 GiB memory, 12.31 GiB memory is still in use.
+(EngineCore pid=844385) INFO 11-30 12:45:52 [abstract.py:346] It took 1.509244 seconds to fall asleep.
+(APIServer pid=844021) INFO:     127.0.0.1:54832 - "POST /sleep?level=1&mode=keep HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54890 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54892 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54904 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54910 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54922 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54936 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54946 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54958 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54968 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54974 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54988 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:54998 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55014 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:45:59 [api_router.py:36] wake up the engine with tags: None
+(APIServer pid=844021) INFO:     127.0.0.1:55028 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:55042 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:46:00 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 82.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 53.1%
+(APIServer pid=844021) INFO 11-30 12:46:00 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0
+(APIServer pid=844021) INFO:     127.0.0.1:42420 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:46:00 [backend.py:564] tiered {"event": "resume", "t_unix": 1796013959.2051015, "n": 6, "weights_path": "dram", "kv_path": "recompute", "parallel": true, "map_s": 0.19069391299854033, "debug_skip_kv_load": false, "weights_pace_gibs": null, "total_s": 1.4624391709803604, "weights_bytes": 73301753856, "weights_host_bytes": 73301753856, "weights_alloc_s": 0.0, "weights_start_s": 0.1908652419806458, "weights_end_s": 1.4618394470016938}
+(EngineCore pid=844385) INFO 11-30 12:46:00 [abstract.py:364] It took 1.462761 seconds to wake up tags {'kv_cache', 'weights'}.
+(EngineCore pid=844385) INFO 11-30 12:46:00 [scheduler.py:2600] setting pause state to UNPAUSED
+(APIServer pid=844021) INFO:     127.0.0.1:55016 - "POST /wake_up HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42422 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42424 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42430 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42446 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42458 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42470 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42474 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42484 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42494 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42510 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42526 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42540 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42556 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42572 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42582 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42588 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42594 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42610 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42620 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42624 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:46:05 [scheduler.py:2600] setting pause state to PAUSED_ALL
+(EngineCore pid=844385) INFO 11-30 12:46:05 [core.py:913] Waiting for in-flight requests to complete before sleeping...
+(APIServer pid=844021) INFO:     127.0.0.1:42630 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42634 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42638 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:46:07 [backend.py:564] tiered {"event": "suspend", "t_unix": 1796013965.7995603, "n": 7, "weights_path": "dram", "kv_path": "recompute", "weights_saved": true, "weights_bytes": 73301753856, "weights_regions": 343, "weights_region_mib_p50": 80.0, "weights_bytes_in_regions_lt_64mib": 121634816, "state_regions": 0, "state_bytes": 0, "kv_pages": 0, "kv_bytes": 0, "parallel_save": true, "save_s": 1.297092734981561, "weights_save_bytes": 73301753856, "weights_save_host_bytes": 73301753856, "weights_save_alloc_s": 0.0001239179982803762, "weights_save_start_s": 0.00026827698457054794, "weights_save_end_s": 1.2969757159880828, "weights_save_s": 1.2967074390035123, "state_save_s": 0.0, "state_save_host_bytes": 0, "release_s": 0.22523919501691125, "cumem_released_bytes": 73301753856, "total_s": 1.5232706899987534}
+(EngineCore pid=844385) INFO 11-30 12:46:07 [gpu_worker.py:276] Sleep mode freed 68.27 GiB memory, 12.39 GiB memory is still in use.
+(EngineCore pid=844385) INFO 11-30 12:46:07 [abstract.py:346] It took 1.525191 seconds to fall asleep.
+(APIServer pid=844021) INFO:     127.0.0.1:42628 - "POST /sleep?level=1&mode=keep HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42650 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42652 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42666 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42672 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:46:09 [api_router.py:36] wake up the engine with tags: None
+(APIServer pid=844021) INFO:     127.0.0.1:42686 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:42690 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO 11-30 12:46:10 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 8.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 82.1%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 53.1%
+(APIServer pid=844021) INFO 11-30 12:46:10 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=1, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.0006749729800503701, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_load_bytes=8577351680, vllm:kv_offload_load_time=0.1501695098876953, vllm:kv_offload_load_size_count=1, vllm:kv_offload_load_size_sum=8577351680
+(APIServer pid=844021) INFO:     127.0.0.1:40780 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:46:10 [backend.py:564] tiered {"event": "resume", "t_unix": 1796013969.3235867, "n": 7, "weights_path": "dram", "kv_path": "recompute", "parallel": true, "map_s": 0.19350491298246197, "debug_skip_kv_load": false, "weights_pace_gibs": null, "total_s": 1.465578753995942, "weights_bytes": 73301753856, "weights_host_bytes": 73301753856, "weights_alloc_s": 0.0, "weights_start_s": 0.19373594000353478, "weights_end_s": 1.464797071996145}
+(EngineCore pid=844385) INFO 11-30 12:46:10 [abstract.py:364] It took 1.466204 seconds to wake up tags {'kv_cache', 'weights'}.
+(EngineCore pid=844385) INFO 11-30 12:46:10 [scheduler.py:2600] setting pause state to UNPAUSED
+(APIServer pid=844021) INFO:     127.0.0.1:42682 - "POST /wake_up HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40794 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40802 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40804 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40814 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40824 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40838 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40852 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40864 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40880 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40892 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40894 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40896 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40912 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40918 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40922 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40928 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40932 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40936 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40944 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=844021) INFO:     127.0.0.1:40954 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=844385) INFO 11-30 12:46:16 [core.py:1342] [shutdown] EngineCore: trigger received signal=SIGTERM
+(APIServer pid=844021) INFO 11-30 12:46:16 [launcher.py:129] [shutdown] API server: shutdown triggered
+(APIServer pid=844021) INFO 11-30 12:46:16 [launcher.py:145] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(EngineCore pid=844385) INFO 11-30 12:46:16 [core.py:1493] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=844385) INFO 11-30 12:46:16 [core.py:1524] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=844385) INFO 11-30 12:46:16 [core.py:1355] [shutdown] EngineCore: exiting busy loop
+(APIServer pid=844021) INFO 11-30 12:46:16 [core_client.py:744] [shutdown] MPClient: start timeout=0s
+(APIServer pid=844021) INFO 11-30 12:46:16 [core_client.py:746] [shutdown] MPClient: stopping engine manager
+(APIServer pid=844021) INFO 11-30 12:46:16 [utils.py:632] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=844021) WARNING 11-30 12:46:16 [utils.py:652] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=844021) WARNING 11-30 12:46:16 [utils.py:657] [shutdown] Process manager: force killing remaining process EngineCore pid 844385
+(APIServer pid=844021) INFO 11-30 12:46:20 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 7.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 37.7%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 53.1%
+(APIServer pid=844021) INFO 11-30 12:46:20 [metrics.py:107] KV Transfer metrics: vllm:kv_offload_lookup_sync_delay_seconds_count=1, vllm:kv_offload_lookup_sync_delay_seconds_sum=0.0015601640043314546, vllm:kv_offload_cpu_cache_usage_perc=0.0, vllm:kv_offload_cpu_cache_write_usage_perc=0.0, vllm:kv_offload_cpu_cache_read_usage_perc=0.0, vllm:kv_offload_load_bytes=8577351680, vllm:kv_offload_load_time=0.15014933776855469, vllm:kv_offload_load_size_count=1, vllm:kv_offload_load_size_sum=8577351680
+(APIServer pid=844021) INFO 11-30 12:46:30 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 37.7%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 53.1%
+(APIServer pid=844021) [kvcached][WARNING][2026-11-30 12:46:40][patches.py:1471] Keeping the KV cache limit segment: engine exit is unconfirmed
+(APIServer pid=844021) INFO 11-30 12:46:40 [core_client.py:748] [shutdown] MPClient: engine manager stopped
+(APIServer pid=844021) INFO 11-30 12:46:40 [core_client.py:749] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=844021) [kvcached][INFO][2026-11-30 12:46:40][utils.py:236] Unlinked KV cache limit segment /dev/shm/kvc_g6_a1_33001
+(APIServer pid=844021) INFO 11-30 12:46:40 [core_client.py:751] [shutdown] MPClient: complete
+(APIServer pid=844021) INFO 11-30 12:46:40 [launcher.py:154] [shutdown] API server: engine client stopped
+(APIServer pid=844021) INFO 11-30 12:46:40 [launcher.py:157] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=844021) INFO 11-30 12:46:40 [launcher.py:179] [shutdown] API server: shutting down FastAPI HTTP server
+(APIServer pid=844021) INFO:     Shutting down
+(APIServer pid=844021) INFO:     Waiting for application shutdown.
+(APIServer pid=844021) INFO:     Application shutdown complete.
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

@@ -1,0 +1,8 @@
+{"job": 0, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796053039.1693406, "transfer_s": 0.1085503101348877, "bytes": 402653184, "blocks": 0, "ok": true}
+{"job": 1, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796053039.841107, "transfer_s": 0.04982924461364746, "bytes": 402653184, "blocks": 0, "ok": true}
+{"job": 2, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796053040.7064135, "transfer_s": 0.03769230842590332, "bytes": 402653184, "blocks": 0, "ok": true}
+{"job": 3, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796053040.9634242, "transfer_s": 0.05113577842712402, "bytes": 402653184, "blocks": 0, "ok": true}
+{"job": 4, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796053040.9780748, "transfer_s": 0.23630070686340332, "bytes": 91226112, "blocks": 0, "ok": true}
+{"job": 6, "kind": "load", "req_id": "cmpl-9f4905f8de094b3a-0-9d3be361", "submit_t": 1796053074.8946807, "seen_done_t": 1796053075.1008446, "transfer_s": 0.2037501335144043, "bytes": 1701838848, "blocks": 2164, "ok": true}
+{"job": 5, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796053075.1979809, "transfer_s": 0.23423361778259277, "bytes": 324009984, "blocks": 0, "ok": true}
+{"job": 7, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796053075.2075214, "transfer_s": 0.07014703750610352, "bytes": 22020096, "blocks": 0, "ok": true}

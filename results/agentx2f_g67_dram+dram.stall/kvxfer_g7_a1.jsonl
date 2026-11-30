@@ -1,0 +1,11 @@
+{"job": 0, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796007611.4107974, "transfer_s": 0.02423811149597168, "bytes": 1342177280, "blocks": 0, "ok": true}
+{"job": 1, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796007614.908532, "transfer_s": 0.024097312927246095, "bytes": 1342177280, "blocks": 0, "ok": true}
+{"job": 2, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796007618.9886577, "transfer_s": 0.023999872207641604, "bytes": 1342177280, "blocks": 0, "ok": true}
+{"job": 3, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796007619.011061, "transfer_s": 0.02373289680480957, "bytes": 1342177280, "blocks": 0, "ok": true}
+{"job": 4, "kind": "load", "req_id": "cmpl-bcb84b17b4155bab-0-a9d0ab08", "submit_t": 1796007628.4218743, "seen_done_t": 1796007628.5167668, "transfer_s": 0.09369999694824219, "bytes": 5368709120, "blocks": 2048, "ok": true}
+{"job": 5, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796007633.5704618, "transfer_s": 0.023972320556640624, "bytes": 1342177280, "blocks": 0, "ok": true}
+{"job": 6, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796007635.3901434, "transfer_s": 0.011046591758728028, "bytes": 545259520, "blocks": 0, "ok": true}
+{"job": 7, "kind": "load", "req_id": "cmpl-bcb84b17b4155bab-0-a9d0ab08", "submit_t": 1796007664.9179726, "seen_done_t": 1796007667.307419, "transfer_s": 0.12744374084472657, "bytes": 7256145920, "blocks": 2768, "ok": true}
+{"job": 8, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796007670.2406154, "transfer_s": 0.02693564796447754, "bytes": 1342177280, "blocks": 0, "ok": true}
+{"job": 9, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796007670.684178, "transfer_s": 0.024090303421020507, "bytes": 1342177280, "blocks": 0, "ok": true}
+{"job": 10, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796007670.685787, "transfer_s": 0.0029656000137329103, "bytes": 167772160, "blocks": 0, "ok": true}

@@ -1,0 +1,11 @@
+{"job": 0, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796050182.2471137, "transfer_s": 0.0010877439975738525, "bytes": 52428800, "blocks": 0, "ok": true}
+{"job": 1, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796050269.2756915, "transfer_s": 0.0011146240234375, "bytes": 62914560, "blocks": 0, "ok": true}
+{"job": 2, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796050287.3998318, "transfer_s": 0.0011146880388259888, "bytes": 62914560, "blocks": 0, "ok": true}
+{"job": 3, "kind": "load", "req_id": "cmpl-8d18bffd9e8be9f6-0-be580882", "submit_t": 1796050307.8949292, "seen_done_t": 1796050307.8970332, "transfer_s": 0.0011601920127868653, "bytes": 62914560, "blocks": 48, "ok": true}
+{"job": 4, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796050324.290617, "transfer_s": 0.0011179840564727783, "bytes": 62914560, "blocks": 0, "ok": true}
+{"job": 5, "kind": "load", "req_id": "cmpl-bdc4778370875d76-0-b7b87478", "submit_t": 1796050344.7537336, "seen_done_t": 1796050344.7552052, "transfer_s": 0.001155519962310791, "bytes": 62914560, "blocks": 48, "ok": true}
+{"job": 6, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796050680.6278234, "transfer_s": 0.0011147840023040772, "bytes": 62914560, "blocks": 0, "ok": true}
+{"job": 7, "kind": "load", "req_id": "cmpl-89446cc2bce9dacb-0-a65f5f59", "submit_t": 1796050696.484605, "seen_done_t": 1796050696.4860685, "transfer_s": 0.0011551040410995484, "bytes": 62914560, "blocks": 48, "ok": true}
+{"job": 8, "kind": "load", "req_id": "cmpl-89446cc2bce9dacb-0-a65f5f59", "submit_t": 1796050717.2913516, "seen_done_t": 1796050717.2928202, "transfer_s": 0.0011621439456939698, "bytes": 62914560, "blocks": 48, "ok": true}
+{"job": 9, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796050814.30731, "transfer_s": 0.01215171241760254, "bytes": 671088640, "blocks": 0, "ok": true}
+{"job": 10, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796050814.3283134, "transfer_s": 0.0039018878936767577, "bytes": 220200960, "blocks": 0, "ok": true}

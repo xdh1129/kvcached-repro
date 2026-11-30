@@ -1,0 +1,4 @@
+name	gpu	port	startup_s	gpu_used_mib	instance_mib	first_sleep_s	instance_asleep_mib
+g6_a1	6	33001	78	74278	74158	21.853567012	4252
+g6_a2	6	33002	53	67144	62460	11.910334497	3502
+g6_a3	6	33003	44	40097	31744	6.583337346	2908

@@ -1,0 +1,11 @@
+{"job": 0, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796041189.0447922, "transfer_s": 0.00697599983215332, "bytes": 330301440, "blocks": 0, "ok": true}
+{"job": 1, "kind": "load", "req_id": "cmpl-82cec27259fbfa62-0-ab087d95", "submit_t": 1796041199.9858055, "seen_done_t": 1796041199.9922993, "transfer_s": 0.005893472194671631, "bytes": 330301440, "blocks": 420, "ok": true}
+{"job": 2, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796041200.0239165, "transfer_s": 0.00011411199718713761, "bytes": 3145728, "blocks": 0, "ok": true}
+{"job": 3, "kind": "load", "req_id": "cmpl-86b7cf59f0a4ec2e-0-a99f6ade", "submit_t": 1796041206.700764, "seen_done_t": 1796041206.726819, "transfer_s": 0.006013792037963868, "bytes": 333447168, "blocks": 424, "ok": true}
+{"job": 4, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796041207.006956, "transfer_s": 0.007353888034820556, "bytes": 402653184, "blocks": 0, "ok": true}
+{"job": 5, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796041207.4528978, "transfer_s": 0.00733577585220337, "bytes": 402653184, "blocks": 0, "ok": true}
+{"job": 6, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796041208.0721087, "transfer_s": 0.007352896213531494, "bytes": 402653184, "blocks": 0, "ok": true}
+{"job": 7, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796041208.864115, "transfer_s": 0.007367519855499268, "bytes": 402653184, "blocks": 0, "ok": true}
+{"job": 8, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796041209.1766765, "transfer_s": 0.002417439937591553, "bytes": 125829120, "blocks": 0, "ok": true}
+{"job": 9, "kind": "store", "req_id": null, "submit_t": null, "seen_done_t": 1796041209.1766765, "transfer_s": 6.864000111818314e-05, "bytes": 3145728, "blocks": 0, "ok": true}
+{"job": 10, "kind": "load", "req_id": "cmpl-b293f03d8bf6c37e-0-ac397cbb", "submit_t": 1796041227.0446177, "seen_done_t": 1796041227.0777946, "transfer_s": 0.031641952514648436, "bytes": 1736441856, "blocks": 2208, "ok": true}

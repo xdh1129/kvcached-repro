@@ -1,0 +1,8 @@
+{"t_start": 1796050164.4211001, "t_end": 1796050164.477826, "dir": "store", "job": 0, "blocks": 420, "bytes": 330301440, "ok": true, "store": "fs", "o_direct": true}
+{"t_start": 1796050175.430594, "t_end": 1796050175.4313223, "dir": "store", "job": 1, "blocks": 4, "bytes": 3145728, "ok": true, "store": "fs", "o_direct": true}
+{"t_start": 1796050188.1110039, "t_end": 1796050188.1758797, "dir": "store", "job": 2, "blocks": 512, "bytes": 402653184, "ok": true, "store": "fs", "o_direct": true}
+{"t_start": 1796050188.7303617, "t_end": 1796050188.7897353, "dir": "store", "job": 3, "blocks": 512, "bytes": 402653184, "ok": true, "store": "fs", "o_direct": true}
+{"t_start": 1796050189.5226624, "t_end": 1796050189.5961933, "dir": "store", "job": 4, "blocks": 512, "bytes": 402653184, "ok": true, "store": "fs", "o_direct": true}
+{"t_start": 1796050189.8434775, "t_end": 1796050189.8445437, "dir": "store", "job": 5, "blocks": 4, "bytes": 3145728, "ok": true, "store": "fs", "o_direct": true}
+{"t_start": 1796050189.8430219, "t_end": 1796050189.8718889, "dir": "store", "job": 6, "blocks": 160, "bytes": 125829120, "ok": true, "store": "fs", "o_direct": true}
+{"t_start": 1796050189.8250022, "t_end": 1796050189.9000392, "dir": "store", "job": 7, "blocks": 512, "bytes": 402653184, "ok": true, "store": "fs", "o_direct": true}

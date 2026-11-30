@@ -1,0 +1,8 @@
+{"t_start": 1796053038.611802, "t_end": 1796053038.7203524, "dir": "store", "job": 0, "blocks": 512, "regions": 1, "bytes": 402653184, "ok": true, "store": "ssd"}
+{"t_start": 1796053039.1526947, "t_end": 1796053039.202524, "dir": "store", "job": 1, "blocks": 512, "regions": 1, "bytes": 402653184, "ok": true, "store": "ssd"}
+{"t_start": 1796053039.8243048, "t_end": 1796053039.8619971, "dir": "store", "job": 2, "blocks": 512, "regions": 1, "bytes": 402653184, "ok": true, "store": "ssd"}
+{"t_start": 1796053040.6884434, "t_end": 1796053040.7395792, "dir": "store", "job": 3, "blocks": 512, "regions": 1, "bytes": 402653184, "ok": true, "store": "ssd"}
+{"t_start": 1796053040.7396348, "t_end": 1796053040.9759355, "dir": "store", "job": 4, "blocks": 116, "regions": 1, "bytes": 91226112, "ok": true, "store": "ssd"}
+{"t_start": 1796053074.8947911, "t_end": 1796053075.0985413, "dir": "load", "job": 6, "blocks": 2164, "regions": 8, "bytes": 1701838848, "ok": true, "store": "ssd"}
+{"t_start": 1796053074.8943262, "t_end": 1796053075.1285598, "dir": "store", "job": 5, "blocks": 412, "regions": 128, "bytes": 324009984, "ok": true, "store": "ssd"}
+{"t_start": 1796053075.1286495, "t_end": 1796053075.1987965, "dir": "store", "job": 7, "blocks": 28, "regions": 1, "bytes": 22020096, "ok": true, "store": "ssd"}

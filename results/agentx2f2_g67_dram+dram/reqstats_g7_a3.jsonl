@@ -1,0 +1,1 @@
+{"t": 1796014522.143793, "request_id": "cmpl-997edf539bbe17e1-0", "arrival_t": 1796014519.4615836, "queue_s": 3.6018987884745e-05, "sched_to_first_s": 0.06289872599882074, "decode_s": 2.6087860229890794, "first_token_latency_s": 0.07020401954650879, "num_preemptions": 0, "num_prompt_tokens": 640, "num_cached_tokens": 0, "num_generation_tokens": 129}
