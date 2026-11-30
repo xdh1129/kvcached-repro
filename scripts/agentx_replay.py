@@ -9,6 +9,12 @@ and their delays passed (see agentx_plan.py). GPUs are not synchronized.
 New lanes stop starting requests --duration seconds after the workload start; requests
 already sent are awaited (--request-timeout bounds each one).
 
+--schedule <reference requests.jsonl>: replay exactly the requests that reference run sent,
+each to the GPU it went to there, with no deadline (requests the reference did not send are
+skipped and count as finished at once; the reference sent a request only after its
+dependencies, so the set is closed under them). Runs of different paths then serve the same
+requests with the same placement and differ only in the data path.
+
 Prompts: each plan block becomes 64 synthetic token ids drawn from a generator seeded by
 (session, block id), so prefixes shared in the trace are shared token-for-token.
 
@@ -114,6 +120,11 @@ async def run_session(http, args, g, lane, si, sess, out, deadline):
     first_seen = set()
 
     async def one(i, r):
+        rid = f"{g}:{lane}:{si}:{i}"
+        if args.schedule is not None and rid not in args.schedule:  # skip at once, no release wait
+            done_t[i] = time.monotonic()
+            done[i].set()
+            return
         if r["deps"]:
             for j, _ in r["deps"]:
                 await done[j].wait()
@@ -129,7 +140,9 @@ async def run_session(http, args, g, lane, si, sess, out, deadline):
             return
         idx = TARGET_INDEX[r["target"]]
         route = None
-        if args.router != "static":
+        if args.schedule is not None:
+            g_req, route = args.schedule[rid], "schedule"
+        elif args.router != "static":
             g_req, route = await choose_gpu(http, args, idx)
         else:
             g_req = g
@@ -137,7 +150,7 @@ async def run_session(http, args, g, lane, si, sess, out, deadline):
         first = inst not in first_seen
         first_seen.add(inst)
         prompt = tok.prompt(r["blocks"])
-        rec = {"id": f"{g}:{lane}:{si}:{i}", "gpu": g_req, "lane_gpu": g, "route": route, "lane": lane, "session": sess["session"],
+        rec = {"id": rid, "gpu": g_req, "lane_gpu": g, "route": route, "lane": lane, "session": sess["session"],
                "session_idx": si, "req_idx": i, "stream": r["stream"], "target": r["target"],
                "instance": inst, "trace_model": r["model"], "first_of_session": first,
                "prompt_len": len(prompt), "max_tokens": r["out"], "ready_t": time.time(),
@@ -170,6 +183,7 @@ async def main():
     ap.add_argument("--plan", required=True)
     ap.add_argument("--duration", type=float, default=1200)
     ap.add_argument("--request-timeout", type=float, default=900)
+    ap.add_argument("--schedule", help="reference run's requests.jsonl: send its requests to its GPUs, no deadline")
     ap.add_argument("--router", choices=["static", "model-affinity", "least-loaded"], default="static",
                     help="static: a lane's requests go to its own GPU; model-affinity: the GPU where the "
                          "target is awake; least-loaded: the GPU with the fewest requests in flight")
@@ -184,6 +198,12 @@ async def main():
         args.models[name] = repo
         gpus.add(gpu)
     args.gpus = [int(x) for x in gpus]
+    args.schedule_file = os.path.abspath(args.schedule) if args.schedule else None
+    if args.schedule:
+        sched = [json.loads(x) for x in open(args.schedule)]
+        args.schedule = {x["id"]: x["gpu"] for x in sched}
+        args.duration = float("inf")
+        print(f"schedule: {len(args.schedule)} requests from {args.schedule_file}", flush=True)
     plan = json.load(open(args.plan))
     lanes = [(int(g), li, sess) for g, ls in plan["gpus"].items() if g in gpus for li, sess in enumerate(ls)]
     print(f"{len(lanes)} lanes on GPUs {sorted(gpus)}, duration {args.duration} s", flush=True)
@@ -193,10 +213,11 @@ async def main():
     with open(os.path.join(args.run_dir, "requests.jsonl"), "w") as out, \
             open(os.path.join(args.run_dir, "config.txt"), "a") as cfg:
         cfg.write(f"agentx_plan={os.path.abspath(args.plan)}\nagentx_duration_s={args.duration}\n"
-                  f"agentx_router={args.router}\n")
+                  f"agentx_router={'schedule' if args.schedule is not None else args.router}\n"
+                  f"agentx_schedule={args.schedule_file or ''}\n")
         cfg.write(f"workload_start={time.time():.3f}\n")
         cfg.flush()
-        deadline = time.monotonic() + args.duration
+        deadline = time.monotonic() + args.duration  # inf with --schedule
         await asyncio.gather(*(run_lane(http, args, g, li, sess, out, deadline) for g, li, sess in lanes))
         cfg.write(f"workload_end={time.time():.3f}\n")
     await http.close()

@@ -53,6 +53,9 @@ def register() -> None:
     if os.environ.get("TIERED_KVXFER_LOG") and not getattr(SleepModeBackendFactory, _PATCHED + "_xfer", False):
         setattr(SleepModeBackendFactory, _PATCHED + "_xfer", True)
         _log_kv_transfers(os.environ["TIERED_KVXFER_LOG"])
+    if os.environ.get("TIERED_KVOFF_LOG") and not getattr(SleepModeBackendFactory, _PATCHED + "_fs", False):
+        setattr(SleepModeBackendFactory, _PATCHED + "_fs", True)
+        _log_fs_tier(os.environ["TIERED_KVOFF_LOG"])
     if not os.environ.get("TIERED_WEIGHTS") or getattr(SleepModeBackendFactory, _PATCHED, False):
         return
     setattr(SleepModeBackendFactory, _PATCHED, True)
@@ -119,13 +122,199 @@ def _keep_connector_cache_on_pause() -> None:
             while sched.deferred_frees:
                 _, blocks = sched.deferred_frees.popleft()
                 sched.kv_cache_manager.block_pool.free_blocks(reversed(blocks))
-            reset_caches(self, reset_running_requests=reset_running_requests, reset_connector=False)
+            try:
+                reset_caches(self, reset_running_requests=reset_running_requests, reset_connector=False)
+            except RuntimeError:
+                _log_block_holders(sched)
+                raise
         finally:
             sched.defer_block_free = True
 
     EngineCore._reset_caches = _reset_caches
     _flush_loads_of_preempted()
     _hold_pause_for_loads()
+    _landed_loads_first()
+    _dump_on_stall()
+
+
+
+
+def _log_fs_tier(path) -> None:
+    """Diagnostics for vLLM's fs KV-offload tier (dram+ssd path): log every block I/O batch the
+    tier's worker threads run, in the kvoff_<instance>.jsonl format of kv_offload_ssd (t_start,
+    t_end, dir, bytes) plus `reread_blocks`: blocks this process had already read from the
+    tier before (promotions repeated after the CPU tier evicted them). Behaviour is unchanged."""
+    import json
+    import threading
+    import time
+
+    try:
+        from vllm.v1.kv_offload.tiering.fs import manager as mod
+    except ImportError:
+        return
+    lock, seen, job = threading.Lock(), set(), [0]
+
+    def wrap(fn, direction):
+        def run(paths, view, offsets, block_size, use_o_direct, *a, **kw):
+            t0, ok = time.time(), False
+            try:
+                r = fn(paths, view, offsets, block_size, use_o_direct, *a, **kw)
+                ok = True
+                return r
+            finally:
+                t1 = time.time()
+                with lock:
+                    rec = {"t_start": t0, "t_end": t1, "dir": direction, "job": job[0], "blocks": len(paths),
+                           "bytes": len(paths) * block_size, "ok": ok, "store": "fs", "o_direct": bool(use_o_direct)}
+                    job[0] += 1
+                    if direction == "load":
+                        rec["reread_blocks"] = sum(p in seen for p in paths)
+                        seen.update(paths)
+                    with open(path, "a") as f:
+                        f.write(json.dumps(rec) + "\n")
+        return run
+
+    mod.batch_load_block = wrap(mod.batch_load_block, "load")
+    mod.batch_store_block = wrap(mod.batch_store_block, "store")
+
+
+def _log_block_holders(sched) -> None:
+    """Diagnostics for a failed sleep reset: which requests still hold GPU KV blocks."""
+    import json
+
+    from vllm.logger import init_logger
+
+    held = {}
+    for mgr in sched.kv_cache_manager.coordinator.single_type_managers:
+        for rid, blks in mgr.req_to_blocks.items():
+            n = sum(not b.is_null for b in blks)
+            if n:
+                held[rid] = held.get(rid, 0) + n
+    queues = {q: {r.request_id for r in getattr(sched, q, ())} for q in ("running", "waiting", "skipped_waiting")}
+    rows = []
+    for rid, n in held.items():
+        r = sched.requests.get(rid)
+        rows.append({"id": rid[-12:], "blocks": n, "status": r.status.name if r is not None else "gone",
+                     "queues": [q for q, ids in queues.items() if rid in ids],
+                     "recving_done": rid in sched.finished_recving_kv_req_ids,
+                     "finished_ids": rid in getattr(sched, "finished_req_ids", ())})
+    pool = sched.kv_cache_manager.block_pool
+    init_logger("vllm.tiered_restore.reset").warning(
+        "RESET FAILED: %s", json.dumps({"free": pool.get_num_free_blocks(), "total": pool.num_gpu_blocks,
+                                        "attributed": sum(held.values()), "holders": rows,
+                                        "deferred_frees": len(getattr(sched, "deferred_frees", ()))}))
+
+def _landed_loads_first() -> None:
+    """vLLM head-of-line deadlock: skipped_waiting also holds plain WAITING requests (e.g. a
+    connector lookup that asked to retry). FCFS serves that queue first and the loop breaks on
+    the first failed allocation, so a large request at its head that does not fit stops the
+    requests behind it whose connector load already landed (they hold their blocks) from being
+    promoted; nothing frees and the engine stalls with the KV cache idle. Before each schedule,
+    move landed loads to the head of skipped_waiting: they need few new blocks and free them."""
+    from vllm.v1.core.sched.scheduler import Scheduler
+    from vllm.v1.request import RequestStatus
+
+    schedule = Scheduler.schedule
+
+    def schedule_landed_first(self, *a, **kw):
+        q = self.skipped_waiting
+        if q and self.finished_recving_kv_req_ids:
+            ready = [r for r in q if r.status == RequestStatus.WAITING_FOR_REMOTE_KVS
+                     and r.request_id in self.finished_recving_kv_req_ids]
+            if ready and q.peek_request() is not ready[0]:
+                q.remove_requests(ready)
+                for r in reversed(ready):
+                    q.prepend_request(r)
+        return schedule(self, *a, **kw)
+
+    Scheduler.schedule = schedule_landed_first
+
+def _dump_on_stall(after_s=60.0, every_s=300.0) -> None:
+    """Diagnostics: when requests wait but no step schedules a token for `after_s` seconds,
+    log the scheduler and offloading-connector state (once per `every_s`)."""
+    import json
+    import time
+
+    from vllm.logger import init_logger
+    from vllm.v1.core.sched.scheduler import Scheduler
+
+    logger = init_logger("vllm.tiered_restore.stall")
+    schedule = Scheduler.schedule
+
+    def state(self):
+        cs = getattr(self.connector, "connector_scheduler", None) if self.connector else None
+        reqs = []
+        for q in ("waiting", "skipped_waiting"):
+            for r in list(getattr(self, q, [])):
+                d = {"q": q, "id": r.request_id[-12:], "status": r.status.name,
+                     "computed": r.num_computed_tokens, "prompt": r.num_prompt_tokens,
+                     "stale": getattr(r, "num_stale_output_tokens", None),
+                     "drop_stale": getattr(r, "drop_stale_output", None)}
+                st = cs._req_status.get(r.request_id) if cs else None
+                if st is not None:
+                    d["jobs"] = sorted(st.transfer_jobs)
+                    cnt = {}
+                    for gs in st.group_states:
+                        for k in gs.offload_keys:
+                            res = cs.manager.lookup(k, st.req_context).name
+                            cnt[res] = cnt.get(res, 0) + 1
+                            if cs._chunks_being_loaded and k in cs._chunks_being_loaded:
+                                cnt["being_loaded"] = cnt.get("being_loaded", 0) + 1
+                    d["lookup"] = cnt
+                reqs.append(d)
+        out = {"pause": str(self._pause_state), "running": len(self.running), "reqs": reqs,
+               "free_blocks": self.kv_cache_manager.block_pool.get_num_free_blocks(),
+               "deferred_frees": len(getattr(self, "deferred_frees", ())),
+               "seq": [getattr(self, "sched_step_seq", None), getattr(self, "processed_step_seq", None)],
+               "finished_recving": len(self.finished_recving_kv_req_ids),
+               "now": round(time.monotonic(), 1), "max_running": self.max_num_running_reqs,
+               "why": {k: v for k, v in self._why.items() if k in {d["id"] for d in reqs}}}
+        if cs:
+            out["jobs"] = {j: [v.req_id[-12:], "store" if v.is_store else "load", v.pending_count]
+                           for j, v in cs._jobs.items()}
+            out["stale_job_threshold"] = cs._stale_job_threshold
+            out["chunks_being_loaded"] = len(cs._chunks_being_loaded or ())
+        return out
+
+    def instrument(self):
+        """Record, per request, the last connector lookup and block allocation results."""
+        self._why = {}
+        if self.connector is not None:
+            match = self.connector.get_num_new_matched_tokens
+
+            def get_num_new_matched_tokens(request, *a, **kw):
+                ret = match(request, *a, **kw)
+                self._why.setdefault(request.request_id[-12:], {})["match"] = [str(ret), round(time.monotonic(), 1)]
+                return ret
+            self.connector.get_num_new_matched_tokens = get_num_new_matched_tokens
+        alloc = self.kv_cache_manager.allocate_slots
+
+        def allocate_slots(request, num_new_tokens, *a, **kw):
+            ret = alloc(request, num_new_tokens, *a, **kw)
+            self._why.setdefault(request.request_id[-12:], {})["alloc"] = [
+                num_new_tokens, ret is not None, self.kv_cache_manager.block_pool.get_num_free_blocks(),
+                round(time.monotonic(), 1)]
+            return ret
+        self.kv_cache_manager.allocate_slots = allocate_slots
+
+    def schedule_watch(self, *a, **kw):
+        if not hasattr(self, "_why"):
+            instrument(self)
+        out = schedule(self, *a, **kw)
+        now = time.monotonic()
+        if out.total_num_scheduled_tokens > 0 or not (self.waiting or self.skipped_waiting):
+            self._stall_t0 = None
+        elif getattr(self, "_stall_t0", None) is None:
+            self._stall_t0 = now
+        elif now - self._stall_t0 > after_s and now - getattr(self, "_stall_dump_t", 0) > every_s:
+            self._stall_dump_t = now
+            try:
+                logger.warning("STALL %.0f s: %s", now - self._stall_t0, json.dumps(state(self), default=str))
+            except Exception:
+                logger.exception("stall dump failed")
+        return out
+
+    Scheduler.schedule = schedule_watch
 
 
 def _loading(sched):
@@ -167,6 +356,17 @@ def _drop_finished_loads(sched) -> None:
         sched._try_promote_blocked_waiting_request(r)
         sched.kv_cache_manager.free(r)
         r.num_computed_tokens = 0
+        # The async load put it in _inflight_prefills; left there, its full sequence stays
+        # reserved, and on its next async-load admission it reserves its own blocks against
+        # itself (allocate_slots fails forever with the KV cache empty: engine stall).
+        sched._inflight_prefills.discard(r)
+        # It sits in skipped_waiting (the queue of blocked requests), which FCFS serves first.
+        # Now unblocked but without blocks, it needs a full allocation; failing it there breaks
+        # the scheduling loop before the loads behind it (already landed, holding blocks) are
+        # promoted, so nothing frees and the engine stalls. Put it at the head of `waiting`.
+        if r in sched.skipped_waiting:
+            sched.skipped_waiting.remove_request(r)
+            sched.waiting.prepend_request(r)
 
 
 def _flush_loads_of_preempted() -> None:

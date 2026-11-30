@@ -215,7 +215,7 @@ if [[ "${CLIENT:-agent_rr}" == agentx ]]; then
     # AgentX trace replay (scripts/agentx_replay.py): needs COPIES=1 and POOL=<L>,<M>,<S>
     "$PY" "$ROOT/scripts/agentx_replay.py" "$RUN_DIR" --proxy "http://localhost:$PROXY_PORT" \
         --plan "${AGENTX_PLAN:?CLIENT=agentx needs AGENTX_PLAN}" --duration "${AGENTX_DURATION_S:-1200}" \
-        --router "${AGENTX_ROUTER:-static}" \
+        --router "${AGENTX_ROUTER:-static}" ${AGENTX_SCHEDULE:+--schedule "$AGENTX_SCHEDULE"} \
         --request-timeout "$REQUEST_TIMEOUT_S" | tee "$RUN_DIR/agentx.log"
 else
     client_args=(--proxy "http://localhost:$PROXY_PORT" --turns "$TURNS" --first-len "$FIRST_LEN"

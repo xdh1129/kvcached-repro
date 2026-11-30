@@ -3,14 +3,16 @@
 vLLM's built-in tiers stage every SSD transfer through a CPU tier. This spec has no CPU
 tier: offloaded blocks live in one slab file per instance on /mnt/raid0, written from GPU
 memory with GDS (cuFile through md0) and read back into GPU memory with Phoenix P2P from
-the RAID0 member NVMes (tiered_restore.phoenix.PhoenixStore), or with GDS (store="gds").
+the RAID0 member NVMes (tiered_restore.phoenix.PhoenixStore), or with GDS (store="gds"), or
+with POSIX O_DIRECT through a pinned host bounce buffer in both directions (store="ssd",
+the dram+ssd path).
 
 Use:
   --kv-transfer-config '{"kv_connector":"OffloadingConnector","kv_role":"kv_both",
     "kv_connector_extra_config":{"spec_name":"SsdDirectOffloadingSpec",
       "spec_module_path":"tiered_restore.kv_offload_ssd",
       "ssd_dir":"/mnt/raid0/xdh/kvoff/<instance>","ssd_bytes_to_use":<bytes>,
-      "ssd_store":"phoenix"|"gds"}}'
+      "ssd_store":"phoenix"|"gds"|"ssd"}}'
 
 Scheduler side: vLLM's CPUOffloadingManager (LRU over slot ids); a slot is a slab offset.
 Worker side: SsdDirectOffloadingWorker turns (GPU block id, slot id) pairs into

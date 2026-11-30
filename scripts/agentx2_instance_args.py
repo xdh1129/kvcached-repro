@@ -2,9 +2,12 @@
 of every instance for one offload path (AgentX round 2).
 
   dram+dram, meet+phoenix  CPU tier (DRAM) of CPU_GIB[role]
-  dram+ssd                 16 GiB CPU staging tier + fs tier (POSIX O_DIRECT) under <kvoff root>/<name>
-  dram+phoenix             tiered_restore.kv_offload_ssd: GPU <-> SSD slab, GDS write, Phoenix read,
-                           SSD_GIB[role] per instance
+  dram+ssd                 tiered_restore.kv_offload_ssd with ssd_store "ssd": GPU <-> SSD slab through
+                           a per-thread pinned bounce buffer (POSIX O_DIRECT, both directions)
+  dram+phoenix             tiered_restore.kv_offload_ssd: GPU <-> SSD slab, GDS write, Phoenix read
+  Both SSD paths: SSD_GIB[role] per instance, same scheduler-side manager; they differ only in I/O.
+  (dram+ssd used vLLM's TieringOffloadingSpec until 2026-11-30: its 16 GiB CPU tier promoted
+  prefixes at lookup and evicted them before use, so 66-82% of SSD reads were re-reads.)
 Roles follow the instance index: a1 = L, a2 = M, a3 = S.
 usage: python agentx2_instance_args.py <run_dir> <path> <kvoff root>
 """
@@ -14,22 +17,17 @@ import sys
 
 CPU_GIB = {"L": 48, "M": 24, "S": 16}
 SSD_GIB = {"L": 64, "M": 32, "S": 16}
-STAGING_GIB = 16
 ROLE = {"1": "L", "2": "M", "3": "S"}
 
 
 def config(path, role, root, name):
     if path in ("dram+dram", "meet+phoenix"):
         extra = {"cpu_bytes_to_use": CPU_GIB[role] << 30}
-    elif path == "dram+ssd":
-        d = os.path.join(root, name)
-        os.makedirs(d, exist_ok=True)
-        extra = {"cpu_bytes_to_use": STAGING_GIB << 30, "spec_name": "TieringOffloadingSpec",
-                 "secondary_tiers": [{"type": "fs", "root_dir": d}]}
-    elif path == "dram+phoenix":
+    elif path in ("dram+ssd", "dram+phoenix"):
         d = os.path.join(root, name)
         extra = {"spec_name": "SsdDirectOffloadingSpec", "spec_module_path": "tiered_restore.kv_offload_ssd",
-                 "ssd_dir": d, "ssd_bytes_to_use": SSD_GIB[role] << 30, "ssd_store": "phoenix"}
+                 "ssd_dir": d, "ssd_bytes_to_use": SSD_GIB[role] << 30,
+                 "ssd_store": "ssd" if path == "dram+ssd" else "phoenix"}
     else:
         raise SystemExit(f"unknown offload path {path}")
     cfg = {"kv_connector": "OffloadingConnector", "kv_role": "kv_both", "kv_connector_extra_config": extra}

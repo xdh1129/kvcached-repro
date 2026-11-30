@@ -195,6 +195,7 @@ class Proxy:
         if inst.serving:
             return False, 0
         woke, evictions = False, 0
+        t_empty = None
         cond = self.cond[inst.gpu]
         async with cond:
             while not inst.serving:
@@ -215,6 +216,20 @@ class Proxy:
                     cond.notify_all()
                     break
                 awake = [i for i in self.instances.values() if i.gpu == inst.gpu and i.awake and i is not inst]
+                if not awake and free >= inst.need_mib:
+                    # Nothing left to evict: the headroom can never be freed. need_mib already holds
+                    # everything the instance had before its sleep (frozen KV included), so wake it
+                    # without the headroom instead of waiting forever.
+                    await self._swap(inst, "wake", inst.name, {"headroom_relaxed": True})
+                    woke = True
+                    cond.notify_all()
+                    break
+                empty = not awake and not any(i.inflight for i in self.instances.values()
+                                              if i.gpu == inst.gpu and i is not inst)
+                t_empty = (t_empty or time.time()) if empty else None
+                if t_empty and time.time() - t_empty > 30:  # freed memory shows up in NVML late
+                    raise RuntimeError(f"{inst.name} cannot wake on an empty GPU {inst.gpu}: "
+                                       f"needs {inst.need_mib} MiB, {free} MiB free")
                 if self.keep:
                     if await self._evict_keep(inst, awake, evict_busy):
                         evictions += 1
