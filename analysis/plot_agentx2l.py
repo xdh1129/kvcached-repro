@@ -49,27 +49,45 @@ def tag():
 
 
 def fig_ttft(res, out):
-    parts = [("queue", "排隊 (queue)"), ("swap_wait", "等 model 醒 (swap wait)"),
-             ("frozen", "被凍結 (frozen)"), ("load", "載回 prefix KV (offload load)"),
-             ("prefill", "prefill")]
-    fig, ax = plt.subplots(figsize=(8.5, 4.6))
-    y = list(range(len(PATHS)))[::-1]
-    for yi, p in zip(y, PATHS):
+    """Stacked mean L TTFT per path, English, no title; every segment labeled with its seconds:
+    inside when wide enough, otherwise above the bar (staggered so labels never overlap)."""
+    parts = [("queue", "Queue"), ("swap_wait", "Swap wait (model wake)"), ("frozen", "Frozen"),
+             ("load", "Offload load (prefix KV)"), ("prefill", "Prefill")]
+    inside_ink = {C[0]: "white", C[1]: "white", C[2]: INK, C[3]: INK, C[4]: INK}
+    xmax = max(res[p]["ttft"]["target L"]["mean"] for p in PATHS) * 1.2
+    fig, ax = plt.subplots(figsize=(10, 5.6))
+    step, h = 1.5, 0.5
+    for i, p in enumerate(PATHS):
+        yi = (len(PATHS) - 1 - i) * step
         t = res[p]["ttft"]["target L"]
-        left = 0.0
+        left, small = 0.0, []
         for (k, _), col in zip(parts, C):
             v = t[f"mean_{k}"]
-            ax.barh(yi, v, left=left, height=0.58, color=col, edgecolor="white", linewidth=2)
+            ax.barh(yi, v, left=left, height=h, color=col, edgecolor="white", linewidth=1.2)
+            if v >= 0.07 * xmax:
+                ax.text(left + v / 2, yi, f"{v:.1f} s", ha="center", va="center", fontsize=9.5,
+                        color=inside_ink[col])
+            else:
+                small.append((left + v / 2, v, col))
             left += v
-        share = t["mean_queue"] / t["mean"]
-        ax.text(left + 1.5, yi, f"{t['mean']:.1f} s  (排隊 {share:.0%})", va="center", color=INK, fontsize=10.5)
-    ax.set_yticks(y, PATHS)
-    ax.set_xlabel("L request 平均 TTFT (s)")
-    ax.set_xlim(0, max(res[p]["ttft"]["target L"]["mean"] for p in PATHS) * 1.32)
+        # narrow segments: labels above the bar, left to right, each lifted until it clears the last
+        x_text = None
+        for xc, v, col in small:
+            lab = f"{v:.2f} s" if v < 1 else f"{v:.1f} s"
+            xt = xc if x_text is None else max(xc, x_text + 0.052 * xmax)
+            x_text = xt
+            ax.annotate(lab, xy=(xc, yi + h / 2), xytext=(xt, yi + h / 2 + 0.32), ha="center", va="bottom",
+                        fontsize=9, color=INK,
+                        arrowprops=dict(arrowstyle="-", color=col, lw=1.2, shrinkA=0, shrinkB=0))
+        ax.text(left + 0.012 * xmax, yi, f"{t['mean']:.1f} s", va="center", ha="left", color=INK,
+                fontsize=11, fontweight="bold")
+    ax.set_yticks([(len(PATHS) - 1 - i) * step for i in range(len(PATHS))], PATHS)
+    ax.set_ylim(-0.6, (len(PATHS) - 1) * step + 1.0)
+    ax.set_xlabel("Mean TTFT of L requests (s)")
+    ax.set_xlim(0, xmax)
     ax.grid(axis="y", visible=False)
-    ax.set_title("L 的 TTFT 大部分是排隊，資料搬移只佔幾秒", loc="left", color=INK, fontsize=13)
     ax.legend(handles=[Patch(color=c, label=l) for c, (_, l) in zip(C, parts)], ncol=3, frameon=False,
-              loc="upper center", bbox_to_anchor=(0.5, -0.16), fontsize=9.5)
+              loc="upper center", bbox_to_anchor=(0.5, -0.13), fontsize=9.5)
     fig.savefig(os.path.join(out, f"{tag()}_ttft_breakdown.png"))
     plt.close(fig)
 
@@ -88,8 +106,8 @@ def fig_timeline(path, res, out):
     c = cfg(run)
     t0, t1 = float(c["workload_start"]), float(c["workload_end"])
     J = [j for j in data_jobs(run) if j[3] > t0 and j[2] < t1]
-    rows = [("GPU 6 · DRAM", 6, "DRAM"), ("GPU 7 · DRAM", 7, "DRAM"), ("兩張同時 · DRAM", None, "DRAM"),
-            ("GPU 6 · SSD", 6, "SSD"), ("GPU 7 · SSD", 7, "SSD"), ("兩張同時 · SSD", None, "SSD")]
+    rows = [("GPU 6 · DRAM", 6, "DRAM"), ("GPU 7 · DRAM", 7, "DRAM"), ("Both GPUs · DRAM", None, "DRAM"),
+            ("GPU 6 · SSD", 6, "SSD"), ("GPU 7 · SSD", 7, "SSD"), ("Both GPUs · SSD", None, "SSD")]
     col = {"DRAM": C[0], "SSD": C[1]}
     fig, ax = plt.subplots(figsize=(11, 3.9))
     for i, (name, g, tier) in enumerate(rows):
@@ -109,10 +127,11 @@ def fig_timeline(path, res, out):
     ax.set_yticks(range(len(rows))[::-1], [r[0] for r in rows])
     last = max(b for _, _, _, b in J)
     ax.set_xlim(0, (last - t0) / 60 * 1.06)
-    ax.set_xlabel(f"workload 開始後 (min)；{(last - t0) / 60:.0f} 分鐘後到結束({(t1 - t0) / 60:.0f} 分鐘)沒有資料搬移")
+    ax.set_xlabel(f"Time since workload start (min); no data movement from {(last - t0) / 60:.0f} min "
+                  f"to the end ({(t1 - t0) / 60:.0f} min)")
     ax.grid(axis="y", visible=False)
     ax.axhline(2.5, color=GRID, linewidth=1)
-    ax.set_title(f"{path}：兩張 GPU 同時搬資料的時段(黑色)", loc="left", color=INK, fontsize=13)
+    ax.set_title(f"{path}: when both GPUs move data at once (black)", loc="left", color=INK, fontsize=13)
     fig.savefig(os.path.join(out, f"{tag()}_contention_timeline_{path}.png"))
     plt.close(fig)
 
@@ -127,7 +146,7 @@ def fig_stall(res, out):
             stall, ex = s["stall_share"] * 100, s["contention_share"] * 100
             ax.barh(y, stall - ex, height=0.62, color=C[0], edgecolor="white", linewidth=2)
             ax.barh(y, ex, left=stall - ex, height=0.62, color=C[1], edgecolor="white", linewidth=0.5)
-            ax.text(stall + 0.08, y, f"{stall:.1f}%   (contention 佔 stall {s['contention_share_of_stall']:.1%})",
+            ax.text(stall + 0.08, y, f"{stall:.1f}%   (contention: {s['contention_share_of_stall']:.1%} of stall)",
                     va="center", color=INK, fontsize=10)
             labels.append(f"{p} · GPU {g}")
             ys.append(y)
@@ -135,13 +154,13 @@ def fig_stall(res, out):
         y -= 0.5
     ax.set_yticks(ys, labels)
     ax.set_xlim(0, max(res[p]["stall"][g]["stall_share"] for p in PATHS for g in (6, 7)) * 100 * 1.75)
-    ax.set_xlabel("佔 workload 總時間 (%)")
+    ax.set_xlabel("Share of total workload time (%)")
     ax.grid(axis="y", visible=False)
     sh = [res[p]["stall"][g]["stall_share"] * 100 for p in PATHS for g in (6, 7)]
-    ax.set_title(f"GPU stall 只佔總時間 {min(sh):.0f}–{max(sh):.0f}%，contention 造成的更少", loc="left",
-                 color=INK, fontsize=13)
+    ax.set_title(f"GPU stall is {min(sh):.0f}–{max(sh):.0f}% of the workload; contention adds even less",
+                 loc="left", color=INK, fontsize=13)
     ax.legend(handles=[Patch(color=C[0], label="stall (swap wait + frozen)"),
-                       Patch(color=C[1], label="其中 contention 多出的部分")],
+                       Patch(color=C[1], label="of which: extra from contention")],
               frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.12), fontsize=9.5)
     fig.savefig(os.path.join(out, f"{tag()}_stall_share.png"))
     plt.close(fig)
