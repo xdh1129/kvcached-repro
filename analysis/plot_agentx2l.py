@@ -127,8 +127,7 @@ def fig_timeline(path, res, out):
     ax.set_yticks(range(len(rows))[::-1], [r[0] for r in rows])
     last = max(b for _, _, _, b in J)
     ax.set_xlim(0, (last - t0) / 60 * 1.06)
-    ax.set_xlabel(f"Time since workload start (min); no data movement from {(last - t0) / 60:.0f} min "
-                  f"to the end ({(t1 - t0) / 60:.0f} min)")
+    ax.set_xlabel("Time since workload start (min)")
     ax.grid(axis="y", visible=False)
     ax.axhline(2.5, color=GRID, linewidth=1)
     ax.set_title(f"{path}: when both GPUs move data at once (black)", loc="left", color=INK, fontsize=13)
