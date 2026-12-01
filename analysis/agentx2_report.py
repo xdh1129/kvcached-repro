@@ -51,6 +51,23 @@ def tier_of_path(path):
     return "SSD" if path == "dram+phoenix" else "DRAM"
 
 
+def minus(iv, cut):
+    """Parts of the intervals iv outside the union cut."""
+    out = []
+    for a, b in union(iv):
+        for c, d in cut:
+            if d <= a or c >= b:
+                continue
+            if c > a:
+                out.append([a, c])
+            a = max(a, d)
+            if a >= b:
+                break
+        if a < b:
+            out.append([a, b])
+    return out
+
+
 def asleep_intervals(swaps):
     """instance -> [[sleep start, next wake end]]"""
     out, open_ = {}, {}
@@ -287,11 +304,31 @@ def analyze(run):
                 extra.append([j[4] - ex, j[4]])
         ex_s = total(intersect(union(extra), su))
         W = res["workload_s"]
+        # GPU-side stall: a sleep or wake runs on this GPU while no awake instance on it has a
+        # request to work on (admitted, not frozen). NVML util cannot tell: the weight copies
+        # themselves show up as util > 0.
+        computing = []
+        for x in rows:
+            if x["gpu"] != g:
+                continue
+            r = next(r for r in reqs if r["id"] == x["id"])
+            inst = f"g{g}_a{ {'L': 1, 'M': 2, 'S': 3}[x['target']] }"
+            adm, done = r["sent_t"] + x["swap_wait"], r.get("done_t") or r["first_token_t"]
+            computing += minus([[adm, done]], union(asleep.get(inst, [])))
+        computing = union(computing)
+        sw_iv = {a: union([[s["t_unix"], s["t_unix"] + s["duration_s"]] for s in swaps
+                           if int(s["gpu"]) == g and s["action"] == a]) for a in ("wake", "sleep")}
+        blocked = {a: minus(iv, computing) for a, iv in sw_iv.items()}
         stall[g] = {"stall_s": total(su), "stall_share": total(su) / W, "contention_extra_s": ex_s,
                     # swap wait / frozen each as the union over the GPU's requests; both_s: seconds
                     # where one request waited for a wake while another was frozen (stall_s counts it once)
                     "swap_wait_s": total(su_sw), "frozen_s": total(su_fr),
                     "both_s": total(intersect(su_sw, su_fr)),
+                    "gpu_wake_s": total(blocked["wake"]),
+                    "gpu_sleep_s": total(minus(blocked["sleep"], blocked["wake"])),
+                    "gpu_stall_s": total(union(blocked["wake"] + blocked["sleep"])),
+                    "gpu_stall_share": total(union(blocked["wake"] + blocked["sleep"])) / W,
+                    "swap_overlap_compute_s": total(intersect(union(sw_iv["wake"] + sw_iv["sleep"]), computing)),
                     "contention_share": ex_s / W, "contention_share_of_stall": ex_s / total(su) if total(su) else float("nan"),
                     "wakes": sum(1 for s in swaps if int(s["gpu"]) == g and s["action"] == "wake")}
     res["stall"] = stall

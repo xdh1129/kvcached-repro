@@ -137,39 +137,36 @@ def fig_timeline(path, res, out):
 
 
 def fig_stall(res, out):
-    """GPU stall per path and GPU as a share of the workload, split into swap wait and frozen.
-    Both are unions over the GPU's requests and can overlap in time (one request waits for a
-    wake while another is frozen), so the bar stacks swap wait only | both at once | frozen only,
-    which sums to the stall (counted once)."""
-    GRAY = "#9a9a9a"
-    segs = [("Swap wait only", C[1], "white"), ("Swap wait and frozen at once", GRAY, "white"),
-            ("Frozen only", C[2], INK)]
+    """GPU-side stall per path and GPU as a share of the workload: time a sleep or wake runs on
+    the GPU while no awake model on it has a request to work on (agentx2_report gpu_*_s).
+    Split into wake (weights back to the GPU) and sleep (weights out of the GPU)."""
+    segs = [("Wake (load weights into GPU)", C[0], "white", "gpu_wake_s"),
+            ("Sleep (save weights out of GPU)", C[2], INK, "gpu_sleep_s")]
     fig, ax = plt.subplots(figsize=(9, 5.2))
     labels, ys, y = [], [], 0
-    xmax = max(res[p]["stall"][g]["stall_share"] for p in PATHS for g in (6, 7)) * 100 * 1.22
+    xmax = max(res[p]["stall"][g]["gpu_stall_share"] for p in PATHS for g in (6, 7)) * 100 * 1.35
     for p in PATHS:
         W = res[p]["workload_s"]
         for g in (6, 7):
             s = res[p]["stall"][g]
-            both = s["both_s"]
-            vals = [(s["swap_wait_s"] - both) / W * 100, both / W * 100, (s["frozen_s"] - both) / W * 100]
             left = 0.0
-            for v, (_, col, ink) in zip(vals, segs):
+            for _, col, ink, k in segs:
+                v = s[k] / W * 100
                 ax.barh(y, v, left=left, height=0.62, color=col, edgecolor="white", linewidth=1.2)
-                if v >= 0.035 * xmax:
-                    ax.text(left + v / 2, y, f"{v:.1f}%", ha="center", va="center", fontsize=9, color=ink)
+                if v >= 0.06 * xmax:
+                    ax.text(left + v / 2, y, f"{s[k]:.0f} s", ha="center", va="center", fontsize=9, color=ink)
                 left += v
-            ax.text(left + 0.012 * xmax, y, f"{s['stall_share'] * 100:.1f}%", va="center", color=INK,
-                    fontsize=10.5, fontweight="bold")
+            ax.text(left + 0.012 * xmax, y, f"{s['gpu_stall_share'] * 100:.1f}%  ({s['gpu_stall_s']:.0f} s)",
+                    va="center", color=INK, fontsize=10, fontweight="bold")
             labels.append(f"{p} · GPU {g}")
             ys.append(y)
             y -= 1
         y -= 0.5
     ax.set_yticks(ys, labels)
     ax.set_xlim(0, xmax)
-    ax.set_xlabel("Share of total workload time (%)")
+    ax.set_xlabel("GPU stall: share of total workload time (%)")
     ax.grid(axis="y", visible=False)
-    ax.legend(handles=[Patch(color=c, label=l) for l, c, _ in segs], frameon=False, ncol=3,
+    ax.legend(handles=[Patch(color=c, label=l) for l, c, _, _ in segs], frameon=False, ncol=2,
               loc="upper center", bbox_to_anchor=(0.5, -0.12), fontsize=9.5)
     fig.savefig(os.path.join(out, f"{tag()}_stall_share.png"))
     plt.close(fig)
