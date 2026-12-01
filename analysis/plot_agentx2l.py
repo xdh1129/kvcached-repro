@@ -93,11 +93,19 @@ def fig_ttft(res, out, target="L"):
 
 
 def data_jobs(run):
-    """(gpu, tier, t0, t1) for every weight swap job and SSD KV-offload job, as the report counts them."""
+    """(gpu, tier, t0, t1) for every weight swap job and KV-offload job, as the report counts them:
+    SSD-direct jobs (kvoff_*.jsonl) with exact start/end; without them, the OffloadingConnector's
+    DRAM jobs (kvxfer_*.jsonl), whose start is seen_done_t - transfer_s."""
     J = [(j[0], j[3], j[4], j[5]) for j in tiered_jobs(run)]
-    for f in glob.glob(os.path.join(run, "kvoff_*.jsonl")):
+    kvoff = glob.glob(os.path.join(run, "kvoff_*.jsonl"))
+    for f in kvoff:
         g = int(os.path.basename(f)[len("kvoff_g"):].split("_")[0])
         J += [(g, "SSD", x["t_start"], x["t_end"]) for x in load(f)]
+    if not kvoff:
+        for f in glob.glob(os.path.join(run, "kvxfer_*.jsonl")):
+            g = int(os.path.basename(f)[len("kvxfer_g"):].split("_")[0])
+            J += [(g, "DRAM", x["seen_done_t"] - x["transfer_s"], x["seen_done_t"])
+                  for x in load(f) if x.get("transfer_s")]
     return [j for j in J if j[3] > j[2]]
 
 
