@@ -48,18 +48,18 @@ def tag():
     return PREFIX.replace("_g67", "")
 
 
-def fig_ttft(res, out):
-    """Stacked mean L TTFT per path, English, no title; every segment labeled with its seconds:
+def fig_ttft(res, out, target="L"):
+    """Stacked mean TTFT of one target (L, M or S) per path, English, no title; every segment labeled with its seconds:
     inside when wide enough, otherwise above the bar (staggered so labels never overlap)."""
     parts = [("queue", "Queue"), ("swap_wait", "Swap wait (model wake)"), ("frozen", "Frozen"),
              ("load", "Offload load (prefix KV)"), ("prefill", "Prefill")]
     inside_ink = {C[0]: "white", C[1]: "white", C[2]: INK, C[3]: INK, C[4]: INK}
-    xmax = max(res[p]["ttft"]["target L"]["mean"] for p in PATHS) * 1.2
+    xmax = max(res[p]["ttft"][f"target {target}"]["mean"] for p in PATHS) * 1.2
     fig, ax = plt.subplots(figsize=(10, 5.6))
     step, h = 1.5, 0.5
     for i, p in enumerate(PATHS):
         yi = (len(PATHS) - 1 - i) * step
-        t = res[p]["ttft"]["target L"]
+        t = res[p]["ttft"][f"target {target}"]
         left, small = 0.0, []
         for (k, _), col in zip(parts, C):
             v = t[f"mean_{k}"]
@@ -67,7 +67,7 @@ def fig_ttft(res, out):
             if v >= 0.07 * xmax:
                 ax.text(left + v / 2, yi, f"{v:.1f} s", ha="center", va="center", fontsize=9.5,
                         color=inside_ink[col])
-            else:
+            elif v >= 0.005:  # ~0 segments (e.g. S queue / frozen) get no label
                 small.append((left + v / 2, v, col))
             left += v
         # narrow segments: labels above the bar, left to right, each lifted until it clears the last
@@ -83,12 +83,12 @@ def fig_ttft(res, out):
                 fontsize=11, fontweight="bold")
     ax.set_yticks([(len(PATHS) - 1 - i) * step for i in range(len(PATHS))], PATHS)
     ax.set_ylim(-0.6, (len(PATHS) - 1) * step + 1.0)
-    ax.set_xlabel("Mean TTFT of L requests (s)")
+    ax.set_xlabel(f"Mean TTFT of {target} requests (s)")
     ax.set_xlim(0, xmax)
     ax.grid(axis="y", visible=False)
     ax.legend(handles=[Patch(color=c, label=l) for c, (_, l) in zip(C, parts)], ncol=3, frameon=False,
               loc="upper center", bbox_to_anchor=(0.5, -0.13), fontsize=9.5)
-    fig.savefig(os.path.join(out, f"{tag()}_ttft_breakdown.png"))
+    fig.savefig(os.path.join(out, f"{tag()}_ttft_breakdown{'' if target == 'L' else '_' + target}.png"))
     plt.close(fig)
 
 
@@ -181,6 +181,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     res = {p: analyze(run_dir(p)) for p in PATHS}
     fig_ttft(res, out)
+    fig_ttft(res, out, "S")
     for tl in tls:
         fig_timeline(tl, res[tl], out)
     fig_stall(res, out)
