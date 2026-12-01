@@ -20,7 +20,7 @@ from matplotlib.patches import Patch  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from agentx2_report import analyze  # noqa: E402
-from agentx_report import cfg, intersect, load, union, jobs as tiered_jobs  # noqa: E402
+from agentx_report import cfg, intersect, load, total, union, jobs as tiered_jobs  # noqa: E402
 import glob  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
@@ -109,7 +109,11 @@ def data_jobs(run):
     return [j for j in J if j[3] > j[2]]
 
 
-def fig_timeline(path, res, out):
+def fig_timeline(path, res, out, bin_s=10.0):
+    """Per row, the share of each bin_s-second bin spent moving data, drawn as a step area whose
+    height is that share (full row height = the whole bin). Area is proportional to time, so
+    short jobs (KV loads/stores of ~0.02 s) are not inflated. The right column gives each row's
+    total seconds; the "Both GPUs" rows are the overlap of the two GPUs on that tier."""
     run = run_dir(path)
     c = cfg(run)
     t0, t1 = float(c["workload_start"]), float(c["workload_end"])
@@ -117,25 +121,32 @@ def fig_timeline(path, res, out):
     rows = [("GPU 6 · DRAM", 6, "DRAM"), ("GPU 7 · DRAM", 7, "DRAM"), ("Both GPUs · DRAM", None, "DRAM"),
             ("GPU 6 · SSD", 6, "SSD"), ("GPU 7 · SSD", 7, "SSD"), ("Both GPUs · SSD", None, "SSD")]
     col = {"DRAM": C[0], "SSD": C[1]}
-    fig, ax = plt.subplots(figsize=(11, 3.9))
+    last = max(b for _, _, _, b in J)
+    nb = int((last - t0) // bin_s) + 1
+    edges = [t0 + k * bin_s for k in range(nb + 1)]
+    fig, ax = plt.subplots(figsize=(11, 4.4))
+    h = 0.86
     for i, (name, g, tier) in enumerate(rows):
         yy = len(rows) - 1 - i
         if g is not None:
             iv = union([[a, b] for gg, tt, a, b in J if gg == g and tt == tier])
-            color, h = col[tier], 0.62
+            color = col[tier]
         else:
             iv = intersect(union([[a, b] for gg, tt, a, b in J if gg == 6 and tt == tier]),
                            union([[a, b] for gg, tt, a, b in J if gg == 7 and tt == tier]))
-            color, h = INK, 0.62
-        ax.broken_barh([((a - t0) / 60, max((b - a) / 60, 0.04)) for a, b in iv], (yy - h / 2, h),
-                       facecolors=color, edgecolor="none")
-        if g is None:
-            both = res["contention"][tier]["both_s"]
-            ax.text((max(b for _, _, _, b in J) - t0) / 60 * 1.075, yy, f"{both:.1f} s", va="center", color=INK, fontsize=10.5)
+            color = INK
+        frac = [total(intersect(iv, [[edges[k], edges[k + 1]]])) / bin_s for k in range(nb)]
+        xs = [(e - t0) / 60 for e in edges]
+        base = yy - h / 2
+        ax.fill_between(xs, base, [base + h * f for f in frac] + [base + h * frac[-1]], step="post",
+                        color=color, linewidth=0)
+        ax.plot([xs[0], xs[-1]], [base, base], color=GRID, linewidth=0.8)
+        ax.text(xs[-1] * 1.075, yy, f"{total(iv):.1f} s", va="center", color=INK, fontsize=10.5,
+                fontweight="bold" if g is None else "normal")
     ax.set_yticks(range(len(rows))[::-1], [r[0] for r in rows])
-    last = max(b for _, _, _, b in J)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
     ax.set_xlim(0, (last - t0) / 60 * 1.06)
-    ax.set_xlabel("Time since workload start (min)")
+    ax.set_xlabel(f"Time since workload start (min); bar height = share of each {bin_s:.0f} s spent moving data")
     ax.grid(axis="y", visible=False)
     ax.axhline(2.5, color=GRID, linewidth=1)
     ax.set_title(f"{path}: when both GPUs move data at once (black)", loc="left", color=INK, fontsize=13)
